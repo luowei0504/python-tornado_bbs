@@ -1,0 +1,53 @@
+{% extends '../base.html' %}
+
+{% block title %}注册 - 好记星{% end %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ static_url('css/auth/register.css') }}">
+{% end %}
+
+{% block extra_js %}
+<script src="{{ static_url('js/auth/register.js') }}"></script>
+{% end %}
+
+{% block content %}
+<div class="register-container">
+    <h2>用户注册</h2>
+
+    {% if messages %}
+        {% for category, message in messages %}
+            <div class="alert {{ category }}">{{ escape(message) }}</div>
+        {% end %}
+    {% end %}
+
+    <form method="POST" action="">
+        {% module xsrf_form_html() %}
+
+        <div class="input-group">
+            <span class="input-icon">👤</span>
+            <input type="text" id="username" name="username" class="form-input" placeholder="请输入用户名" value="{{ escape(form_data.get('username', '')) }}">
+        </div>
+
+        <div class="input-group">
+            <span class="input-icon">🔒</span>
+            <input type="password" id="password" name="password" class="form-input" placeholder="请输入6位密码">
+        </div>
+
+        <div class="input-group">
+            <span class="input-icon">✅</span>
+            <input type="password" id="confirm-password" name="confirm_password" class="form-input" placeholder="请再次输入密码">
+        </div>
+
+        <!-- 统一错误提示 -->
+        {% if error_messages and len(error_messages) > 0 %}
+            <div class="error-message">
+                {{ escape(error_messages[0]) }}  <!-- 只显示第一个错误 -->
+            </div>
+        {% end %}
+
+        <input type="submit" value="注册" class="btn">
+    </form>
+
+    <p class="switch-link">已有账号？ <a href="{{ reverse_url('login') }}">立即登录</a></p>
+</div>
+{% end %}

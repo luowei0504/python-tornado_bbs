@@ -1,0 +1,69 @@
+{% extends '../base.html' %}
+
+{% block title %}登录 - 好记星{% end %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ static_url('css/auth/login.css') }}">
+{% end %}
+
+{% block extra_js %}
+<script src="{{ static_url('js/auth/login.js') }}"></script>
+{% end %}
+
+{% block content %}
+{% if success_username %}
+<script>
+    alert("用户 {{ escape(success_username) }} 注册成功！\n 请用户记住自己的账户ID: {{ escape(user_id) }}!!!!! \n 如果需要修改账户ID,请在我的博客->个人资料中进行修改");
+</script>
+{% end %}
+
+<div class="login-container">
+
+    <h2>登录解锁更多权限</h2>
+
+    <!-- 登录选项卡 -->
+    <div class="login-tabs">
+        <span id="tab-account" class="active">账号登录</span>
+        <span id="tab-qr">扫码登录</span>
+    </div>
+
+    <!-- 账号登录表单 -->
+    <div class="account-form" style="display:block;">
+        <form method="POST" action="">
+            {% module xsrf_form_html() %}
+
+            <div class="input-group">
+                <span class="input-icon">👤</span>
+                <input type="text" id="user_id" name="user_id" class="form-input" placeholder="请输入账号" value="{{ form_data.get('user_id', '') }}">
+            </div>
+
+            <div class="input-group">
+                <span class="input-icon">🔒</span>
+                <input type="password" id="password" name="password" class="form-input" placeholder="请输入密码">
+                <span id="togglePassword" class="toggle-password"></span>
+            </div>
+
+            {# 消息提示框 #}
+            {% if messages %}
+                {% for category, message in messages %}
+                <div class="{{ category }}">
+                    {{ escape(message) }}
+                </div>
+                {% end %}
+            {% end %}
+
+            <input type="submit" value="登录" class="btn">
+        </form>
+
+        <p class="switch-link">还没有账号？ <a href="{{ reverse_url('register') }}">立即注册</a></p>
+    </div>
+
+    <!-- 扫码登录表单 -->
+    <div class="qr-form" style="display:none;">
+        <div class="qrcode">
+            <span>扫码登录暂时不可用</span>
+        </div>
+        <p style="text-align:center; margin-top:10px;">请使用好记星App扫描二维码登录</p>
+    </div>
+</div>
+{% end %}

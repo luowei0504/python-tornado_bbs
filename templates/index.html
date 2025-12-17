@@ -1,0 +1,110 @@
+{% extends 'base.html' %}
+
+{% block title %}好记星{% end %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ static_url('css/index.css') }}">
+{% end %}
+
+{% block content %}
+<div class="header">
+    {% if welcome_msg %}
+        <h1>{{ escape(welcome_msg) }}</h1>
+    {% else %}
+        <h1><欢迎来到MC></欢迎来到MC></h1>
+    {% end %}
+    <p>探索你的MC！</p>
+</div>
+
+<div class="main-content container">
+    <div class="content">
+        <div class="content-header">
+                <h2>最新消息</h2>
+                <a href="/blog/add_article" class="btn-new-article">+ 去写文章</a>
+            </div>
+
+            <div class="blog-list">
+                {% if articles %}
+                    {% for article in articles %}
+                    <div class="blog-card">
+                        <h3>
+                            <a href="/blog/view_article?id={{ article['id'] }}">
+                                {{ escape(article['title']) }}
+                            </a>
+                        </h3>
+                        <p class="meta">
+                            作者: {{ escape(article['author_name']) }} | {{ escape(article['created_at']) }}
+                        </p>
+                        <p class="excerpt">{{ escape(article.get('summary', '')) }}</p>
+                        <div class="read-more">
+                            <a href="/main/view_article?id={{ article['id'] }}">阅读全文→</a>
+                        </div>
+                    </div>
+                    {% end %}
+                {% else %}
+                    <div class="no-articles">
+                        <p>还没有发布的文章，成为第一个发表文章的人吧！</p>
+                        {% if current_user %}
+                        <a href="/blog/add_article" class="btn-new-article">开始写作</a>
+                        {% else %}
+                        <a href="/login" class="btn-login">登录后开始写作</a>
+                        {% end %}
+                    </div>
+                {% end %}
+        </div>
+    </div>
+</div>
+    <!-- 分页 -->
+    {% if pagination and pagination['pages'] > 1 %}
+    <nav class="pagination-container">
+        <ul class="pagination">
+            {# 上一页 #}
+            <li class="pagination-item {% if not pagination['has_prev'] %}disabled{% end %}">
+                {% if pagination['has_prev'] %}
+                <a href="{{ reverse_url('index') }}?page={{ pagination['prev_num'] }}" class="pagination-link">
+                    &laquo; 上一页
+                </a>
+                {% else %}
+                <span class="pagination-link disabled">&laquo; 上一页</span>
+                {% end %}
+            </li>
+
+            {# 页码 #}
+            {% for page in pagination['iter_pages'] %}
+                {% if page %}
+                    {% if page != pagination['page'] %}
+                    <li class="pagination-item">
+                        <a href="{{ reverse_url('index') }}?page={{ page }}" class="pagination-link">{{ page }}</a>
+                    </li>
+                    {% else %}
+                    <li class="pagination-item active">
+                        <span class="pagination-link current">{{ page }}</span>
+                    </li>
+                    {% end %}
+                {% else %}
+                    <li class="pagination-item disabled">
+                        <span class="pagination-link">…</span>
+                    </li>
+                {% end %}
+            {% end %}
+
+            {# 下一页 #}
+            <li class="pagination-item {% if not pagination['has_next'] %}disabled{% end %}">
+                {% if pagination['has_next'] %}
+                <a href="{{ reverse_url('index') }}?page={{ pagination['next_num'] }}" class="pagination-link">
+                    下一页 &raquo;
+                </a>
+                {% else %}
+                <span class="pagination-link disabled">下一页 &raquo;</span>
+                {% end %}
+            </li>
+        </ul>
+
+        {# 页面信息 #}
+        <div class="pagination-info">
+            第 {{ pagination['page'] }} 页，共 {{ pagination['pages'] }} 页
+            （总共 {{ pagination['total'] }} 篇文章）
+        </div>
+    </nav>
+    {% end %}
+{% end %}

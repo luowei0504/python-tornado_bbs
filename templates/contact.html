@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}联系我们 - 好记星{% end %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ static_url('css/contact.css') }}">
+{% end %}
+
+{% block content %}
+<section class="contact-section container">
+    <h1>联系我们</h1>
+    <p class="intro">有问题、建议或合作意向？欢迎与我们联系！</p>
+
+    <div class="contact-grid">
+        <div class="contact-info">
+            <h2>联系方式</h2>
+            <ul>
+                <li><strong>邮箱：</strong> support@haojixing.com</li>
+                <li><strong>电话：</strong> +86 400-123-4567</li>
+                <li><strong>地址：</strong> 中国·北京·中关村科技园区</li>
+            </ul>
+        </div>
+
+        <div class="contact-form">
+            <h2>留言给我们</h2>
+            <form method="POST" action="">
+                {% module xsrf_form_html() %}
+                <label for="name">姓名：</label>
+                <input type="text" id="name" name="name" required>
+
+                <label for="email">邮箱：</label>
+                <input type="email" id="email" name="email" required>
+
+                <label for="message">留言内容：</label>
+                <textarea id="message" name="message" rows="5" required></textarea>
+
+                <button type="submit">发送</button>
+            </form>
+        </div>
+    </div>
+</section>
+{% end %}

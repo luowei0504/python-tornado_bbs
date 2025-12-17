@@ -1,0 +1,153 @@
+{% extends "base.html" %}
+{% block title %}排行榜 - 好记星{% end %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ static_url('css/ranking.css') }}">
+{% end %}
+
+{% block extra_js %}
+<script src="{{ static_url('js/ranking.js') }}"></script>
+{% end %}
+
+
+{% block content %}
+<div class="rank-container">
+    <!-- 页面标题 -->
+    <div class="rank-header">
+        <h1>排行榜</h1>
+        <p>看看谁是最受欢迎的博主和文章</p>
+        <div class="header-actions">
+            <button id="refresh-rank" class="btn-refresh">🔄 刷新数据</button>
+            <span class="last-update">最后更新：{{ current_time }}</span>
+        </div>
+    </div>
+
+    <!-- 统计卡片 -->
+    <div class="stats-cards">
+        <div class="stat-card">
+            <div class="number">{{ stats['total_articles'] }}</div>
+            <div class="label">总文章数</div>
+        </div>
+        <div class="stat-card">
+            <div class="number">{{ stats['total_users'] }}</div>
+            <div class="label">总用户数</div>
+        </div>
+        <div class="stat-card">
+            <div class="number">{{ stats['total_views'] }}</div>
+            <div class="label">总浏览量</div>
+        </div>
+        <div class="stat-card">
+            <div class="number">{{ stats['total_comments'] }}</div>
+            <div class="label">总评论数</div>
+        </div>
+        <div class="stat-card">
+            <div class="number">{{ stats['today_articles'] }}</div>
+            <div class="label">今日新增</div>
+        </div>
+        <div class="stat-card">
+            <div class="number">{{ stats['today_comments'] }}</div>
+            <div class="label">今日评论</div>
+        </div>
+    </div>
+
+    <!-- 排行榜主体 -->
+    <div class="rank-main">
+        <!-- 热门文章排行榜 -->
+        <div class="rank-section">
+            <div class="section-header">
+                <h2>🔥 热门文章</h2>
+                <span class="period">最近30天</span>
+            </div>
+            <ul class="article-rank-list">
+                {% for i, article in enumerate(hot_articles) %}
+                <li class="article-rank-item">
+                    <div class="rank-number {% if i < 3 %}top-{{ i+1 }}{% end %}">
+                        {{ i+1 }}
+                    </div>
+                    <div class="article-info">
+                        <h3>
+                            <a href="{{ reverse_url('blog.view_article') }}?id={{ article['id'] }}">
+                                {{ escape(article['title']) }}
+                            </a>
+                        </h3>
+                        <div class="article-meta">
+                            <span>👤 {{ escape(article['author']) }}</span>
+                            <span>👁️ {{ article['views'] }}</span>
+                            <span>👍 {{ article['likes'] }}</span>
+                            <span>💬 {{ article['comments'] }}</span>
+                        </div>
+                    </div>
+                </li>
+                {% end %}
+            </ul>
+        </div>
+
+        <!-- 热门作者排行榜 -->
+        <div class="rank-section">
+            <div class="section-header">
+                <h2>🏆 热门作者</h2>
+                <span class="period">按文章数</span>
+            </div>
+            <ul class="author-rank-list">
+                {% for i, author in enumerate(hot_authors) %}
+                <li class="author-rank-item">
+                    <div class="author-avatar">
+                        {{ escape(author['username'][0]) }}
+                    </div>
+                    <div class="author-info">
+                        <div class="author-name">{{ escape(author['username']) }}</div>
+                        <div class="author-stats">
+                            <span>{{ author['article_count'] }} 篇</span>
+                            <span>{{ author['total_views'] }} 浏览</span>
+                            <span>{{ author['total_likes'] }} 赞</span>
+                        </div>
+                    </div>
+                </li>
+                {% end %}
+            </ul>
+        </div>
+
+        <!-- 热门标签 -->
+        <div class="rank-section">
+            <div class="section-header">
+                <h2>🏷️ 热门标签</h2>
+                <span class="period">按使用频率</span>
+            </div>
+            <div class="tag-cloud">
+                {% for tag in hot_tags %}
+                <a href="#" class="tag-item tag-{{ tag['color'] }}">
+                    {{ escape(tag['name']) }} ({{ tag['count'] }})
+                </a>
+                {% end %}
+            </div>
+        </div>
+
+        <!-- 活跃用户 -->
+        <div class="rank-section">
+            <div class="section-header">
+                <h2>💬 活跃用户</h2>
+                <span class="period">最近24小时</span>
+            </div>
+            <div class="active-users-list">
+                {% for user in active_users %}
+                <div class="active-user">
+                    <div class="user-avatar">
+                        {{ escape(user['username'][0]) }}
+                    </div>
+                    <div class="user-info">
+                        <div class="user-name">{{ escape(user['username']) }}</div>
+                        <div class="user-status {% if user['online'] %}status-online{% else %}status-offline{% end %}">
+                            {% if user['online'] %}在线{% else %}{{ escape(user['last_login']) }}{% end %}
+                        </div>
+                    </div>
+                </div>
+                {% end %}
+            </div>
+        </div>
+    </div>
+</div>
+{% end %}
+
+{% block extra_js %}
+<script src="{{ static_url('ranking/rank.js') }}"></script>
+{% end %}

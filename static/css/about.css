@@ -1,0 +1,45 @@
+.about-section {
+    padding: 60px 0;
+    text-align: center;
+}
+
+.about-section h1 {
+    font-size: 2rem;
+    margin-bottom: 20px;
+    color: #2575fc;
+}
+
+.about-section .intro {
+    font-size: 1.1rem;
+    color: #555;
+    max-width: 700px;
+    margin: 0 auto 40px;
+    line-height: 1.8;
+}
+
+.about-content {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 25px;
+}
+
+.about-card {
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    padding: 25px;
+    width: 300px;
+    text-align: left;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.about-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+}
+
+.about-card h2 {
+    color: #6a11cb;
+    margin-bottom: 10px;
+}
