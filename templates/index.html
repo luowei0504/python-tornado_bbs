@@ -11,9 +11,9 @@
     {% if welcome_msg %}
         <h1>{{ escape(welcome_msg) }}</h1>
     {% else %}
-        <h1><欢迎来到MC></欢迎来到MC></h1>
+        <h1>欢迎来到MC</h1>
     {% end %}
-    <p>探索你的MC！</p>
+    <p>探索你的MC{% if current_user_info %}, {{ escape(current_user_info['username']) }}{% end %}！</p>
 </div>
 
 <div class="main-content container">
@@ -28,7 +28,7 @@
                     {% for article in articles %}
                     <div class="blog-card">
                         <h3>
-                            <a href="/blog/view_article?id={{ article['id'] }}">
+                            <a href="/post/{{ article['id'] }}">
                                 {{ escape(article['title']) }}
                             </a>
                         </h3>
@@ -37,7 +37,7 @@
                         </p>
                         <p class="excerpt">{{ escape(article.get('summary', '')) }}</p>
                         <div class="read-more">
-                            <a href="/main/view_article?id={{ article['id'] }}">阅读全文→</a>
+                            <a href="/post/{{ article['id'] }}">阅读全文→</a>
                         </div>
                     </div>
                     {% end %}
@@ -51,6 +51,45 @@
                         {% end %}
                     </div>
                 {% end %}
+        </div>
+    </div>
+    <div class="sidebar">
+        <!-- 热门标签 -->
+        <div class="widget">
+            <h3>热门标签</h3>
+            <div class="tag-cloud">
+                {% if hot_tags %}
+                    {% for tag in hot_tags %}
+                        <a href="/tags/{{ tag['id'] }}" class="tag-item">
+                            {{ escape(tag['name']) }}
+                            <span class="tag-count">({{ tag['post_count'] }})</span>
+                        </a>
+                    {% end %}
+                {% else %}
+                    <p>暂无标签</p>
+                {% end %}
+            </div>
+        </div>
+
+        <!-- 热门文章 -->
+        <div class="widget">
+            <h3>热门文章</h3>
+            <ul class="hot-posts-list">
+                {% if hot_posts %}
+                    {% for post in hot_posts %}
+                        <li class="hot-post-item">
+                            <a href="/post/{{ post['id'] }}" class="hot-post-title">
+                                {{ escape(post['title']) }}
+                            </a>
+                            <p class="hot-post-meta">
+                                浏览: {{ post['view_count'] }} | 评论: {{ post['comment_count'] }}
+                            </p>
+                        </li>
+                    {% end %}
+                {% else %}
+                    <p>暂无热门文章</p>
+                {% end %}
+            </ul>
         </div>
     </div>
 </div>

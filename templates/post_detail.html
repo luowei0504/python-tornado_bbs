@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block title %}{{ escape(article['title']) }} - MC论坛{% end %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ static_url('css/post_detail.css') }}">
+{% end %}
+
+{% block content %}
+<div class="post-detail-container">
+    <!-- 文章标题和元信息 -->
+    <article class="post-detail">
+        <h1 class="post-title">{{ escape(article['title']) }}</h1>
+        
+        <div class="post-meta">
+            <span class="post-author">作者: {{ escape(article['username']) }}</span>
+            <span class="post-date">发布时间: {{ escape(article['created_at']) }}</span>
+            <span class="post-views">浏览量: {{ article['views'] }}</span>
+            <span class="post-likes">点赞: {{ article['likes'] }}</span>
+            <span class="post-comments">评论: {{ article['comments'] }}</span>
+        </div>
+        
+        <!-- 文章内容 -->
+        <div class="post-content">
+            {{ article['content']|safe }}
+        </div>
+        
+        <!-- 文章操作按钮 -->
+        <div class="post-actions">
+            <button class="btn-like">👍 点赞</button>
+            <button class="btn-comment">💬 评论</button>
+            <button class="btn-share">📤 分享</button>
+        </div>
+    </article>
+    
+    <!-- 侧边栏 -->
+    <aside class="post-sidebar">
+        <!-- 作者信息 -->
+        <div class="author-info">
+            <h3>作者信息</h3>
+            <div class="author-avatar">{{ escape(article['username'][0]) }}</div>
+            <div class="author-name">{{ escape(article['username']) }}</div>
+            <div class="author-stats">
+                <span>文章数: {{ article['user_posts']|default(0) }}</span>
+                <span>粉丝数: {{ article['user_followers']|default(0) }}</span>
+            </div>
+            <button class="btn-follow">➕ 关注</button>
+        </div>
+        
+        <!-- 相关推荐 -->
+        <div class="related-posts">
+            <h3>相关推荐</h3>
+            <ul class="related-list">
+                <!-- 这里可以添加相关文章列表 -->
+            </ul>
+        </div>
+    </aside>
+    
+    <!-- 评论区 -->
+    <div class="comments-section">
+        <h3>评论</h3>
+        <div class="comment-form">
+            <textarea placeholder="写下你的评论..." rows="4"></textarea>
+            <button class="btn-submit-comment">发表评论</button>
+        </div>
+        <div class="comments-list">
+            <!-- 这里可以添加评论列表 -->
+        </div>
+    </div>
+</div>
+{% end %}
+
+{% block extra_js %}
+<script src="{{ static_url('js/post_detail.js') }}"></script>
+{% end %}

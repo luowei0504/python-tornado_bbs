@@ -9,7 +9,6 @@
 <script src="{{ static_url('js/ranking.js') }}"></script>
 {% end %}
 
-
 {% block content %}
 <div class="rank-container">
     <!-- 页面标题 -->
@@ -115,7 +114,7 @@
             </div>
             <div class="tag-cloud">
                 {% for tag in hot_tags %}
-                <a href="#" class="tag-item tag-{{ tag['color'] }}">
+                <a href="#" class="tag-item tag-default">
                     {{ escape(tag['name']) }} ({{ tag['count'] }})
                 </a>
                 {% end %}
@@ -148,6 +147,3 @@
 </div>
 {% end %}
 
-{% block extra_js %}
-<script src="{{ static_url('ranking/rank.js') }}"></script>
-{% end %}

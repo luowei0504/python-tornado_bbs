@@ -38,6 +38,15 @@
             <input type="password" id="confirm-password" name="confirm_password" class="form-input" placeholder="请再次输入密码">
         </div>
 
+        <!-- 验证码 -->
+        <div class="input-group captcha-group">
+            <span class="input-icon">🔍</span>
+            <input type="text" id="captcha" name="captcha" class="form-input captcha-input" placeholder="请输入验证码" value="{{ escape(form_data.get('captcha', '')) }}">
+            <div class="captcha-image-container">
+                <img id="captcha-image" src="{{ captcha_image }}" alt="验证码" class="captcha-image">
+            </div>
+        </div>
+
         <!-- 统一错误提示 -->
         {% if error_messages and len(error_messages) > 0 %}
             <div class="error-message">

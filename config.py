@@ -2,8 +2,9 @@ import os
 
 BASE_DIR = os.path.dirname(__file__)
 
-# 应用设置（数据库连接、模板引擎、静态文件路径等）
-settings = {
+    # 应用设置（数据库连接、模板引擎、静态文件路径等）
+class APP_Config:
+    settings = {
     #服务器设置（模板路径、静态文件路径、cookie密钥、登录URL等）
     "debug": True,
     "template_path": os.path.join(BASE_DIR, "templates"),
@@ -13,5 +14,20 @@ settings = {
     "login_url": "/login",
     "autoescape": "xhtml_escape",
     "xsrf_cookies": True,
+    }
 
-}
+#数据库配置
+class MYSQL_Config:
+    config = {
+    "host": 'localhost',
+    "port": 3306,
+    "user": 'root',
+    "password": '123456',
+    "db": 'tornado_bbs',
+    "charset": 'utf8mb4',
+    "autocommit": False,  
+    "minsize": 5,
+    "maxsize": 50,
+    "connect_timeout": 30,
+    }
+   

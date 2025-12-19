@@ -12,9 +12,17 @@
 
 {% block content %}
 {% if success_username %}
-<script>
-    alert("用户 {{ escape(success_username) }} 注册成功！\n 请用户记住自己的账户ID: {{ escape(user_id) }}!!!!! \n 如果需要修改账户ID,请在我的博客->个人资料中进行修改");
-</script>
+<div id="success-modal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3 class="modal-title">注册成功</h3>
+            <span class="close-btn">&times;</span>
+        </div>
+        <div class="modal-body">
+            <p>用户 <strong>{{ escape(success_username) }}</strong> 注册成功！</p>
+        </div>
+    </div>
+</div>
 {% end %}
 
 <div class="login-container">
@@ -34,7 +42,7 @@
 
             <div class="input-group">
                 <span class="input-icon">👤</span>
-                <input type="text" id="user_id" name="user_id" class="form-input" placeholder="请输入账号" value="{{ form_data.get('user_id', '') }}">
+                <input type="text" id="username" name="username" class="form-input" placeholder="请输入用户名" value="{{ form_data.get('username', '') }}">
             </div>
 
             <div class="input-group">

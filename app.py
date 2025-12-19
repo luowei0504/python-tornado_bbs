@@ -1,32 +1,115 @@
 import tornado.ioloop
 import tornado.web
+import asyncio
+import os
 from urls import URLPatterns
-from config import settings
+from config import APP_Config, MYSQL_Config
+from database import init_database, close_database, test_database
+from database.core import db
+# 配置日志系统
+import logging.handlers
+
+# 创建logs目录
+if not os.path.exists('logs'):
+    os.makedirs('logs')
+
+# 配置根日志
+logging.basicConfig(
+    level=logging.INFO,
+    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s',
+    datefmt='%Y-%m-%d %H:%M:%S'
+)
+
+# 配置滚动文件日志处理器
+file_handler = logging.handlers.RotatingFileHandler(
+    'logs/app.log',
+    maxBytes=10*1024*1024,  # 10MB
+    backupCount=5,           # 保留5个备份文件
+    encoding='utf-8'
+)
+file_handler.setLevel(logging.INFO)
+file_handler.setFormatter(logging.Formatter(
+    '%(asctime)s - %(name)-30s - %(levelname)-8s - %(message)s',
+    datefmt='%Y-%m-%d %H:%M:%S'
+))
+
+# 为关键模块配置独立日志
+app_logger = logging.getLogger('tornado_bbs.app')
+db_logger = logging.getLogger('tornado_bbs.database')
+web_logger = logging.getLogger('tornado_bbs.web')
+
+# 配置数据库模块的日志级别
+db_logger.setLevel(logging.INFO)
+
+# 将文件处理器添加到根日志
+logging.getLogger('').addHandler(file_handler)
+
+# 配置控制台日志格式
+console_handler = logging.StreamHandler()
+console_handler.setLevel(logging.INFO)
+console_handler.setFormatter(logging.Formatter(
+    '%(asctime)s - %(name)-20s - %(levelname)-8s - %(message)s',
+    datefmt='%Y-%m-%d %H:%M:%S'
+))
+logging.getLogger('').addHandler(console_handler)
 
 
 # 应用工厂函数(定义路由、设置、数据库连接池等)
 def make_app():
     return tornado.web.Application(
         handlers=URLPatterns.urlpatterns,
-        **settings
+        **APP_Config.settings
     )
+
+import argparse
+
+# 应用初始化函数(包括数据库初始化、应用创建、路由打印、IOLoop启动等)
+async def initialize_app(no_init_db: bool = False):
+    try:
+        # 初始化数据库（包括连接、创建表、初始化数据）
+        if not no_init_db:
+            app_logger.info("正在初始化数据库...")
+            await init_database()
+            app_logger.info("✅ 数据库初始化完成")
+        else:
+            app_logger.info("跳过数据库初始化，直接连接...")
+            await db.connect()
+        
+        # 测试数据库连接和功能
+        app_logger.info("正在测试数据库...")
+        await test_database()
+        
+        # 创建应用
+        app = make_app()
+        app.listen(8888)
+        
+        # 打印所有命名路由
+        print("=== 应用路由列表 ===")
+        for handler in URLPatterns.urlpatterns:
+            # 对于 tornado.web.URLSpec 对象
+            if hasattr(handler, 'name'):
+                print(f"URLSpec: 名称={handler.name}, 正则={handler.regex.pattern}, 处理器={handler.handler_class}")
+            # 对于元组格式的路由
+            elif isinstance(handler, tuple):
+                print(f"元组: 路径={handler[0]}, 处理器={handler[1]}, 参数字典={handler[2] if len(handler) > 2 else '无'}")
+            else:
+                print(f"其他类型: {handler}")
+        
+        print(f"服务器运行在: http://localhost:8888")
+        
+        # 保持事件循环运行
+        await asyncio.Future()  # 无限期等待，保持服务器运行
+        
+    except Exception as e:
+        app_logger.error(f"应用初始化失败: {e}")
+        raise
+    finally:
+        # 关闭数据库连接
+        app_logger.info("正在关闭数据库连接...")
+        await close_database()
+        app_logger.info("数据库连接已关闭")
 
 
 if __name__ == "__main__":
-    app = make_app()
-    app.listen(8889)
-
-    # 打印所有命名路由
-    print("=== 应用路由列表 ===")
-    for handler in URLPatterns.urlpatterns:
-        # 对于 tornado.web.URLSpec 对象
-        if hasattr(handler, 'name'):
-            print(f"URLSpec: 名称={handler.name}, 正则={handler.regex.pattern}, 处理器={handler.handler_class}")
-        # 对于元组格式的路由
-        elif isinstance(handler, tuple):
-            print(f"元组: 路径={handler[0]}, 处理器={handler[1]}, 参数字典={handler[2] if len(handler) > 2 else '无'}")
-        else:
-            print(f"其他类型: {handler}")
-
-    print(f"服务器运行在: http://localhost:8889")
-    tornado.ioloop.IOLoop.current().start()
+    # 解析命令行参数
+    asyncio.run(initialize_app(no_init_db=False))

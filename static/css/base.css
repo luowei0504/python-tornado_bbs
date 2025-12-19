@@ -1,0 +1,294 @@
+/* ===== 全局重置与基础样式 ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #f5f7fa;
+    color: #333;
+    line-height: 1.6;
+}
+
+/* ===== 链接基础样式 ===== */
+a {
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+a:hover {
+    color: #2575fc;
+}
+
+/* ===== 按钮基础样式 ===== */
+button {
+    cursor: pointer;
+    border: none;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+}
+
+button:hover {
+    opacity: 0.9;
+}
+
+/* ===== 导航栏样式 ===== */
+.navbar {
+    background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(6px); /* 玻璃质感效果 */
+}
+
+.nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+}
+
+.nav-links li {
+    margin-left: 25px;
+}
+
+.nav-links a {
+    color: #fff;
+    font-weight: 500;
+    padding: 15px 0;
+    display: block;
+    transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+    color: #d0e6ff;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #fff;
+}
+
+/* ===== 下拉菜单组件 ===== */
+.dropdown {
+    position: relative;
+}
+
+.dropbtn {
+    color: #fff;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 0;
+    padding: 15px 0;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+/* 下拉箭头图标 */
+.dropbtn::after {
+    content: "▾";
+    font-size: 1rem;
+    transition: transform 0.3s ease;
+}
+
+/* 下拉菜单内容区域 */
+.dropdown-content {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    min-width: 150px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.97);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    backdrop-filter: blur(4px);
+    animation: fadeIn 0.25s ease forwards;
+    text-align: left;
+    padding: 5px 0;
+}
+
+/* 下拉菜单渐入动画 */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.dropdown-content li {
+    list-style: none;
+}
+
+/* 下拉菜单项样式 */
+.dropdown-content a {
+    color: #333;
+    display: block;
+    padding: 8px 14px;
+    font-size: 15px;
+    font-weight: 500;
+    text-align: left;
+    transition: all 0.25s ease;
+}
+
+/* 下拉菜单项悬停效果 */
+.dropdown-content a:hover {
+    background: #eaf3ff;
+    color: #2575fc;
+    padding-left: 18px;
+}
+
+/* 悬停显示下拉菜单 */
+.dropdown:hover .dropdown-content {
+    display: block;
+}
+
+/* 悬停时父级链接高亮 */
+.dropdown:hover .dropbtn {
+    color: #e0edff;
+}
+
+/* ===== 页脚样式 ===== */
+.footer {
+    background-color: #2c3e50;
+    color: #ecf0f1;
+    padding: 40px 0 20px;
+    margin-top: 40px;
+}
+
+.footer-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    padding: 0 20px;
+}
+
+.footer-section {
+    flex: 1;
+    min-width: 250px;
+    margin-bottom: 20px;
+    padding: 0 15px;
+}
+
+.footer-section h3 {
+    font-size: 1.3rem;
+    margin-bottom: 20px;
+    color: #3498db;
+}
+
+.footer-section p,
+.footer-section li {
+    margin-bottom: 10px;
+}
+
+.footer-section ul {
+    list-style: none;
+}
+
+.footer-section a {
+    color: #ecf0f1;
+}
+
+/* 页脚底部版权区域 */
+.footer-bottom {
+    text-align: center;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    margin-top: 20px;
+}
+
+
+/* ===== 布局容器 ===== */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* ===== 登录消息提示组件 ===== */
+/*.alert {*/
+/*    padding: 10px;*/
+/*    margin-bottom: 15px;*/
+/*    border-radius: 5px;*/
+/*    font-weight: bold;*/
+/*    text-align: center;*/
+/*}*/
+
+/*.alert.success {*/
+/*    background-color: #4CAF50;*/
+/*    color: white;*/
+/*}*/
+
+/*.alert.error {*/
+/*    background-color: #f44336;*/
+/*    color: white;*/
+/*}*/
+
+/* ===== 搜索框样式 ===== */
+.search-box {
+    display: flex;
+    align-items: center;
+    width: 100%;       /* 改为100%，根据父容器自适应 */
+    max-width: 300px;  /* 最大宽度 */
+    height: 38px;
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 30px;
+    overflow: hidden;
+    backdrop-filter: blur(6px);
+    transition: all 0.3s ease;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+
+.search-box:hover,
+.search-box:focus-within {
+    background: rgba(255, 255, 255, 0.25);
+    border-color: rgba(255, 255, 255, 0.6);
+    box-shadow: 0 0 10px rgba(37, 117, 252, 0.4);
+}
+
+.search-box input {
+    flex: 0.8;           /* 占满剩余空间 */
+    border: none;
+    outline: none;
+    background: transparent;
+    color: #fff;
+    padding: 0 15px;
+    font-size: 0.95rem;
+}
+
+
+.search-box input::placeholder {
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.search-box button {
+    flex: 1;
+    padding: 0 20px;
+    height: 100%;
+    background: linear-gradient(135deg, #6a11cb, #2575fc);
+    color: #fff;
+    border: none;
+    cursor: pointer;
+    font-weight: 700;
+    border-radius: 2px;
+    transition: background 0.3s ease, transform 0.2s ease;
+}
+
+
+.search-box button:hover {
+    background: linear-gradient(135deg, #7b2ff7, #3a8efc);
+    transform: scale(1.05);
+}

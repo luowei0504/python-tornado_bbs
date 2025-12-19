@@ -1,0 +1,125 @@
+/* 页面整体居中布局 */
+.register-container {
+    width: 380px;
+    margin: 80px auto;
+    padding: 40px 30px;
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+    text-align: center;
+    font-family: 'Microsoft YaHei', sans-serif;
+}
+
+/* 标题 */
+.register-container h2 {
+    margin-bottom: 25px;
+    color: #333;
+    font-size: 26px;
+    letter-spacing: 1px;
+}
+
+/* 输入框组 */
+.input-group {
+    position: relative;
+    margin-bottom: 20px;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 10px 40px 10px 38px;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    outline: none;
+    font-size: 15px;
+    transition: 0.3s;
+}
+
+.input-group input:focus {
+    border-color: #4a90e2;
+    box-shadow: 0 0 4px rgba(74, 144, 226, 0.3);
+}
+
+/* 图标 */
+.input-icon {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 18px;
+    color: #888;
+}
+
+/* 验证码输入区 */
+.captcha-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.captcha-group input {
+    flex: 1;
+}
+
+.captcha-group img {
+    height: 40px;
+    cursor: pointer;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    transition: 0.3s;
+}
+
+.captcha-group img:hover {
+    border-color: #4a90e2;
+}
+
+/* 注册按钮样式 */
+.btn {
+    width: 100%;
+    padding: 0.8rem;
+    background-color: #4a90e2; /* 蓝色 */
+    color: #fff;
+    border-radius: 8px;
+    font-size: 1rem;
+    margin-top: 1rem;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(74,108,247,0.3);
+    transition: all 0.3s ease;
+}
+
+button[type="submit"]:hover {
+    background-color: #357ABD;
+}
+
+/* 登录链接 */
+.switch-link {
+    margin-top: 15px;
+    font-size: 14px;
+    color: #666;
+}
+
+.switch-link a {
+    color: #4a90e2;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.switch-link a:hover {
+    text-decoration: underline;
+}
+#captchaImg {
+    height: 40px;
+    cursor: pointer;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}
+
+.captcha-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.captcha-group .form-input {
+    flex: 1;
+}

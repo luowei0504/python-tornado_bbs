@@ -1,1 +1,401 @@
-﻿<!-- list.html -->
+﻿{% extends "base.html" %}
+
+{% block title %}个人中心 - BBS社区{% end %}
+
+{% block content %}
+<div class="row">
+    <!-- 左侧个人信息 -->
+    <div class="col-lg-4">
+        <div class="card shadow-sm mb-4">
+            <div class="card-body text-center">
+                <!-- 头像区域 -->
+                <div class="mb-3">
+                    {% if user.avatar %}
+                    <img src="{{ user.avatar }}" class="rounded-circle shadow" width="120" height="120" alt="头像">
+                    {% else %}
+                    <div class="mx-auto rounded-circle bg-light d-flex align-items-center justify-content-center"
+                         style="width: 120px; height: 120px;">
+                        <i class="bi bi-person-circle display-1 text-muted"></i>
+                    </div>
+                    {% end %}
+                    <button class="btn btn-sm btn-outline-primary mt-2" data-bs-toggle="modal" data-bs-target="#avatarModal">
+                        <i class="bi bi-camera"></i> 更换头像
+                    </button>
+                </div>
+
+                <!-- 基本信息 -->
+                <h4 class="mb-1">{{ user.username }}</h4>
+                {% if user.nickname %}
+                <p class="text-muted">@{{ user.nickname }}</p>
+                {% end %}
+
+                <!-- 等级/徽章 -->
+                <div class="mb-3">
+                    <span class="badge bg-warning">
+                        <i class="bi bi-star-fill"></i> 等级 {{ user.level or 1 }}
+                    </span>
+                    <span class="badge bg-info">
+                        <i class="bi bi-award-fill"></i> VIP {{ user.vip_level or 0 }}
+                    </span>
+                </div>
+
+                <!-- 个人简介 -->
+                <p class="text-muted">{{ user.bio or '这个人很懒，还没有写简介~' }}</p>
+
+                <!-- 统计信息 -->
+                <div class="row text-center mt-4">
+                    <div class="col-4">
+                        <div class="h5 mb-0">{{ user.post_count or 0 }}</div>
+                        <small class="text-muted">帖子</small>
+                    </div>
+                    <div class="col-4">
+                        <div class="h5 mb-0">{{ user.comment_count or 0 }}</div>
+                        <small class="text-muted">评论</small>
+                    </div>
+                    <div class="col-4">
+                        <div class="h5 mb-0">{{ user.follower_count or 0 }}</div>
+                        <small class="text-muted">粉丝</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 快捷操作 -->
+        <div class="card shadow-sm">
+            <div class="card-header bg-white">
+                <h6 class="mb-0"><i class="bi bi-lightning"></i> 快捷操作</h6>
+            </div>
+            <div class="list-group list-group-flush">
+                <a href="#" class="list-group-item list-group-item-action">
+                    <i class="bi bi-pencil me-2"></i> 发布新帖
+                </a>
+                <a href="#" class="list-group-item list-group-item-action">
+                    <i class="bi bi-bookmark me-2"></i> 我的收藏
+                </a>
+                <a href="#" class="list-group-item list-group-item-action">
+                    <i class="bi bi-bell me-2"></i> 消息通知
+                    <span class="badge bg-danger float-end">3</span>
+                </a>
+                <a href="#" class="list-group-item list-group-item-action">
+                    <i class="bi bi-gear me-2"></i> 账户设置
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- 右侧内容 -->
+    <div class="col-lg-8">
+        <!-- 导航标签 -->
+        <ul class="nav nav-tabs mb-4" id="userTab" role="tablist">
+            <li class="nav-item" role="presentation">
+                <button class="nav-link active" id="posts-tab" data-bs-toggle="tab"
+                        data-bs-target="#posts" type="button">
+                    <i class="bi bi-file-text"></i> 我的帖子
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="comments-tab" data-bs-toggle="tab"
+                        data-bs-target="#comments" type="button">
+                    <i class="bi bi-chat-left-text"></i> 我的评论
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="activity-tab" data-bs-toggle="tab"
+                        data-bs-target="#activity" type="button">
+                    <i class="bi bi-clock-history"></i> 最近动态
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="follow-tab" data-bs-toggle="tab"
+                        data-bs-target="#follow" type="button">
+                    <i class="bi bi-people"></i> 我的关注
+                </button>
+            </li>
+        </ul>
+
+        <!-- 标签内容 -->
+        <div class="tab-content" id="userTabContent">
+            <!-- 我的帖子 -->
+            <div class="tab-pane fade show active" id="posts">
+                <div class="card shadow-sm">
+                    <div class="card-body">
+                        {% if my_posts %}
+                        <div class="list-group list-group-flush">
+                            {% for post in my_posts %}
+                            <div class="list-group-item">
+                                <div class="d-flex justify-content-between align-items-start">
+                                    <div>
+                                        <h6 class="mb-1">
+                                            <a href="#" class="text-decoration-none">{{ post.title }}</a>
+                                        </h6>
+                                        <small class="text-muted">
+                                            <i class="bi bi-clock"></i> {{ post.created_at }} ·
+                                            <i class="bi bi-eye"></i> {{ post.views }} 浏览 ·
+                                            <i class="bi bi-chat"></i> {{ post.comments }} 评论
+                                        </small>
+                                    </div>
+                                    <div class="dropdown">
+                                        <button class="btn btn-sm btn-outline-secondary dropdown-toggle"
+                                                type="button" data-bs-toggle="dropdown">
+                                            操作
+                                        </button>
+                                        <ul class="dropdown-menu dropdown-menu-end">
+                                            <li><a class="dropdown-item" href="#"><i class="bi bi-pencil"></i> 编辑</a></li>
+                                            <li><a class="dropdown-item" href="#"><i class="bi bi-trash"></i> 删除</a></li>
+                                            <li><a class="dropdown-item" href="#"><i class="bi bi-share"></i> 分享</a></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            {% end %}
+                        </div>
+                        {% else %}
+                        <div class="text-center py-5">
+                            <i class="bi bi-file-text display-1 text-muted mb-3"></i>
+                            <p class="text-muted">还没有发布过帖子</p>
+                            <a href="#" class="btn btn-primary">发布第一篇帖子</a>
+                        </div>
+                        {% end %}
+                    </div>
+                </div>
+            </div>
+
+            <!-- 我的评论 -->
+            <div class="tab-pane fade" id="comments">
+                <div class="card shadow-sm">
+                    <div class="card-body">
+                        {% if my_comments %}
+                        <div class="list-group list-group-flush">
+                            {% for comment in my_comments %}
+                            <div class="list-group-item">
+                                <div class="d-flex">
+                                    <div class="flex-shrink-0">
+                                        {% if comment.post_avatar %}
+                                        <img src="{{ comment.post_avatar }}" class="rounded" width="60" height="60" alt="帖子封面">
+                                        {% else %}
+                                        <div class="bg-light rounded d-flex align-items-center justify-content-center"
+                                             style="width: 60px; height: 60px;">
+                                            <i class="bi bi-file-text text-muted"></i>
+                                        </div>
+                                        {% end %}
+                                    </div>
+                                    <div class="flex-grow-1 ms-3">
+                                        <h6 class="mb-1">{{ comment.post_title }}</h6>
+                                        <p class="mb-1 text-muted">{{ comment.content }}</p>
+                                        <small class="text-muted">
+                                            <i class="bi bi-clock"></i> {{ comment.created_at }} ·
+                                            <i class="bi bi-hand-thumbs-up"></i> {{ comment.likes }}
+                                        </small>
+                                    </div>
+                                </div>
+                            </div>
+                            {% end %}
+                        </div>
+                        {% else %}
+                        <div class="text-center py-5">
+                            <i class="bi bi-chat-left-text display-1 text-muted mb-3"></i>
+                            <p class="text-muted">还没有发表过评论</p>
+                        </div>
+                        {% end %}
+                    </div>
+                </div>
+            </div>
+
+            <!-- 最近动态 -->
+            <div class="tab-pane fade" id="activity">
+                <div class="card shadow-sm">
+                    <div class="card-body">
+                        <ul class="timeline">
+                            {% for activity in activities %}
+                            <li class="timeline-item">
+                                <div class="timeline-badge">
+                                    <i class="bi bi-{{ activity.icon }}"></i>
+                                </div>
+                                <div class="timeline-panel">
+                                    <div class="timeline-heading">
+                                        <h6 class="timeline-title">{{ activity.title }}</h6>
+                                        <p class="text-muted">
+                                            <small><i class="bi bi-clock"></i> {{ activity.time }}</small>
+                                        </p>
+                                    </div>
+                                    <div class="timeline-body">
+                                        <p>{{ activity.description }}</p>
+                                    </div>
+                                </div>
+                            </li>
+                            {% end %}
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 我的关注 -->
+            <div class="tab-pane fade" id="follow">
+                <div class="card shadow-sm">
+                    <div class="card-body">
+                        {% if following %}
+                        <div class="row">
+                            {% for user in following %}
+                            <div class="col-md-6 mb-3">
+                                <div class="card border">
+                                    <div class="card-body d-flex align-items-center">
+                                        <div class="flex-shrink-0">
+                                            {% if user.avatar %}
+                                            <img src="{{ user.avatar }}" class="rounded-circle" width="50" height="50" alt="头像">
+                                            {% else %}
+                                            <i class="bi bi-person-circle fs-3 text-muted"></i>
+                                            {% end %}
+                                        </div>
+                                        <div class="flex-grow-1 ms-3">
+                                            <h6 class="mb-0">{{ user.username }}</h6>
+                                            <small class="text-muted">{{ user.bio or '暂无简介' }}</small>
+                                        </div>
+                                        <button class="btn btn-sm btn-outline-secondary">取消关注</button>
+                                    </div>
+                                </div>
+                            </div>
+                            {% end %}
+                        </div>
+                        {% else %}
+                        <div class="text-center py-5">
+                            <i class="bi bi-people display-1 text-muted mb-3"></i>
+                            <p class="text-muted">还没有关注任何人</p>
+                            <a href="#" class="btn btn-primary">去发现用户</a>
+                        </div>
+                        {% end %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 头像上传模态框 -->
+<div class="modal fade" id="avatarModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">更换头像</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div class="text-center mb-3">
+                    <div id="avatarPreview" class="mx-auto rounded-circle bg-light d-flex align-items-center justify-content-center mb-3"
+                         style="width: 150px; height: 150px;">
+                        {% if user.avatar %}
+                        <img src="{{ user.avatar }}" class="rounded-circle" width="150" height="150" alt="当前头像">
+                        {% else %}
+                        <i class="bi bi-person-circle display-1 text-muted"></i>
+                        {% end %}
+                    </div>
+                    <input type="file" class="form-control" id="avatarUpload" accept="image/*">
+                    <div class="form-text">支持 JPG, PNG 格式，大小不超过 2MB</div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">取消</button>
+                <button type="button" class="btn btn-primary" id="saveAvatar">保存头像</button>
+            </div>
+        </div>
+    </div>
+</div>
+{% end %}
+
+{% block extra_css %}
+<style>
+.timeline {
+    list-style: none;
+    padding: 0;
+    position: relative;
+}
+
+.timeline:before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: #e9ecef;
+    left: 30px;
+    margin-left: -1.5px;
+}
+
+.timeline-item {
+    margin-bottom: 20px;
+    position: relative;
+}
+
+.timeline-badge {
+    color: #fff;
+    width: 40px;
+    height: 40px;
+    line-height: 40px;
+    font-size: 1.2em;
+    text-align: center;
+    position: absolute;
+    top: 0;
+    left: 30px;
+    margin-left: -20px;
+    background-color: #0d6efd;
+    border-radius: 50%;
+    z-index: 100;
+}
+
+.timeline-panel {
+    margin-left: 70px;
+    position: relative;
+    padding: 20px;
+    border-radius: 8px;
+    background: #f8f9fa;
+    border: 1px solid #e9ecef;
+}
+</style>
+{% end %}
+
+{% block extra_js %}
+<script>
+// 头像上传预览
+document.getElementById('avatarUpload').addEventListener('change', function(e) {
+    const file = e.target.files[0];
+    if (file) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            document.getElementById('avatarPreview').innerHTML =
+                `<img src="${e.target.result}" class="rounded-circle" width="150" height="150" alt="新头像">`;
+        };
+        reader.readAsDataURL(file);
+    }
+});
+
+// 保存头像
+document.getElementById('saveAvatar').addEventListener('click', function() {
+    const fileInput = document.getElementById('avatarUpload');
+    if (!fileInput.files[0]) {
+        alert('请选择一张图片');
+        return;
+    }
+
+    // 这里应该发送AJAX请求到服务器保存头像
+    const formData = new FormData();
+    formData.append('avatar', fileInput.files[0]);
+
+    fetch('/upload-avatar', {
+        method: 'POST',
+        body: formData
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            alert('头像更新成功！');
+            location.reload();
+        } else {
+            alert('头像更新失败：' + data.message);
+        }
+    })
+    .catch(error => {
+        console.error('Error:', error);
+        alert('上传过程中出现错误');
+    });
+});
+</script>
+{% end %}

@@ -1,0 +1,584 @@
+import logging
+from typing import Dict, List, Optional, Any, Tuple, Union
+from .models import UserStatus, PostStatus, CommentStatus
+
+# 创建日志记录器
+logger = logging.getLogger(__name__)
+
+# 数据库查询工具类
+class DatabaseQuery:
+    def __init__(self, db):
+        self.db = db
+
+    # 用户相关查询
+    async def get_user_by_id(self, user_id: int) -> Optional[Dict]:
+        """根据ID获取用户信息"""
+        sql = """
+        SELECT id, username, email, avatar, score, status, 
+               last_login_time, last_login_ip, created_at
+        FROM users 
+        WHERE id = %s AND deleted_at IS NULL
+        """
+        return await self.db.fetchone(sql, (user_id,))
+
+    async def get_user_by_username(self, username: str) -> Optional[Dict]:
+        """根据用户名获取用户信息"""
+        sql = """
+        SELECT id, username, password_hash, email, avatar, score, status
+        FROM users 
+        WHERE username = %s AND deleted_at IS NULL
+        """
+        return await self.db.fetchone(sql, (username,))
+
+    async def get_user_by_email(self, email: str) -> Optional[Dict]:
+        """根据邮箱获取用户信息"""
+        sql = """
+        SELECT id, username, password_hash, email, avatar, score, status
+        FROM users 
+        WHERE email = %s AND deleted_at IS NULL
+        """
+        return await self.db.fetchone(sql, (email,))
+
+    async def update_user_login_info(self, user_id: int, ip_address: str) -> bool:
+        """更新用户登录信息"""
+        sql = """
+        UPDATE users 
+        SET last_login_time = NOW(), 
+            last_login_ip = %s,
+            updated_at = NOW()
+        WHERE id = %s
+        """
+        try:
+            affected = await self.db.execute(sql, (ip_address, user_id))
+            return affected > 0
+        except Exception as e:
+            logger.error(f"更新用户登录信息失败: {e}")
+            return False
+
+    # ============================================================================
+    # 帖子相关查询
+    # ============================================================================
+
+    async def get_post_by_id(self, post_id: int) -> Optional[Dict]:
+        """根据ID获取帖子"""
+        sql = """
+        SELECT p.*, u.username, u.avatar, u.score as user_score
+        FROM posts p
+        JOIN users u ON p.user_id = u.id
+        WHERE p.id = %s AND p.deleted_at IS NULL AND u.deleted_at IS NULL
+        """
+        return await self.db.fetchone(sql, (post_id,))
+
+    async def get_posts(self, page: int = 1, page_size: int = 20,
+                        status: int = PostStatus.NORMAL.value,
+                        is_passed: bool = True) -> Dict:
+        """获取帖子列表（分页）"""
+        offset = (page - 1) * page_size
+
+        sql = """
+        SELECT p.*, u.username, u.avatar,
+               GROUP_CONCAT(t.name) as tag_names
+        FROM posts p
+        JOIN users u ON p.user_id = u.id
+        LEFT JOIN post_tags pt ON p.id = pt.post_id
+        LEFT JOIN tags t ON pt.tag_id = t.id
+        WHERE p.status = %s 
+          AND p.is_passed = %s
+          AND p.deleted_at IS NULL
+          AND u.deleted_at IS NULL
+        GROUP BY p.id
+        ORDER BY p.created_at DESC
+        LIMIT %s OFFSET %s
+        """
+
+        posts = await self.db.fetchall(sql, (status, is_passed, page_size, offset))
+
+        # 处理标签
+        for post in posts:
+            if post['tag_names']:
+                post['tags'] = post['tag_names'].split(',')
+            else:
+                post['tags'] = []
+            del post['tag_names']
+
+        # 查询总数
+        count_sql = """
+        SELECT COUNT(*) as total
+        FROM posts p
+        JOIN users u ON p.user_id = u.id
+        WHERE p.status = %s 
+          AND p.is_passed = %s
+          AND p.deleted_at IS NULL
+          AND u.deleted_at IS NULL
+        """
+        total_result = await self.db.fetchone(count_sql, (status, is_passed))
+        total = total_result['total'] if total_result else 0
+
+        return {
+            'posts': posts,
+            'total': total,
+            'page': page,
+            'page_size': page_size,
+            'total_pages': (total + page_size - 1) // page_size
+        }
+
+    async def get_posts_by_user(self, user_id: int, page: int = 1,
+                                page_size: int = 20) -> Dict:
+        """获取用户发布的帖子"""
+        offset = (page - 1) * page_size
+
+        sql = """
+        SELECT p.*, u.username, u.avatar,
+               GROUP_CONCAT(t.name) as tag_names
+        FROM posts p
+        JOIN users u ON p.user_id = u.id
+        LEFT JOIN post_tags pt ON p.id = pt.post_id
+        LEFT JOIN tags t ON pt.tag_id = t.id
+        WHERE p.user_id = %s 
+          AND p.status = %s
+          AND p.deleted_at IS NULL
+          AND u.deleted_at IS NULL
+        GROUP BY p.id
+        ORDER BY p.created_at DESC
+        LIMIT %s OFFSET %s
+        """
+
+        posts = await self.db.fetchall(sql, (user_id, PostStatus.NORMAL.value, page_size, offset))
+
+        for post in posts:
+            if post['tag_names']:
+                post['tags'] = post['tag_names'].split(',')
+            else:
+                post['tags'] = []
+            del post['tag_names']
+
+        count_sql = """
+        SELECT COUNT(*) as total
+        FROM posts p
+        WHERE p.user_id = %s 
+          AND p.status = %s
+          AND p.deleted_at IS NULL
+        """
+        total_result = await self.db.fetchone(count_sql, (user_id, PostStatus.NORMAL.value))
+        total = total_result['total'] if total_result else 0
+
+        return {
+            'posts': posts,
+            'total': total,
+            'page': page,
+            'page_size': page_size
+        }
+
+    async def increment_post_view_count(self, post_id: int) -> bool:
+        """增加帖子浏览数"""
+        sql = """
+        UPDATE posts 
+        SET view_count = view_count + 1,
+            updated_at = NOW()
+        WHERE id = %s
+        """
+        try:
+            affected = await self.db.execute(sql, (post_id,))
+            return affected > 0
+        except Exception as e:
+            logger.error(f"增加帖子浏览数失败: {e}")
+            return False
+
+    async def get_post_tags(self, post_id: int) -> List[Dict]:
+        """获取帖子的标签"""
+        sql = """
+        SELECT t.id, t.name, t.description
+        FROM tags t
+        JOIN post_tags pt ON t.id = pt.tag_id
+        WHERE pt.post_id = %s
+        """
+        return await self.db.fetchall(sql, (post_id,))
+
+    # ============================================================================
+    # 标签相关查询
+    # ============================================================================
+
+    async def get_all_tags(self) -> List[Dict]:
+        """获取所有标签"""
+        sql = """
+        SELECT t.*, COUNT(pt.post_id) as post_count
+        FROM tags t
+        LEFT JOIN post_tags pt ON t.id = pt.tag_id
+        GROUP BY t.id
+        ORDER BY post_count DESC, t.name
+        """
+        return await self.db.fetchall(sql)
+
+    async def get_tag_by_name(self, name: str) -> Optional[Dict]:
+        """根据名称获取标签"""
+        sql = "SELECT * FROM tags WHERE name = %s"
+        return await self.db.fetchone(sql, (name,))
+
+    async def get_posts_by_tag(self, tag_id: int, page: int = 1,
+                               page_size: int = 20) -> Dict:
+        """根据标签获取帖子"""
+        offset = (page - 1) * page_size
+
+        sql = """
+        SELECT p.*, u.username, u.avatar
+        FROM posts p
+        JOIN users u ON p.user_id = u.id
+        JOIN post_tags pt ON p.id = pt.post_id
+        WHERE pt.tag_id = %s 
+          AND p.status = %s
+          AND p.is_passed = TRUE
+          AND p.deleted_at IS NULL
+          AND u.deleted_at IS NULL
+        ORDER BY p.created_at DESC
+        LIMIT %s OFFSET %s
+        """
+
+        posts = await self.db.fetchall(sql, (tag_id, PostStatus.NORMAL.value, page_size, offset))
+
+        count_sql = """
+        SELECT COUNT(*) as total
+        FROM posts p
+        JOIN post_tags pt ON p.id = pt.post_id
+        WHERE pt.tag_id = %s 
+          AND p.status = %s
+          AND p.is_passed = TRUE
+          AND p.deleted_at IS NULL
+        """
+        total_result = await self.db.fetchone(count_sql, (tag_id, PostStatus.NORMAL.value))
+        total = total_result['total'] if total_result else 0
+
+        return {
+            'posts': posts,
+            'total': total,
+            'page': page,
+            'page_size': page_size
+        }
+
+    # ============================================================================
+    # 评论相关查询
+    # ============================================================================
+
+    async def get_comments_by_post(self, post_id: int, page: int = 1,
+                                   page_size: int = 50) -> Dict:
+        """获取帖子的评论"""
+        offset = (page - 1) * page_size
+
+        # 获取顶级评论
+        sql = """
+        SELECT c.*, u.username, u.avatar
+        FROM comments c
+        JOIN users u ON c.user_id = u.id
+        WHERE c.post_id = %s 
+          AND c.parent_id IS NULL
+          AND c.status = %s
+          AND c.deleted_at IS NULL
+          AND u.deleted_at IS NULL
+        ORDER BY c.created_at ASC
+        LIMIT %s OFFSET %s
+        """
+
+        comments = await self.db.fetchall(sql, (post_id, CommentStatus.NORMAL.value, page_size, offset))
+
+        # 获取每个评论的子评论
+        for comment in comments:
+            child_sql = """
+            SELECT c.*, u.username, u.avatar
+            FROM comments c
+            JOIN users u ON c.user_id = u.id
+            WHERE c.parent_id = %s
+              AND c.status = %s
+              AND c.deleted_at IS NULL
+              AND u.deleted_at IS NULL
+            ORDER BY c.created_at ASC
+            """
+            child_comments = await self.db.fetchall(child_sql, (comment['id'], CommentStatus.NORMAL.value))
+            comment['replies'] = child_comments
+
+        count_sql = """
+        SELECT COUNT(*) as total
+        FROM comments c
+        JOIN users u ON c.user_id = u.id
+        WHERE c.post_id = %s 
+          AND c.parent_id IS NULL
+          AND c.status = %s
+          AND c.deleted_at IS NULL
+          AND u.deleted_at IS NULL
+        """
+        total_result = await self.db.fetchone(count_sql, (post_id, CommentStatus.NORMAL.value))
+        total = total_result['total'] if total_result else 0
+
+        return {
+            'comments': comments,
+            'total': total,
+            'page': page,
+            'page_size': page_size
+        }
+
+    async def get_comment_by_id(self, comment_id: int) -> Optional[Dict]:
+        """根据ID获取评论"""
+        sql = """
+        SELECT c.*, u.username, u.avatar, p.title as post_title
+        FROM comments c
+        JOIN users u ON c.user_id = u.id
+        JOIN posts p ON c.post_id = p.id
+        WHERE c.id = %s AND c.deleted_at IS NULL AND u.deleted_at IS NULL
+        """
+        return await self.db.fetchone(sql, (comment_id,))
+
+    async def increment_comment_like_count(self, comment_id: int) -> bool:
+        """增加评论点赞数"""
+        sql = """
+        UPDATE comments 
+        SET like_count = like_count + 1,
+            updated_at = NOW()
+        WHERE id = %s
+        """
+        try:
+            affected = await self.db.execute(sql, (comment_id,))
+            return affected > 0
+        except Exception as e:
+            logger.error(f"增加评论点赞数失败: {e}")
+            return False
+
+    # ============================================================================
+    # 积分相关查询
+    # ============================================================================
+
+    async def get_user_score(self, user_id: int) -> Optional[Dict]:
+        """获取用户积分（从users表）"""
+        sql = "SELECT id, username, score FROM users WHERE id = %s AND deleted_at IS NULL"
+        return await self.db.fetchone(sql, (user_id,))
+
+    async def get_score_records(self, user_id: int, page: int = 1,
+                                page_size: int = 20) -> Dict:
+        """获取用户积分记录"""
+        offset = (page - 1) * page_size
+
+        sql = """
+        SELECT s.*
+        FROM scores s
+        WHERE s.user_id = %s
+        ORDER BY s.created_at DESC
+        LIMIT %s OFFSET %s
+        """
+
+        records = await self.db.fetchall(sql, (user_id, page_size, offset))
+
+        count_sql = "SELECT COUNT(*) as total FROM scores WHERE user_id = %s"
+        total_result = await self.db.fetchone(count_sql, (user_id,))
+        total = total_result['total'] if total_result else 0
+
+        return {
+            'records': records,
+            'total': total,
+            'page': page,
+            'page_size': page_size
+        }
+
+    async def add_score_record(self, user_id: int, value: int,
+                               source_type: str, source_id: int = None) -> bool:
+        """添加积分记录"""
+        sql = """
+        INSERT INTO scores (user_id, value, source_type, source_id)
+        VALUES (%s, %s, %s, %s)
+        """
+        try:
+            affected = await self.db.execute(sql, (user_id, value, source_type, source_id))
+
+            # 同时更新users表中的积分
+            if affected > 0:
+                update_sql = """
+                UPDATE users 
+                SET score = score + %s,
+                    updated_at = NOW()
+                WHERE id = %s
+                """
+                await self.db.execute(update_sql, (value, user_id))
+
+            return affected > 0
+        except Exception as e:
+            logger.error(f"添加积分记录失败: {e}")
+            return False
+
+    # ============================================================================
+    # 收藏相关查询
+    # ============================================================================
+
+    async def is_post_favorited(self, user_id: int, post_id: int) -> bool:
+        """检查用户是否收藏了帖子"""
+        sql = """
+        SELECT COUNT(*) as count
+        FROM favorites
+        WHERE user_id = %s AND post_id = %s
+        """
+        result = await self.db.fetchone(sql, (user_id, post_id))
+        return result['count'] > 0 if result else False
+
+    async def add_favorite(self, user_id: int, post_id: int) -> bool:
+        """添加收藏"""
+        sql = """
+        INSERT INTO favorites (user_id, post_id)
+        VALUES (%s, %s)
+        ON DUPLICATE KEY UPDATE created_at = CURRENT_TIMESTAMP
+        """
+        try:
+            affected = await self.db.execute(sql, (user_id, post_id))
+
+            # 更新帖子的收藏数
+            if affected > 0:
+                update_sql = """
+                UPDATE posts 
+                SET collect_count = collect_count + 1,
+                    updated_at = NOW()
+                WHERE id = %s
+                """
+                await self.db.execute(update_sql, (post_id,))
+
+            return affected > 0
+        except Exception as e:
+            logger.error(f"添加收藏失败: {e}")
+            return False
+
+    async def remove_favorite(self, user_id: int, post_id: int) -> bool:
+        """移除收藏"""
+        sql = "DELETE FROM favorites WHERE user_id = %s AND post_id = %s"
+        try:
+            affected = await self.db.execute(sql, (user_id, post_id))
+
+            # 更新帖子的收藏数
+            if affected > 0:
+                update_sql = """
+                UPDATE posts 
+                SET collect_count = GREATEST(collect_count - 1, 0),
+                    updated_at = NOW()
+                WHERE id = %s
+                """
+                await self.db.execute(update_sql, (post_id,))
+
+            return affected > 0
+        except Exception as e:
+            logger.error(f"移除收藏失败: {e}")
+            return False
+
+    async def get_user_favorites(self, user_id: int, page: int = 1,
+                                 page_size: int = 20) -> Dict:
+        """获取用户收藏的帖子"""
+        offset = (page - 1) * page_size
+
+        sql = """
+        SELECT p.*, u.username, u.avatar, f.created_at as favorited_at
+        FROM favorites f
+        JOIN posts p ON f.post_id = p.id
+        JOIN users u ON p.user_id = u.id
+        WHERE f.user_id = %s 
+          AND p.deleted_at IS NULL
+          AND p.is_passed = TRUE
+          AND u.deleted_at IS NULL
+        ORDER BY f.created_at DESC
+        LIMIT %s OFFSET %s
+        """
+
+        favorites = await self.db.fetchall(sql, (user_id, page_size, offset))
+
+        count_sql = """
+        SELECT COUNT(*) as total
+        FROM favorites f
+        JOIN posts p ON f.post_id = p.id
+        WHERE f.user_id = %s AND p.deleted_at IS NULL AND p.is_passed = TRUE
+        """
+        total_result = await self.db.fetchone(count_sql, (user_id,))
+        total = total_result['total'] if total_result else 0
+
+        return {
+            'favorites': favorites,
+            'total': total,
+            'page': page,
+            'page_size': page_size
+        }
+
+    # ============================================================================
+    # 统计查询
+    # ============================================================================
+
+    async def get_user_ranking(self, limit: int = 100) -> List[Dict]:
+        """获取用户积分排行榜"""
+        sql = """
+        SELECT u.id, u.username, u.avatar, u.score, u.status as user_status,
+               u.last_login_time, u.last_login_ip,
+               (SELECT COUNT(*) FROM posts p WHERE p.user_id = u.id AND p.deleted_at IS NULL) as article_count,
+               (SELECT SUM(p.view_count) FROM posts p WHERE p.user_id = u.id AND p.deleted_at IS NULL) as total_views,
+               (SELECT SUM(p.like_count) FROM posts p WHERE p.user_id = u.id AND p.deleted_at IS NULL) as total_likes,
+               (SELECT SUM(p.comment_count) FROM posts p WHERE p.user_id = u.id AND p.deleted_at IS NULL) as total_comments,
+               RANK() OVER (ORDER BY u.score DESC) as ranking
+        FROM users u
+        WHERE u.deleted_at IS NULL
+        ORDER BY u.score DESC
+        LIMIT %s
+        """
+        return await self.db.fetchall(sql, (limit,))
+
+    async def get_hot_posts(self, days: int = 7, limit: int = 10) -> List[Dict]:
+        """获取热门帖子（指定天数内）"""
+        sql = """
+        SELECT p.*, u.username, u.avatar,
+               (p.comment_count * 3 + p.like_count * 2 + p.view_count * 1) as hot_score
+        FROM posts p
+        JOIN users u ON p.user_id = u.id
+        WHERE p.created_at >= DATE_SUB(NOW(), INTERVAL %s DAY)
+          AND p.deleted_at IS NULL
+          AND p.is_passed = TRUE
+          AND u.deleted_at IS NULL
+        ORDER BY hot_score DESC, p.created_at DESC
+        LIMIT %s
+        """
+        return await self.db.fetchall(sql, (days, limit))
+
+    async def get_statistics(self) -> Dict:
+        """获取系统统计信息"""
+        try:
+            stats = {}
+
+            # 用户统计
+            user_stats = await self.db.fetchone("""
+                SELECT 
+                    COUNT(*) as total_users,
+                    SUM(CASE WHEN status = 0 THEN 1 ELSE 0 END) as active_users,
+                    SUM(CASE WHEN status = 1 THEN 1 ELSE 0 END) as disabled_users,
+                    SUM(CASE WHEN status = 2 THEN 1 ELSE 0 END) as deleted_users
+                FROM users
+            """)
+            stats['users'] = user_stats
+
+            # 帖子统计
+            post_stats = await self.db.fetchone("""
+                SELECT 
+                    COUNT(*) as total_posts,
+                    SUM(CASE WHEN is_passed = TRUE THEN 1 ELSE 0 END) as passed_posts,
+                    SUM(view_count) as total_views,
+                    SUM(like_count) as total_likes,
+                    SUM(comment_count) as total_comments
+                FROM posts
+                WHERE deleted_at IS NULL
+            """)
+            stats['posts'] = post_stats
+
+            # 评论统计
+            comment_stats = await self.db.fetchone("""
+                SELECT COUNT(*) as total_comments
+                FROM comments
+                WHERE deleted_at IS NULL
+            """)
+            stats['comments'] = comment_stats
+
+            # 标签统计
+            tag_stats = await self.db.fetchone("""
+                SELECT COUNT(*) as total_tags
+                FROM tags
+            """)
+            stats['tags'] = tag_stats
+
+            return stats
+
+        except Exception as e:
+            logger.error(f"获取统计信息失败: {e}")
+            return {}
