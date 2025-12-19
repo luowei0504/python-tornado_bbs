@@ -9,4 +9,4 @@ class RankHandler(BaseHandler):
         rank_data = await RankingService.get_ranking_data()
         
         # 渲染模板
-        self.render("ranking.html", **rank_data)
+        self.render("rank/ranking.html", **rank_data)

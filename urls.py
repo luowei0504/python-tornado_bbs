@@ -1,9 +1,9 @@
-from handlers.index import IndexHandler, ProfileHandler, ContactHandler, PostDetailHandler
+from handlers.index import IndexHandler
 from handlers.auth import LoginHandler, RegisterHandler, CaptchaHandler, LogoutHandler
-from handlers.user import UserHandler
+from handlers.user import UserHandler, PostDetailHandler, PostCreateHandler, PostEditHandler
 from handlers.ranking import RankHandler
 from handlers.tag import TagHandler
-
+from handlers.about import ProfileHandler, ContactHandler
 class URLPatterns:
     urlpatterns = [
         # 首页
@@ -32,6 +32,10 @@ class URLPatterns:
         # 文章详情页
         (r"/post", PostDetailHandler, {}, "blog.view_article"),
         (r"/post/(\d+)", PostDetailHandler),
+        # 创建帖子
+        (r"/post/create", PostCreateHandler),
+        # 编辑帖子
+        (r"/post/edit/(\d+)", PostEditHandler),
         # 标签页面
         (r"/tags/(\d+)", TagHandler)
     ]

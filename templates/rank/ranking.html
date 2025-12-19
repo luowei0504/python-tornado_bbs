@@ -1,0 +1,51 @@
+{% extends "../base.html" %}
+{% block title %}积分榜 - 好记星{% end %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ static_url('css/ranking.css') }}">
+{% end %}
+
+{% block content %}
+<div class="rank-container">
+    <!-- 页面标题 -->
+    <div class="rank-header">
+        <h1>积分榜</h1>
+        <p>查看用户积分排名</p>
+        <div class="header-actions">
+            <span class="last-update">最后更新：{{ current_time }}</span>
+        </div>
+    </div>
+
+    <!-- 积分榜主体 -->
+    <div class="rank-main">
+        <!-- 积分排行榜 -->
+        <div class="rank-section">
+            <div class="section-header">
+                <h2>🏆 用户积分排行榜</h2>
+                <span class="period">按积分排序</span>
+            </div>
+            <ul class="author-rank-list">
+                {% for i, author in enumerate(hot_authors) %}
+                <li class="author-rank-item">
+                    <div class="rank-number {% if i < 3 %}top-{{ i+1 }}{% end %}">
+                        {{ i+1 }}
+                    </div>
+                    <div class="author-avatar">
+                        {{ escape(author['username'][0]) }}
+                    </div>
+                    <div class="author-info">
+                        <div class="author-name">{{ escape(author['username']) }}</div>
+                        <div class="author-stats">
+                            <span>积分：{{ author['score'] }}</span>
+                            <span>文章数：{{ author['article_count'] }}</span>
+                            <span>总浏览：{{ author['total_views'] }}</span>
+                        </div>
+                    </div>
+                </li>
+                {% end %}
+            </ul>
+        </div>
+    </div>
+</div>
+{% end %}
+

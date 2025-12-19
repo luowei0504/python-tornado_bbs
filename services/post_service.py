@@ -1,5 +1,9 @@
 from database import db
+import logging
 from typing import Dict, List, Any, Optional
+
+# 创建日志记录器
+logger = logging.getLogger(__name__)
 
 class PostService:
 
@@ -148,5 +152,87 @@ class PostService:
             "iter_pages": iter_pages,
             "total": total_posts
         }
+
+    # 创建帖子
+    @staticmethod
+    async def create_post(user_id: int, title: str, content: str, tags: List[int] = None) -> Optional[Dict]:
+        """创建新帖子"""
+        try:
+            # 插入帖子基本信息
+            post_sql = """
+            INSERT INTO posts (user_id, title, content, status, is_passed)
+            VALUES (%s, %s, %s, %s, %s)
+            """
+            post_id = await db.execute_in_transaction(
+                post_sql, (user_id, title, content, 1, True)
+            )
+
+            # 处理标签
+            if tags and post_id:
+                for tag_id in tags:
+                    tag_sql = """
+                    INSERT INTO post_tags (post_id, tag_id)
+                    VALUES (%s, %s)
+                    """
+                    await db.execute(tag_sql, (post_id, tag_id))
+
+            # 返回创建的帖子信息
+            return await PostService.get_post_by_id(post_id)
+        except Exception as e:
+            logger.error(f"创建帖子失败: {e}")
+            return None
+
+    # 更新帖子
+    @staticmethod
+    async def update_post(post_id: int, title: str, content: str, tags: List[int] = None) -> Optional[Dict]:
+        """更新帖子信息"""
+        try:
+            # 更新帖子基本信息
+            update_sql = """
+            UPDATE posts
+            SET title = %s, content = %s, updated_at = NOW()
+            WHERE id = %s
+            """
+            affected = await db.execute(update_sql, (title, content, post_id))
+
+            if affected == 0:
+                return None
+
+            # 更新标签
+            if tags is not None:
+                # 删除旧标签关联
+                await db.execute("DELETE FROM post_tags WHERE post_id = %s", (post_id,))
+                # 添加新标签关联
+                for tag_id in tags:
+                    tag_sql = """
+                    INSERT INTO post_tags (post_id, tag_id)
+                    VALUES (%s, %s)
+                    """
+                    await db.execute(tag_sql, (post_id, tag_id))
+
+            # 返回更新后的帖子信息
+            return await PostService.get_post_by_id(post_id)
+        except Exception as e:
+            logger.error(f"更新帖子失败: {e}")
+            return None
+
+    # 根据ID获取帖子（用于编辑）
+    @staticmethod
+    async def get_post_for_edit(post_id: int) -> Optional[Dict]:
+        """获取帖子详情（用于编辑）"""
+        post = await PostService.get_post_by_id(post_id)
+        if not post:
+            return None
+
+        # 获取帖子的标签ID列表
+        tags_sql = """
+        SELECT tag_id
+        FROM post_tags
+        WHERE post_id = %s
+        """
+        tags = await db.fetchall(tags_sql, (post_id,))
+        post['tag_ids'] = [tag['tag_id'] for tag in tags]
+
+        return post
 
 

@@ -25,7 +25,7 @@ class MYSQL_Config:
     "password": '123456',
     "db": 'tornado_bbs',
     "charset": 'utf8mb4',
-    "autocommit": False,  
+    "autocommit": True,  
     "minsize": 5,
     "maxsize": 50,
     "connect_timeout": 30,

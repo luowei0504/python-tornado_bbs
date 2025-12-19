@@ -12,9 +12,7 @@ async def init_database():
     from .core import db
     await db.connect()
     # 创建表（如果不存在）
-    #await db.migration.create_tables()
-    # 重置数据库（删除所有数据）
-    await db.migration.reset_tables()
+    await db.migration.create_tables()
     # 初始化默认数据
     await db.migration.init_default_data()
     

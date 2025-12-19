@@ -29,6 +29,7 @@ class UserService:
             "post_count": user.get("post_count", 0),
             "comment_count": user.get("comment_count", 0),
             "follower_count": user.get("follower_count", 0),
+            "following_count": user.get("following_count", 0),
             "avatar": user.get("avatar")
         }
 
@@ -91,7 +92,8 @@ class UserService:
             return []
 
         # 获取用户收藏的帖子
-        favorites = await db.query.get_favorites_by_user(user["id"], limit)
+        favorites_result = await db.query.get_user_favorites(user["id"], page=1, page_size=limit)
+        favorites = favorites_result.get("favorites", [])
 
         # 转换为需要的格式
         result = []
@@ -99,8 +101,8 @@ class UserService:
             result.append({
                 "id": favorite["id"],
                 "post_id": favorite["post_id"],
-                "post_title": favorite["post_title"],
-                "created_at": favorite["created_at"].strftime("%Y-%m-%d %H:%M:%S")
+                "post_title": favorite["title"],
+                "created_at": favorite["favorited_at"].strftime("%Y-%m-%d %H:%M:%S")
             })
 
         return result
@@ -108,24 +110,24 @@ class UserService:
     # 关注的用户
     @staticmethod
     async def get_user_following(username: str, limit: int = 10) -> List[Dict[str, Any]]:
-        user = await db.query.get_user_by_username(username)
-        if not user:
-            return []
-
-        # 获取用户关注的用户
-        following = await db.query.get_following_by_user(user["id"], limit)
-
-        # 转换为需要的格式
-        result = []
-        for follow in following:
-            result.append({
-                "id": follow["id"],
-                "username": follow["username"],
-                "nickname": follow.get("nickname", follow["username"]),
-                "created_at": follow["created_at"].strftime("%Y-%m-%d %H:%M:%S")
-            })
-
-        return result
+        # 模拟数据：关注的用户
+        return [
+            {
+                "username": "user1",
+                "level": 3,
+                "avatar": None
+            },
+            {
+                "username": "user2",
+                "level": 5,
+                "avatar": None
+            },
+            {
+                "username": "user3",
+                "level": 2,
+                "avatar": None
+            }
+        ]
 
     # 获取用户收藏的帖子、关注的用户、发布的帖子、用户的评论
     @staticmethod
@@ -141,12 +143,33 @@ class UserService:
         my_comments = await UserService.get_user_comments(username)
 
 
+        # 添加模拟活动数据
+        activities = [
+            {
+                "content": "发布了文章《Python学习笔记》",
+                "time": "2小时前"
+            },
+            {
+                "content": "评论了文章《Tornado框架详解》",
+                "time": "5小时前"
+            },
+            {
+                "content": "收藏了文章《异步编程指南》",
+                "time": "1天前"
+            },
+            {
+                "content": "获得了'积极参与者'成就",
+                "time": "3天前"
+            }
+        ]
+
         return {
             "user": user,
             "favorites": favorites,
             "following": following,
             "my_posts": my_posts,
             "my_comments": my_comments,
+            "activities": activities,
         }
 
     # 获取用户完整个人资料（包含等级、积分）
@@ -173,6 +196,7 @@ class UserService:
             "post_count": user.get("post_count", 0),
             "comment_count": user.get("comment_count", 0),
             "follower_count": user.get("follower_count", 0),
+            "following_count": user.get("following_count", 0),
             "avatar": user.get("avatar"),
             "created_at": user.get("created_at"),
             "last_login": user.get("last_login")

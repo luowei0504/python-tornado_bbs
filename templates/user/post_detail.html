@@ -1,8 +1,8 @@
-{% extends "base.html" %}
+{% extends "../base.html" %}
 {% block title %}{{ escape(article['title']) }} - MC论坛{% end %}
 
 {% block extra_css %}
-<link rel="stylesheet" href="{{ static_url('css/post_detail.css') }}">
+<link rel="stylesheet" href="{{ static_url('css/post/post_detail.css') }}">
 {% end %}
 
 {% block content %}
@@ -14,14 +14,14 @@
         <div class="post-meta">
             <span class="post-author">作者: {{ escape(article['username']) }}</span>
             <span class="post-date">发布时间: {{ escape(article['created_at']) }}</span>
-            <span class="post-views">浏览量: {{ article['views'] }}</span>
-            <span class="post-likes">点赞: {{ article['likes'] }}</span>
-            <span class="post-comments">评论: {{ article['comments'] }}</span>
+            <span class="post-views">浏览量: {{ article['view_count'] }}</span>
+            <span class="post-likes">点赞: {{ article['like_count'] }}</span>
+            <span class="post-comments">评论: {{ article['comment_count'] }}</span>
         </div>
         
         <!-- 文章内容 -->
         <div class="post-content">
-            {{ article['content']|safe }}
+            {{ escape(article['content']) }}
         </div>
         
         <!-- 文章操作按钮 -->
@@ -29,6 +29,11 @@
             <button class="btn-like">👍 点赞</button>
             <button class="btn-comment">💬 评论</button>
             <button class="btn-share">📤 分享</button>
+            {% if current_user %} <!-- 检查是否登录 -->
+                {% if article['user_id'] == current_user|int %} <!-- 检查是否是文章作者 -->
+                    <a href="/post/edit/{{ article['id'] }}" class="btn-edit">✏️ 编辑</a>
+                {% end %}
+            {% end %}
         </div>
     </article>
     
@@ -40,8 +45,8 @@
             <div class="author-avatar">{{ escape(article['username'][0]) }}</div>
             <div class="author-name">{{ escape(article['username']) }}</div>
             <div class="author-stats">
-                <span>文章数: {{ article['user_posts']|default(0) }}</span>
-                <span>粉丝数: {{ article['user_followers']|default(0) }}</span>
+                <span>文章数: {{ article.get('user_posts', 0) }}</span>
+                <span>粉丝数: {{ article.get('user_followers', 0) }}</span>
             </div>
             <button class="btn-follow">➕ 关注</button>
         </div>
@@ -70,5 +75,5 @@
 {% end %}
 
 {% block extra_js %}
-<script src="{{ static_url('js/post_detail.js') }}"></script>
+<script src="{{ static_url('js/post/post_detail.js') }}"></script>
 {% end %}

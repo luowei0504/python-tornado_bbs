@@ -46,8 +46,8 @@ class AuthService:
         # 验证用户名-是否已存在
         if not errors:
             existing_user = await db.fetchone("SELECT * FROM users WHERE username = %s", (username,))
-            errors.append('用户名已存在')
             if existing_user:
+                errors.append('用户名已存在')
                 return {'success': False, 'errors': errors}
         
         # 验证密码

@@ -123,19 +123,11 @@ class RankingService:
         # 获取当前时间
         current_time = datetime.datetime.now().strftime("%Y-%m-%d %H:%M")
         
-        # 调用各方法获取排行榜数据
-        hot_articles = await RankingService.get_hot_articles()
+        # 只获取积分排行榜数据
         hot_authors = await RankingService.get_hot_authors()
-        hot_tags = await RankingService.get_hot_tags()
-        active_users = await RankingService.get_active_users()
-        stats = await RankingService.get_site_stats()
 
         # 组合所有数据
         return {
-            "hot_articles": hot_articles,
             "hot_authors": hot_authors,
-            "hot_tags": hot_tags,
-            "active_users": active_users,
-            "stats": stats,
             "current_time": current_time
         }

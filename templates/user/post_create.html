@@ -1,0 +1,57 @@
+{% extends "../base.html" %}
+{% block title %}创建帖子 - MC论坛{% end %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ static_url('css/post/post_create.css') }}">
+{% end %}
+
+{% block content %}
+<div class="post-create-container">
+    <div class="post-create-form">
+        <h1>创建新帖子</h1>
+        
+        {% if errors %}
+        <div class="error-messages">
+            {% for error in errors %}
+            <p class="error">⚠️ {{ error }}</p>
+            {% end %}
+        </div>
+        {% end %}
+        
+        <form method="POST" action="/post/create">
+            <div class="form-group">
+                <label for="title">标题</label>
+                <input type="text" id="title" name="title" placeholder="请输入帖子标题（5-100个字符）" value="{{ title|default('') }}" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="content">内容</label>
+                <textarea id="content" name="content" placeholder="请输入帖子内容" rows="15" required>{{ content|default('') }}</textarea>
+            </div>
+            
+            <div class="form-group">
+                <label>标签</label>
+                <div class="tags-selection">
+                    {% for tag in tags %}
+                    <label class="tag-checkbox">
+                        <input type="checkbox" name="tags" value="{{ tag['id'] }}">
+                        <span class="tag-label">{{ escape(tag['name']) }}</span>
+                    </label>
+                    {% end %}
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <a href="/static" class="btn cancel-btn">取消</a>
+                <button type="submit" class="btn submit-btn">发布帖子</button>
+            </div>
+            
+            {{ xsrf_form_html() }}
+        </form>
+    </div>
+</div>
+{% end %}
+
+{% block extra_js %}
+<script src="{{ static_url('js/post/post_create.js') }}"></script>
+{% end %}

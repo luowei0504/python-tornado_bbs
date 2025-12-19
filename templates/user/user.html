@@ -1,0 +1,243 @@
+{% extends '../base.html' %}
+
+{% block title %}{{ user['username'] }}的个人空间 - CSDN风格{% end %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ static_url('css/user/user.css') }}">
+{% end %}
+
+{% block content %}
+<!-- 顶部用户信息区域 -->
+<header class="profile-header">
+    <div class="profile-banner"></div>
+    <div class="profile-info-wrapper">
+        <div class="profile-info">
+            <!-- 头像 -->
+            <section class="avatar-section">
+                {% if user['avatar'] %}
+                    <img src="{{ user['avatar'] }}" alt="{{ user['username'] }}的头像" class="avatar">
+                {% else %}
+                    <div class="avatar">{{ user['username'][0] }}</div>
+                {% end %}
+            </section>
+            
+            <!-- 用户基本信息 -->
+            <section class="user-basic-info">
+                <div class="content-card">
+                    <div class="card-body">
+                        <div class="username-area">
+                            <h1 class="username">{{ user['username'] }}</h1>
+                            {% if user['vip_level'] > 0 %}
+                                <div class="vip-badge">VIP{{ user['vip_level'] }}</div>
+                            {% end %}
+                        </div>
+                        
+                        {% if user['bio'] %}
+                            <p class="bio">{{ user['bio'] }}</p>
+                        {% else %}
+                            <p class="bio">这个人很懒，还没有填写个人简介。</p>
+                        {% end %}
+                        
+                        <div class="user-stats">
+                            <div class="stat-item">
+                                <span class="stat-value">{{ user['post_count'] }}</span>
+                                <span class="stat-label">文章</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-value">{{ user['comment_count'] }}</span>
+                                <span class="stat-label">评论</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-value">{{ user['follower_count'] }}</span>
+                                <span class="stat-label">粉丝</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-value">{{ user['following_count'] or 0 }}</span>
+                                <span class="stat-label">关注</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-value">{{ user['score'] }}</span>
+                                <span class="stat-label">积分</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- 操作按钮 -->
+            <section class="user-actions">
+                <a href="#" class="btn btn-primary">编辑资料</a>
+                <a href="/logout" class="btn btn-outline">退出登录</a>
+            </section>
+        </div>
+    </div>
+</header>
+
+<!-- 标签页导航 -->
+<nav class="profile-nav">
+    <div class="nav-container">
+        <ul class="nav-tabs">
+            <li class="nav-tab active"><a href="#">文章</a></li>
+            <li class="nav-tab"><a href="#">评论</a></li>
+            <li class="nav-tab"><a href="#">收藏</a></li>
+            <li class="nav-tab"><a href="#">关注</a></li>
+            <li class="nav-tab"><a href="#">粉丝</a></li>
+        </ul>
+    </div>
+</nav>
+
+<!-- 主要内容区域 -->
+<main class="profile-content">
+    <div class="content-container">
+        <!-- 左侧主要内容 -->
+        <section class="main-content">
+            <!-- 我的帖子 -->
+            <article class="content-card">
+                <header class="card-header">
+                    <h2 class="card-title">我的文章</h2>
+                    <a href="/post/create" class="btn btn-success btn-sm">写文章</a>
+                </header>
+                <div class="card-body">
+                    {% if my_posts %}
+                        <ul class="post-list">
+                            {% for post in my_posts %}
+                                <li class="post-item">
+                                    <div class="post-title">
+                                        <a href="/post/{{ post['id'] }}">{{ post['title'] }}</a>
+                                    </div>
+                                    <div class="post-meta">
+                                        <span class="meta-item">发布于: {{ post['created_at'] }}</span>
+                                        <span class="meta-item">阅读: {{ post['views'] }}</span>
+                                        <span class="meta-item">评论: {{ post['comments'] }}</span>
+                                        <span class="meta-item">点赞: {{ post['likes'] }}</span>
+                                        <a href="/post/edit/{{ post['id'] }}" class="btn-edit">编辑</a>
+                                    </div>
+                                </li>
+                            {% end %}
+                        </ul>
+                    {% else %}
+                        <div class="empty-state empty-posts">
+                            <p>还没有发布任何文章，快去发布你的第一篇文章吧！</p>
+                            <a href="/post/create" class="btn btn-primary">发布文章</a>
+                        </div>
+                    {% end %}
+                </div>
+            </article>
+            
+            <!-- 我的评论 -->
+            <article class="content-card">
+                <header class="card-header">
+                    <h2 class="card-title">我的评论</h2>
+                </header>
+                <div class="card-body">
+                    {% if my_comments %}
+                        <ul class="comment-list">
+                            {% for comment in my_comments %}
+                                <li class="comment-item">
+                                    <div class="comment-content">{{ comment['content'] }}</div>
+                                    <div class="comment-meta">
+                                        <span>评论于: {{ comment['created_at'] }}</span>
+                                        <span>文章: <a href="/post/{{ comment['post_id'] }}">{{ comment['post_title'] }}</a></span>
+                                    </div>
+                                </li>
+                            {% end %}
+                        </ul>
+                    {% else %}
+                        <div class="empty-state empty-comments">
+                            <p>还没有发表任何评论，快去参与讨论吧！</p>
+                            <a href="/post" class="btn btn-primary">浏览文章</a>
+                        </div>
+                    {% end %}
+                </div>
+            </article>
+        </section>
+        
+        <!-- 右侧边栏 -->
+        <aside class="sidebar">
+            <!-- 最近活动 -->
+            <article class="sidebar-card">
+                <header class="card-header">
+                    <h3 class="card-title">最近活动</h3>
+                </header>
+                <div class="card-body">
+                    {% if activities %}
+                        <ul class="activity-list">
+                            {% for activity in activities %}
+                                <li class="activity-item">
+                                    <div class="activity-icon">📌</div>
+                                    <div class="activity-content">
+                                        {{ activity['content'] }}
+                                        <span class="activity-time">({{ activity['time'] }})</span>
+                                    </div>
+                                </li>
+                            {% end %}
+                        </ul>
+                    {% else %}
+                        <div class="empty-state empty-activities">
+                            <p>最近没有活动记录</p>
+                        </div>
+                    {% end %}
+                </div>
+            </article>
+            
+            <!-- 关注的人 -->
+            <article class="sidebar-card">
+                <header class="card-header">
+                    <h3 class="card-title">关注的人</h3>
+                    <a href="#" class="more-link">更多</a>
+                </header>
+                <div class="card-body">
+                    {% if following %}
+                        <ul class="following-list">
+                            {% for follow in following %}
+                                <li class="following-item">
+                                    <div class="following-avatar">
+                                        {% if follow['avatar'] %}
+                                            <img src="{{ follow['avatar'] }}" alt="{{ follow['username'] }}">
+                                        {% else %}
+                                            {{ follow['username'][0] }}
+                                        {% end %}
+                                    </div>
+                                    <div class="following-info">
+                                        <div class="following-username">{{ follow['username'] }}</div>
+                                        <div class="following-level">等级 {{ follow['level'] }}</div>
+                                    </div>
+                                </li>
+                            {% end %}
+                        </ul>
+                    {% else %}
+                        <div class="empty-state">
+                            <p>还没有关注任何人</p>
+                        </div>
+                    {% end %}
+                </div>
+            </article>
+            
+            <!-- 成就 -->
+            <article class="sidebar-card">
+                <header class="card-header">
+                    <h3 class="card-title">我的成就</h3>
+                </header>
+                <div class="card-body">
+                    <div class="achievement-list">
+                        <div class="achievement-item">
+                            <div class="achievement-icon">🏆</div>
+                            <div class="achievement-info">
+                                <div class="achievement-name">等级 {{ user['level'] }}</div>
+                                <div class="achievement-desc">积极参与社区</div>
+                            </div>
+                        </div>
+                        <div class="achievement-item">
+                            <div class="achievement-icon">📝</div>
+                            <div class="achievement-info">
+                                <div class="achievement-name">文章作者</div>
+                                <div class="achievement-desc">发布{{ user['post_count'] }}篇文章</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </article>
+        </aside>
+    </div>
+</main>
+{% end %}
