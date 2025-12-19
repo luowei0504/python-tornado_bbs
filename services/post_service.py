@@ -2,11 +2,10 @@ from database import db
 from typing import Dict, List, Any, Optional
 
 class PostService:
-    """帖子服务类，处理与帖子相关的业务逻辑"""
-    
+
+    # 首页帖子列表
     @staticmethod
     async def get_posts_with_pagination(page: int = 1, page_size: int = 10) -> Dict[str, Any]:
-        """获取带分页的帖子列表"""
         # 从数据库获取帖子列表
         posts_data = await db.query.get_posts(page=page, page_size=page_size)
         articles = posts_data['posts']
@@ -23,32 +22,33 @@ class PostService:
             'posts': formatted_articles,
             'pagination': pagination
         }
-    
+
+    # 首页热门帖子列表
     @staticmethod
     async def get_hot_posts(days: int = 7, limit: int = 5) -> List[Dict]:
         """获取热门帖子"""
         hot_posts = await db.query.get_hot_posts(days=days, limit=limit)
         return PostService._format_posts(hot_posts)
-    
+
+    # 帖子总数统计信息
     @staticmethod
     async def get_site_statistics() -> Dict[str, int]:
-        """获取站点统计信息"""
         stats_data = await db.query.get_statistics()
         return {
+            # 帖子总数
             "total_posts": stats_data.get('posts', {}).get('total_posts', 0),
-            "total_users": stats_data.get('users', {}).get('total_users', 0),
-            "total_comments": stats_data.get('comments', {}).get('total_comments', 0)
+
         }
-    
+
+    # 热门标签列表
     @staticmethod
     async def get_hot_tags(limit: int = 10) -> List[Dict]:
-        """获取热门标签"""
         tags = await db.query.get_all_tags()
-        return tags[:limit]  # 取前N个热门标签
-    
+        return tags[:limit]  # 取前10个热门标签
+
+    # 根据标签获取帖子列表
     @staticmethod
     async def get_posts_by_tag(tag_id: int, page: int = 1, page_size: int = 10) -> Dict[str, Any]:
-        """根据标签获取帖子列表"""
         # 从数据库获取帖子列表
         posts_data = await db.query.get_posts_by_tag(tag_id=tag_id, page=page, page_size=page_size)
         articles = posts_data['posts']
@@ -65,10 +65,10 @@ class PostService:
             'posts': formatted_articles,
             'pagination': pagination
         }
-    
+
+    # 根据标签ID获取标签信息
     @staticmethod
     async def get_tag_by_id(tag_id: int) -> Optional[Dict]:
-        """根据ID获取标签信息"""
         # 从数据库获取所有标签
         tags = await db.query.get_all_tags()
         # 查找指定ID的标签
@@ -76,18 +76,18 @@ class PostService:
             if tag['id'] == tag_id:
                 return tag
         return None
-    
+
+    # 根据帖子ID获取单个帖子
     @staticmethod
     async def get_post_by_id(post_id: int) -> Optional[Dict]:
-        """根据ID获取单个帖子"""
         post = await db.query.get_post_by_id(post_id)
         if post:
             return PostService._format_posts([post])[0]  # 使用现有的格式化方法
         return None
-    
+
+    # 格式化帖子数据(给本类使用)
     @staticmethod
     def _format_posts(posts: List[Dict]) -> List[Dict]:
-        """格式化帖子数据"""
         formatted_posts = []
         for post in posts:
             article = post.copy()
@@ -111,10 +111,10 @@ class PostService:
             formatted_posts.append(article)
         
         return formatted_posts
-    
+
+    # 生成分页数据(给本类使用)
     @staticmethod
     def _generate_pagination(page: int, total_pages: int, total_posts: int) -> Dict[str, Any]:
-        """生成分页数据"""
         has_prev = page > 1
         has_next = page < total_pages
         prev_num = page - 1 if has_prev else None
@@ -149,5 +149,4 @@ class PostService:
             "total": total_posts
         }
 
-# 创建帖子服务实例
-post_service = PostService()
+

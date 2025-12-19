@@ -4,6 +4,8 @@ from database import db
 
 # 用户服务类
 class UserService:
+
+    # 获取用户个人资料
     @staticmethod
     async def get_user_profile(username: str) -> Dict[str, Any]:
         # 从数据库获取用户信息
@@ -30,6 +32,7 @@ class UserService:
             "avatar": user.get("avatar")
         }
 
+    # 获取用户发布的帖子
     @staticmethod
     async def get_user_posts(username: str, limit: int = 10) -> List[Dict[str, Any]]:
         # 先获取用户ID
@@ -55,6 +58,7 @@ class UserService:
 
         return result
 
+    # 获取用户的评论
     @staticmethod
     async def get_user_comments(username: str, limit: int = 10) -> List[Dict[str, Any]]:
         # 先获取用户ID
@@ -62,49 +66,92 @@ class UserService:
         if not user:
             return []
 
-        # 获取用户的评论（简化：这里我们需要扩展数据库查询方法）
-        # 目前数据库查询中没有直接获取用户评论的方法，暂时返回空列表
-        # TODO: 在DatabaseQuery中添加get_comments_by_user方法
-        return []
+        # 获取用户的评论
+        comments = await db.query.get_comments_by_user(user["id"], limit)
+        
+        # 转换为需要的格式
+        result = []
+        for comment in comments:
+            result.append({
+                "id": comment["id"],
+                "content": comment["content"],
+                "created_at": comment["created_at"].strftime("%Y-%m-%d %H:%M:%S"),
+                "post_id": comment["post_id"],
+                "post_title": comment["post_title"]
+            })
 
-    @staticmethod
-    async def get_user_activities(username: str, limit: int = 10) -> List[Dict[str, Any]]:
-        # 活动记录功能需要额外的表设计，目前暂时返回空列表
-        # TODO: 实现活动记录功能
-        return []
+        return result
 
-    @staticmethod
-    async def get_user_following(username: str, limit: int = 10) -> List[Dict[str, Any]]:
-        # 关注功能需要额外的表设计，目前暂时返回空列表
-        # TODO: 实现关注功能
-        return []
-    
+    # 收藏帖子
     @staticmethod
     async def get_user_favorites(username: str, limit: int = 10) -> List[Dict[str, Any]]:
-        # 收藏功能需要额外的表设计，目前暂时返回空列表
-        # TODO: 实现收藏功能
-        return []
+        # 先获取用户ID
+        user = await db.query.get_user_by_username(username)
+        if not user:
+            return []
 
+        # 获取用户收藏的帖子
+        favorites = await db.query.get_favorites_by_user(user["id"], limit)
+
+        # 转换为需要的格式
+        result = []
+        for favorite in favorites:
+            result.append({
+                "id": favorite["id"],
+                "post_id": favorite["post_id"],
+                "post_title": favorite["post_title"],
+                "created_at": favorite["created_at"].strftime("%Y-%m-%d %H:%M:%S")
+            })
+
+        return result
+
+    # 关注的用户
+    @staticmethod
+    async def get_user_following(username: str, limit: int = 10) -> List[Dict[str, Any]]:
+        user = await db.query.get_user_by_username(username)
+        if not user:
+            return []
+
+        # 获取用户关注的用户
+        following = await db.query.get_following_by_user(user["id"], limit)
+
+        # 转换为需要的格式
+        result = []
+        for follow in following:
+            result.append({
+                "id": follow["id"],
+                "username": follow["username"],
+                "nickname": follow.get("nickname", follow["username"]),
+                "created_at": follow["created_at"].strftime("%Y-%m-%d %H:%M:%S")
+            })
+
+        return result
+
+    # 获取用户收藏的帖子、关注的用户、发布的帖子、用户的评论
     @staticmethod
     async def get_user_profile_data(username: str) -> Dict[str, Any]:
-        """获取完整的用户资料数据"""
         user = await UserService.get_user_profile(username)
-        my_posts = await UserService.get_user_posts(username)
-        my_comments = await UserService.get_user_comments(username)
-        activities = await UserService.get_user_activities(username)
+        # 收藏的帖子
+        favorites = await UserService.get_user_favorites(username)
+        # 关注的用户
         following = await UserService.get_user_following(username)
+        # 发布的帖子
+        my_posts = await UserService.get_user_posts(username)
+        # 用户的评论
+        my_comments = await UserService.get_user_comments(username)
+
 
         return {
             "user": user,
+            "favorites": favorites,
+            "following": following,
             "my_posts": my_posts,
             "my_comments": my_comments,
-            "activities": activities,
-            "following": following
         }
 
+    # 获取用户完整个人资料（包含等级、积分）
     @staticmethod
     async def get_user_by_id(user_id: int) -> Dict[str, Any]:
-        """通过用户ID获取用户信息"""
         user = await db.fetchone("SELECT * FROM users WHERE id = %s", user_id)
         if not user:
             return None

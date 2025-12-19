@@ -4,6 +4,8 @@ from database import db
 
 # 排行榜服务类
 class RankingService:
+
+    # 获取热门帖子排行榜
     @staticmethod
     async def get_hot_articles(limit: int = 10) -> List[Dict[str, Any]]:
         # 从数据库获取热门帖子
@@ -24,6 +26,7 @@ class RankingService:
         
         return result
 
+    # 获取热门标签排行榜
     @staticmethod
     async def get_hot_tags(limit: int = 10) -> List[Dict[str, Any]]:
         # 从数据库获取所有标签并排序
@@ -41,6 +44,7 @@ class RankingService:
         
         return result
 
+    # 获取活跃用户排行榜
     @staticmethod
     async def get_active_users(limit: int = 10) -> List[Dict[str, Any]]:
         # 活跃用户：目前使用用户积分排行榜代替
@@ -70,6 +74,7 @@ class RankingService:
         
         return result
 
+    # 获取热门作者排行榜
     @staticmethod
     async def get_hot_authors(limit: int = 10) -> List[Dict[str, Any]]:
         # 从数据库获取用户积分排行榜（作为热门作者）
@@ -89,6 +94,7 @@ class RankingService:
         
         return result
 
+    # 获取站点统计信息
     @staticmethod
     async def get_site_stats() -> Dict[str, Any]:
         # 从数据库获取统计信息
@@ -111,9 +117,9 @@ class RankingService:
             "today_comments": 0   # 今日评论数，后续可从数据库查询
         }
 
+    # 获取完整的排行榜数据
     @staticmethod
     async def get_ranking_data() -> Dict[str, Any]:
-        """获取完整的排行榜数据"""
         # 获取当前时间
         current_time = datetime.datetime.now().strftime("%Y-%m-%d %H:%M")
         
@@ -133,6 +139,3 @@ class RankingService:
             "stats": stats,
             "current_time": current_time
         }
-
-# 创建排行榜服务实例
-ranking_service = RankingService()

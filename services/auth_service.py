@@ -6,10 +6,12 @@ from utils.password import hash_password, verify_password
 
 # 登录验证
 class AuthService:
-    # 验证用户名密码
-    async def login(self, username, password):
 
+    # 验证用户名密码(如果验证成功，需要更新登录状态)
+    async def login(self, username, password):
+        # 查询用户
         user = await db.fetchone("SELECT * FROM users WHERE username = %s", (username,))
+        # 验证密码
         if not user or not verify_password(password, user['password_hash']):
             raise AuthenticationError("用户名或密码错误")
 
@@ -18,10 +20,10 @@ class AuthService:
 
         return user
     
-    # 更新登录状态
+    # 更新登录状态(给本类使用)
     async def update_login_stats(self, user_id):
-        # 实际项目中可能需要更新登录时间、登录次数等
-        await db.execute("UPDATE users SET last_login_time = NOW() WHERE id = %s", (user_id,))
+        # 更新表数据 last_login_time(最近登录时间), updated_at(表更新时间)
+        await db.execute("UPDATE users SET last_login_time = NOW(), updated_at = NOW() WHERE id = %s", (user_id,))
     
     # 注册用户
     async def register(self, username: str, password: str, confirm_password: str, captcha: str) -> Dict[str, Any]:
@@ -31,13 +33,22 @@ class AuthService:
         errors = []
         
         print(f"开始表单验证...")
-        # 验证用户名
+        # 验证用户名 - 基本格式验证
         if not username:
             errors.append('用户名不能为空')
         elif len(username) > 10:
             errors.append('用户名长度不能超过10个字符')
         elif not username.isalnum():
             errors.append('用户名只能包含字母和数字')
+        #elif not re.match(r'^[\u4e00-\u9fa5a-zA-Z0-9_]+$', username):
+        #errors.append('用户名只能包含汉字、字母、数字和下划线')
+        
+        # 验证用户名-是否已存在
+        if not errors:
+            existing_user = await db.fetchone("SELECT * FROM users WHERE username = %s", (username,))
+            errors.append('用户名已存在')
+            if existing_user:
+                return {'success': False, 'errors': errors}
         
         # 验证密码
         if not password:
@@ -61,19 +72,13 @@ class AuthService:
         if errors:
             return {'success': False, 'errors': errors}
         
-        # 检查用户名是否已存在
-        existing_user = await db.fetchone("SELECT * FROM users WHERE username = %s", (username,))
-        print(f"检查用户名 {username} 是否存在: {existing_user}")
-        if existing_user:
-            return {'success': False, 'errors': ['用户名已存在']}
-        
         # 生成密码哈希
         password_hash = hash_password(password)
         
         # 创建用户
         try:
             print(f"尝试插入用户: {username}")
-            # 使用execute_in_transaction来获取lastrowid
+            # 使用事务进行插入操作来确保数据一致性
             user_id = await db.execute_in_transaction(
                 "INSERT INTO users (username, password_hash, created_at) VALUES (%s, %s, NOW())",
                 (username, password_hash)
@@ -88,3 +93,6 @@ class AuthService:
         except Exception as e:
             print(f"注册异常: {str(e)}")
             return {'success': False, 'errors': [f'注册失败: {str(e)}']}
+
+#创建实例
+auth_service = AuthService()

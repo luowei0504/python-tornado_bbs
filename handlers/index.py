@@ -1,5 +1,5 @@
 from handlers.base import BaseHandler
-from services.post_service import post_service
+from services.post_service import PostService
 
 # 首页
 class IndexHandler(BaseHandler):
@@ -12,18 +12,18 @@ class IndexHandler(BaseHandler):
             page = 1
 
         # 从服务层获取帖子列表和分页数据
-        posts_result = await post_service.get_posts_with_pagination(page=page, page_size=10)
+        posts_result = await PostService.get_posts_with_pagination(page=page, page_size=10)
         articles = posts_result['posts']
         pagination = posts_result['pagination']
 
-        # 从服务层获取热门帖子
-        hot_posts = await post_service.get_hot_posts(days=7, limit=5)
+        # 从业务层获取热门帖子
+        hot_posts = await PostService.get_hot_posts(days=7, limit=5)
 
-        # 从服务层获取统计信息
-        stats = await post_service.get_site_statistics()
+        # 从业务层获取统计信息
+        stats = await PostService.get_site_statistics()
 
-        # 从服务层获取热门标签
-        hot_tags = await post_service.get_hot_tags(limit=10)
+        # 从业务层获取热门标签
+        hot_tags = await PostService.get_hot_tags(limit=10)
 
         # 提供模板所需的变量
         welcome_msg = "欢迎来到MC论坛"
@@ -87,7 +87,7 @@ class PostDetailHandler(BaseHandler):
             return
             
         # 从服务层获取文章详情
-        article = await post_service.get_post_by_id(post_id)
+        article = await PostService.get_post_by_id(post_id)
         if not article:
             self.set_status(404)
             self.render("404.html")

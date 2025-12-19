@@ -1,14 +1,15 @@
 from multiprocessing import AuthenticationError
 import tornado.web
-from services.auth_service import AuthService
+from handlers.base import BaseHandler
+from services.auth_service import auth_service
 from utils.captcha import captcha_service
 
-auth_service = AuthService()
+
 #登录
-class LoginHandler(tornado.web.RequestHandler):
+class LoginHandler(BaseHandler):
     def get(self):
         # 获取表单数据（如果有的话）
-        form_data = self.get_argument('user_id', '')
+        username = self.get_argument('username', '')
 
         # 获取消息参数（如果有的话）
         messages = []
@@ -28,7 +29,7 @@ class LoginHandler(tornado.web.RequestHandler):
 
         self.render(
             'auth/login.html',
-            form_data={'user_id': form_data},
+            form_data={'username': username},
             messages=messages,
             success_username=success_username,
             user_id=user_id
@@ -56,7 +57,7 @@ class LoginHandler(tornado.web.RequestHandler):
             )
 
 #注册
-class RegisterHandler(tornado.web.RequestHandler):
+class RegisterHandler(BaseHandler):
     def get(self):
         # 生成验证码
         captcha_text = captcha_service.generate_captcha_text()
@@ -148,7 +149,7 @@ class RegisterHandler(tornado.web.RequestHandler):
         self.redirect(self.reverse_url('login') + f'?success=1&username={result["user"]["username"]}')
 
 # 生成验证码图片的API路由
-class CaptchaHandler(tornado.web.RequestHandler):
+class CaptchaHandler(BaseHandler):
     def get(self):
         # 生成新的验证码
         captcha_text = captcha_service.generate_captcha_text()
@@ -163,4 +164,12 @@ class CaptchaHandler(tornado.web.RequestHandler):
             'captcha_image': captcha_base64
         })
         self.set_header('Content-Type', 'application/json')
+
+# 退出登录
+class LogoutHandler(BaseHandler):
+    def get(self):
+        # 清除用户登录状态cookie
+        self.clear_cookie("user_id")
+        # 重定向到登录页面或首页
+        self.redirect("/login")
 

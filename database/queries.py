@@ -325,6 +325,22 @@ class DatabaseQuery:
         """
         return await self.db.fetchone(sql, (comment_id,))
 
+    async def get_comments_by_user(self, user_id: int, limit: int = 10) -> List[Dict]:
+        """获取用户的评论列表"""
+        sql = """
+        SELECT c.*, u.username, u.avatar, p.title as post_title, p.id as post_id
+        FROM comments c
+        JOIN users u ON c.user_id = u.id
+        JOIN posts p ON c.post_id = p.id
+        WHERE c.user_id = %s
+          AND c.deleted_at IS NULL
+          AND u.deleted_at IS NULL
+          AND p.deleted_at IS NULL
+        ORDER BY c.created_at DESC
+        LIMIT %s
+        """
+        return await self.db.fetchall(sql, (user_id, limit))
+
     async def increment_comment_like_count(self, comment_id: int) -> bool:
         """增加评论点赞数"""
         sql = """

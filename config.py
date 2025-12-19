@@ -13,7 +13,7 @@ class APP_Config:
     "cookie_secret": "change_this_in_production",
     "login_url": "/login",
     "autoescape": "xhtml_escape",
-    "xsrf_cookies": True,
+    "xsrf_cookies": False,
     }
 
 #数据库配置

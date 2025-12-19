@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
@@ -37,10 +37,16 @@
                         <li><a href="/contact">联系我们</a></li>
                     </ul>
                 </li>
-                <li><a href="/login">登录</a></li>
-                <li><a href="/register">注册</a></li>
-                <li><a href="/ranking">排行榜</a></li>
-                <li><a href="/user">个人页面</a></li>
+                {% if current_user %}
+                    <li><a href="/ranking">排行榜</a></li>
+                    <li><a href="/user">个人页面</a></li>
+                    <li><a href="/logout">退出登录</a></li>
+                {% else %}
+                    <li><a href="/login">登录</a></li>
+                    <li><a href="/register">注册</a></li>
+                    <li><a href="/ranking">排行榜</a></li>
+                    <li><a href="/user">个人页面</a></li>
+                {% end %}
             </ul>
 
         </div>

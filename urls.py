@@ -1,5 +1,5 @@
 from handlers.index import IndexHandler, ProfileHandler, ContactHandler, PostDetailHandler
-from handlers.auth import LoginHandler, RegisterHandler, CaptchaHandler
+from handlers.auth import LoginHandler, RegisterHandler, CaptchaHandler, LogoutHandler
 from handlers.user import UserHandler
 from handlers.ranking import RankHandler
 from handlers.tag import TagHandler
@@ -20,6 +20,8 @@ class URLPatterns:
         (r"/register", RegisterHandler, {}, "register"),
         # 生成验证码图片API
         (r"/api/captcha", CaptchaHandler, {}, "captcha"),
+        # 退出登录
+        (r"/logout", LogoutHandler, {}, "logout"),
 
         # 排行榜
         (r"/ranking", RankHandler, {}, "ranking"),
