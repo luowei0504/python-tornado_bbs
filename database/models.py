@@ -90,7 +90,6 @@ class UsersTable(BaseTable):
             `score` INT NOT NULL DEFAULT 0 COMMENT '积分',
             `status` TINYINT NOT NULL DEFAULT 0 COMMENT '状态:0=正常,1=禁用,2=注销',
             `last_login_time` DATETIME DEFAULT NULL COMMENT '最后登录时间',
-            `last_login_ip` VARCHAR(45) DEFAULT NULL COMMENT '最后登录IP',
             `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
             `updated_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
             `deleted_at` DATETIME DEFAULT NULL COMMENT '注销时间',

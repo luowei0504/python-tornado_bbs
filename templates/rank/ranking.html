@@ -6,7 +6,7 @@
 {% end %}
 
 {% block content %}
-<div class="rank-container">
+<div class="rank-container fade-in">
     <!-- 页面标题 -->
     <div class="rank-header">
         <h1>积分榜</h1>
@@ -26,7 +26,7 @@
             </div>
             <ul class="author-rank-list">
                 {% for i, author in enumerate(hot_authors) %}
-                <li class="author-rank-item">
+                <li class="author-rank-item fade-in" style="animation-delay: {{ i * 0.1 }}s;">
                     <div class="rank-number {% if i < 3 %}top-{{ i+1 }}{% end %}">
                         {{ i+1 }}
                     </div>

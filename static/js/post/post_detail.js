@@ -120,4 +120,22 @@ document.addEventListener('DOMContentLoaded', function() {
             });
         });
     });
+
+    // 删除帖子按钮事件
+    const deleteBtn = document.querySelector('.delete-btn');
+    if (deleteBtn) {
+        deleteBtn.addEventListener('click', function() {
+            const postId = this.getAttribute('data-post-id');
+            
+            // 显示统一模态框
+            showUnifiedModal(
+                '删除帖子',
+                '确定要删除此帖子吗？此操作不可恢复。',
+                function() {
+                    // 确认后跳转到删除页面
+                    window.location.href = `/post/delete/${postId}`;
+                }
+            );
+        });
+    }
 });

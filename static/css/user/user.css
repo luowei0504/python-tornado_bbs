@@ -20,67 +20,8 @@ body {
     background-color: var(--bg-light);
 }
 
-/* 变量定义 */
-:root {
-    /* 主题色 */
-    --primary-color: #1e88e5;
-    --primary-hover: #1565c0;
-    --primary-light: rgba(30, 136, 229, 0.1);
-    --primary-lighter: rgba(30, 136, 229, 0.02);
-    --success-color: #43a047;
-    --success-hover: #388e3c;
-    --success-light: rgba(67, 160, 71, 0.1);
-    --danger-color: #e53935;
-    --danger-hover: #c62828;
-    --warning-color: #ff9800;
-    --warning-hover: #f57c00;
-    --info-color: #03a9f4;
-    --info-hover: #0288d1;
-    
-    /* 文字色 */
-    --text-primary: #2c3e50;
-    --text-secondary: #6c757d;
-    --text-muted: #95a5a6;
-    --text-light: #bdc3c7;
-    
-    /* 背景色 */
-    --bg-primary: #ffffff;
-    --bg-secondary: #f8f9fa;
-    --bg-tertiary: #f1f3f5;
-    --bg-light: #f5f7fa;
-    --bg-dark: #343a40;
-    
-    /* 边框色 */
-    --border-color: #e9ecef;
-    --border-hover: #dee2e6;
-    --border-dark: #adb5bd;
-    
-    /* 阴影 */
-    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.05);
-    --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08);
-    --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.12);
-    --shadow-xl: 0 16px 48px rgba(0, 0, 0, 0.16);
-    
-    /* 圆角 */
-    --radius-sm: 4px;
-    --radius-md: 8px;
-    --radius-lg: 12px;
-    --radius-xl: 16px;
-    --radius-full: 50%;
-    
-    /* 间距 */
-    --spacing-xs: 4px;
-    --spacing-sm: 8px;
-    --spacing-md: 16px;
-    --spacing-lg: 24px;
-    --spacing-xl: 32px;
-    --spacing-xxl: 48px;
-    
-    /* 过渡 */
-    --transition-fast: 0.15s ease;
-    --transition-normal: 0.3s ease;
-    --transition-slow: 0.5s ease;
-}
+/* 引入全局变量，保持样式一致性 */
+/* 所有主题变量已在base.css中定义 */
 
 /* 顶部横幅 */
 .profile-header {
@@ -171,7 +112,7 @@ body {
 
 .avatar:hover {
     transform: scale(1.05);
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    box-shadow: var(--shadow-lg);
 }
 
 /* 用户基本信息 */
@@ -235,7 +176,7 @@ body {
     align-items: center;
     padding: 0 20px;
     border-right: 1px solid var(--border-color);
-    transition: var(--transition);
+    transition: var(--transition-normal);
 }
 
 .stat-item:last-child {
@@ -273,7 +214,7 @@ body {
 
 /* 标签页导航 */
 .profile-nav {
-    background: var(--bg-white);
+    background: var(--bg-primary);
     border-bottom: 2px solid var(--border-color);
     position: sticky;
     top: 80px;
@@ -322,7 +263,7 @@ body {
     text-decoration: none;
     font-size: 16px;
     font-weight: 500;
-    transition: var(--transition);
+    transition: var(--transition-normal);
     position: relative;
 }
 
@@ -344,7 +285,7 @@ body {
 
 .nav-tab a:hover {
     color: var(--primary-color);
-    background-color: rgba(30, 136, 229, 0.03);
+    background-color: var(--primary-light);
 }
 
 /* 主要内容区域 */
@@ -363,8 +304,8 @@ body {
     right: 0;
     bottom: 0;
     background-image: 
-        radial-gradient(circle at 20% 50%, rgba(30, 136, 229, 0.03) 0%, transparent 50%),
-        radial-gradient(circle at 80% 80%, rgba(76, 175, 80, 0.03) 0%, transparent 50%),
+        radial-gradient(circle at 20% 50%, var(--primary-light) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, var(--success-light) 0%, transparent 50%),
         radial-gradient(circle at 40% 20%, rgba(255, 193, 7, 0.03) 0%, transparent 50%);
     pointer-events: none;
 }
@@ -380,7 +321,7 @@ body {
 
 /* 卡片样式 */
 .content-card, .sidebar-card {
-    background: linear-gradient(135deg, var(--bg-white) 0%, rgba(255, 255, 255, 0.95) 100%);
+    background: linear-gradient(135deg, var(--bg-primary) 0%, rgba(255, 255, 255, 0.95) 100%);
     border-radius: var(--radius-lg);
     box-shadow: var(--shadow-md);
     margin-bottom: 24px;
@@ -491,13 +432,13 @@ body {
 }
 
 .btn-primary {
-    background: var(--primary-color);
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
     color: #fff;
     box-shadow: var(--shadow-sm);
 }
 
 .btn-primary:hover {
-    background: var(--primary-hover);
+    background: linear-gradient(135deg, var(--primary-hover) 0%, #68429a 100%);
     box-shadow: var(--shadow-md);
     transform: translateY(-2px);
 }
@@ -531,7 +472,7 @@ body {
     padding: 8px 16px;
     font-size: 13px;
     min-width: 80px;
-    border-radius: var(--radius-sm);
+    border-radius: 20px;
 }
 
 .btn:active {
@@ -596,7 +537,7 @@ body {
 .post-item:hover {
     padding-left: 12px;
     border-left: 4px solid var(--primary-color);
-    background-color: rgba(30, 136, 229, 0.02);
+    background-color: var(--primary-lighter);
 }
 
 .post-title {
@@ -627,43 +568,7 @@ body {
 }
 
 /* 帖子操作按钮 */
-.btn-edit,
-.btn-delete {
-    padding: 6px 12px;
-    border-radius: var(--radius-sm);
-    font-size: 12px;
-    font-weight: 500;
-    text-decoration: none;
-    transition: all var(--transition-fast);
-    flex-shrink: 0;
-    border: 1px solid transparent;
-}
-
-.btn-edit {
-    background-color: var(--primary-light);
-    color: var(--primary-color);
-    border-color: var(--primary-color);
-}
-
-.btn-edit:hover {
-    background-color: var(--primary-color);
-    color: white;
-    transform: translateY(-1px);
-    box-shadow: var(--shadow-sm);
-}
-
-.btn-delete {
-    background-color: var(--danger-light);
-    color: var(--danger-color);
-    border-color: var(--danger-color);
-}
-
-.btn-delete:hover {
-    background-color: var(--danger-color);
-    color: white;
-    transform: translateY(-1px);
-    box-shadow: var(--shadow-sm);
-}
+/* 已迁移到全局btn类 */
 
 .meta-item {
     display: flex;
@@ -1362,7 +1267,7 @@ body {
 }
 
 .modal-content {
-    background-color: var(--bg-primary);
+    background-color: white;
     border-radius: var(--radius-lg);
     width: 500px;
     max-width: 90%;

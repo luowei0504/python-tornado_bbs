@@ -8,78 +8,25 @@
         <a href="/post/create" class="btn btn-success btn-sm">写文章</a>
     </header>
     <div class="card-body">
-        <!-- 帖子删除确认模态框 -->
-        <div id="delete-post-modal" class="modal">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h3>确认删除帖子</h3>
-                    <button type="button" class="modal-close" onclick="closePostDeleteModal()">&times;</button>
-                </div>
-                <div class="modal-body">
-                    <p>删除帖子后，该操作不可恢复。</p>
-                    <p>请确认您是否要继续删除该帖子？</p>
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-outline" onclick="closePostDeleteModal()">取消</button>
-                    <button id="confirm-post-delete-btn" type="button" class="btn btn-danger" disabled>确定 (5)</button>
-                </div>
-            </div>
-        </div>
-
         <script>
-            // 帖子ID变量，用于存储当前要删除的帖子ID
-            let currentPostId = null;
-            
-            // 显示帖子删除模态框
+            // 显示帖子删除确认模态框
             function showPostDeleteModal(postId) {
-                currentPostId = postId;
-                document.getElementById('delete-post-modal').style.display = 'block';
-                
-                // 倒计时功能
-                let countdown = 5;
-                const confirmBtn = document.getElementById('confirm-post-delete-btn');
-                
-                confirmBtn.innerHTML = `确定 (${countdown})`;
-                confirmBtn.disabled = true;
-                
-                const timer = setInterval(function() {
-                    countdown--;
-                    confirmBtn.innerHTML = `确定 (${countdown})`;
-                    
-                    if (countdown <= 0) {
-                        clearInterval(timer);
-                        confirmBtn.innerHTML = '确定';
-                        confirmBtn.disabled = false;
+                // 使用统一模态框
+                showUnifiedModal(
+                    '确认删除帖子',
+                    '删除帖子后，该操作不可恢复。\n请确认您是否要继续删除该帖子？',
+                    function() {
+                        // 确认后跳转到删除页面
+                        window.location.href = `/post/delete/${postId}`;
                     }
-                }, 1000);
+                );
             }
-            
-            // 关闭帖子删除模态框
-            function closePostDeleteModal() {
-                document.getElementById('delete-post-modal').style.display = 'none';
-                currentPostId = null;
-            }
-            
-            // 确认删除帖子
-            document.getElementById('confirm-post-delete-btn').addEventListener('click', function() {
-                if (currentPostId) {
-                    window.location.href = `/post/delete/${currentPostId}`;
-                }
-            });
-            
-            // 点击帖子删除模态框外部关闭
-            window.addEventListener('click', function(event) {
-                const modal = document.getElementById('delete-post-modal');
-                if (event.target === modal) {
-                    closePostDeleteModal();
-                }
-            });
         </script>
 
         {% if my_posts %}
             <ul class="post-list">
-                {% for post in my_posts %}
-                    <li class="post-item">
+                {% for i, post in enumerate(my_posts) %}
+                    <li class="post-item fade-in" style="animation-delay: {{ i * 0.1 }}s;">
                         <div class="post-title">
                             <a href="/post/{{ post['id'] }}">{{ post['title'] }}</a>
                         </div>
@@ -88,8 +35,8 @@
                             <span class="meta-item">阅读: {{ post['views'] }}</span>
                             <span class="meta-item">评论: {{ post['comments'] }}</span>
                             <span class="meta-item">点赞: {{ post['likes'] }}</span>
-                            <a href="/post/edit/{{ post['id'] }}" class="btn-edit">编辑</a>
-                            <button type="button" class="btn-delete" onclick="showPostDeleteModal({{ post['id'] }})">删除</button>
+                            <a href="/post/edit/{{ post['id'] }}" class="btn btn-outline btn-sm">编辑</a>
+                            <button type="button" class="btn btn-danger btn-sm" onclick="showPostDeleteModal({{ post['id'] }})">删除</button>
                         </div>
                     </li>
                 {% end %}

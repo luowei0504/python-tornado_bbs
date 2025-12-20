@@ -8,10 +8,10 @@
 {% block content %}
 <div class="post-detail-container">
     <!-- 文章标题和元信息 -->
-    <article class="post-detail">
+    <article class="post-detail fade-in">
         <!-- 返回按钮 -->
         <div class="post-back-button">
-            <a href="{{ referer }}" class="btn-back">← 返回</a>
+            <a href="{{ referer }}" class="btn btn-outline">← 返回</a>
         </div>
         
         <h1 class="post-title">{{ escape(article['title']) }}</h1>
@@ -31,19 +31,20 @@
         
         <!-- 文章操作按钮 -->
         <div class="post-actions">
-            <button class="btn-like">👍 点赞</button>
-            <button class="btn-comment">💬 评论</button>
-            <button class="btn-share">📤 分享</button>
+            <button class="btn btn-outline">👍 点赞</button>
+            <button class="btn btn-outline">💬 评论</button>
+            <button class="btn btn-outline">📤 分享</button>
             {% if current_user %} <!-- 检查是否登录 -->
                 {% if article['user_id'] == int(current_user.decode()) %} <!-- 检查是否是文章作者 -->
-                    <a href="/post/edit/{{ article['id'] }}" class="btn-edit">✏️ 编辑</a>
+                    <a href="/post/edit/{{ article['id'] }}" class="btn btn-primary">✏️ 编辑</a>
+                    <button class="btn btn-danger delete-btn" data-post-id="{{ article['id'] }}">🗑️ 删除</button>
                 {% end %}
             {% end %}
         </div>
     </article>
     
     <!-- 侧边栏 -->
-    <aside class="post-sidebar">
+    <aside class="post-sidebar fade-in" style="animation-delay: 0.3s;">
         <!-- 作者信息 -->
         <div class="author-info">
             <h3>作者信息</h3>
@@ -53,7 +54,7 @@
                 <span>文章数: {{ article.get('user_posts', 0) }}</span>
                 <span>粉丝数: {{ article.get('user_followers', 0) }}</span>
             </div>
-            <button class="btn-follow">➕ 关注</button>
+            <button class="btn btn-primary">➕ 关注</button>
         </div>
         
         <!-- 相关推荐 -->
@@ -66,11 +67,11 @@
     </aside>
     
     <!-- 评论区 -->
-    <div class="comments-section">
+    <div class="comments-section fade-in" style="animation-delay: 0.5s;">
         <h3>评论</h3>
         <div class="comment-form">
             <textarea placeholder="写下你的评论..." rows="4"></textarea>
-            <button class="btn-submit-comment">发表评论</button>
+            <button class="btn btn-primary">发表评论</button>
         </div>
         <div class="comments-list">
             <!-- 这里可以添加评论列表 -->

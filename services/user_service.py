@@ -214,6 +214,44 @@ class UserService:
             import logging
             logging.error(f"账号注销失败: {e}")
             return False
+    
+    # 更新用户个人资料
+    @staticmethod
+    async def update_user_profile(user_id: int, updated_data: Dict[str, Any]) -> bool:
+        try:
+            # 构建更新SQL
+            set_clauses = []
+            values = []
+            
+            # 添加更新字段
+            if 'username' in updated_data:
+                set_clauses.append("username = %s")
+                values.append(updated_data['username'])
+            
+            if 'bio' in updated_data:
+                set_clauses.append("bio = %s")
+                values.append(updated_data['bio'])
+            
+            if 'avatar' in updated_data:
+                set_clauses.append("avatar = %s")
+                values.append(updated_data['avatar'])
+            
+            # 添加更新时间
+            set_clauses.append("updated_at = %s")
+            values.append(datetime.datetime.now())
+            
+            # 添加用户ID条件
+            values.append(user_id)
+            
+            # 执行更新
+            sql = f"UPDATE users SET {', '.join(set_clauses)} WHERE id = %s"
+            await db.execute(sql, *values)
+            
+            return True
+        except Exception as e:
+            import logging
+            logging.error(f"更新用户资料失败: {e}")
+            return False
 
 # 创建用户服务实例
 user_service = UserService()

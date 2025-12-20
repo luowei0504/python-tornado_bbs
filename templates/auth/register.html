@@ -11,7 +11,7 @@
 {% end %}
 
 {% block content %}
-<div class="register-container">
+<div class="register-container fade-in">
     <h2>用户注册</h2>
 
     {% if messages %}
@@ -54,7 +54,7 @@
             </div>
         {% end %}
 
-        <input type="submit" value="注册" class="btn">
+        <input type="submit" value="注册" class="btn btn-primary">
     </form>
 
     <p class="switch-link">已有账号？ <a href="{{ reverse_url('login') }}">立即登录</a></p>

@@ -66,70 +66,27 @@
             
             <!-- 操作按钮 -->
             <section class="user-actions">
-                <a href="#" class="btn btn-primary">编辑资料</a>
-                <a href="/logout" class="btn btn-outline">退出登录</a>
+                <a href="/user/profile" class="btn btn-primary">编辑资料</a>
                 <button id="delete-account-btn" class="btn btn-danger">注销账号</button>
             </section>
 
-            <!-- 注销账号确认模态框 -->
-            <div id="delete-account-modal" class="modal">
-                <div class="modal-content">
-                    <div class="modal-header">
-                        <h3>确认注销账号</h3>
-                        <button type="button" class="modal-close" onclick="closeModal()">&times;</button>
-                    </div>
-                    <div class="modal-body">
-                        <p>注销账号后，您的所有数据将被标记为已删除，该操作不可恢复。</p>
-                        <p>请确认您是否要继续注销账号？</p>
-                    </div>
-                    <div class="modal-footer">
-                        <button type="button" class="btn btn-outline" onclick="closeModal()">取消</button>
-                        <button id="confirm-delete-btn" type="button" class="btn btn-danger" disabled>确定 (5)</button>
-                    </div>
-                </div>
-            </div>
-
             <script>
-                // 显示账号注销模态框
-                document.getElementById('delete-account-btn').addEventListener('click', function() {
-                    document.getElementById('delete-account-modal').style.display = 'block';
-                    
-                    // 倒计时功能
-                    let countdown = 5;
-                    const confirmBtn = document.getElementById('confirm-delete-btn');
-                    
-                    confirmBtn.innerHTML = `确定 (${countdown})`;
-                    confirmBtn.disabled = true;
-                    
-                    const timer = setInterval(function() {
-                        countdown--;
-                        confirmBtn.innerHTML = `确定 (${countdown})`;
-                        
-                        if (countdown <= 0) {
-                            clearInterval(timer);
-                            confirmBtn.innerHTML = '确定';
-                            confirmBtn.disabled = false;
-                        }
-                    }, 1000);
-                });
-                
-                // 关闭账号注销模态框
-                function closeModal() {
-                    document.getElementById('delete-account-modal').style.display = 'none';
+                // 为注销账号按钮添加统一模态框确认
+                const deleteAccountBtn = document.getElementById('delete-account-btn');
+                if (deleteAccountBtn) {
+                    deleteAccountBtn.addEventListener('click', function() {
+                        // 使用统一模态框，添加5秒延迟
+                        showUnifiedModal(
+                            '确认注销账号',
+                            '注销账号后，您的所有数据将被标记为已删除，该操作不可恢复。\n请确认您是否要继续注销账号？',
+                            function() {
+                                // 确认后跳转到注销页面
+                                window.location.href = '/account/delete';
+                            },
+                            5 // 5秒延迟
+                        );
+                    });
                 }
-                
-                // 确认注销账号
-                document.getElementById('confirm-delete-btn').addEventListener('click', function() {
-                    window.location.href = '/account/delete';
-                });
-                
-                // 点击账号注销模态框外部关闭
-                window.addEventListener('click', function(event) {
-                    const modal = document.getElementById('delete-account-modal');
-                    if (event.target === modal) {
-                        closeModal();
-                    }
-                });
             </script>
         </div>
     </div>

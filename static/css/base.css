@@ -6,6 +6,25 @@
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
+/* 全局CSS变量定义 */
+:root {
+    --primary-color: #667eea;
+    --primary-hover: #5a6fd8;
+    --secondary-color: #764ba2;
+    --secondary-hover: #68429a;
+    --success-color: #28a745;
+    --danger-color: #dc3545;
+    --warning-color: #ffc107;
+    --info-color: #17a2b8;
+    --light-color: #f8f9fa;
+    --dark-color: #343a40;
+    --bg-primary: #ffffff;
+    --bg-light: #f5f7fa;
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08);
+    --shadow-lg: 0 10px 30px rgba(0, 0, 0, 0.12);
+}
+
 body {
     background-color: #f5f7fa;
     color: #333;
@@ -28,10 +47,84 @@ button {
     border: none;
     border-radius: 4px;
     transition: all 0.3s ease;
+    font-weight: 500;
+    padding: 10px 16px;
+    font-size: 0.95rem;
 }
 
 button:hover {
     opacity: 0.9;
+}
+
+/* 按钮样式类 */
+.btn {
+    display: inline-block;
+    border-radius: 20px;
+    padding: 10px 20px;
+    font-weight: 500;
+    text-align: center;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    font-size: 0.95rem;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+    color: #fff;
+    box-shadow: var(--shadow-sm);
+}
+
+.btn-primary:hover {
+    background: linear-gradient(135deg, var(--primary-hover) 0%, #68429a 100%);
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+}
+
+.btn-primary:active {
+    transform: translateY(0);
+    box-shadow: var(--shadow-sm);
+}
+
+.btn-outline {
+    background: transparent;
+    color: var(--primary-color);
+    border: 1px solid var(--primary-color);
+}
+
+.btn-outline:hover {
+    background: var(--primary-color);
+    color: #fff;
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.btn-outline:active {
+    transform: translateY(0);
+    box-shadow: var(--shadow-sm);
+}
+
+.btn-danger {
+    background: var(--danger-color);
+    color: #fff;
+    box-shadow: var(--shadow-sm);
+}
+
+.btn-danger:hover {
+    background: #c82333;
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+}
+
+.btn-success {
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+    color: #fff;
+    box-shadow: var(--shadow-sm);
+}
+
+.btn-success:hover {
+    background: linear-gradient(135deg, var(--primary-hover) 0%, #68429a 100%);
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
 }
 
 /* ===== 导航栏样式 ===== */
@@ -40,9 +133,23 @@ button:hover {
     box-shadow: 0 4px 20px rgba(102, 126, 234, 0.3);
     position: sticky;
     top: 0;
-    z-index: 100;
+    z-index: 1000;
     backdrop-filter: blur(12px); /* 增强玻璃质感 */
-    padding: 10px 0;
+    padding: 12px 0;
+    transition: all 0.3s ease;
+    height: 70px;
+    display: flex;
+    align-items: center;
+}
+
+.navbar.scrolled {
+    box-shadow: 0 8px 32px rgba(102, 126, 234, 0.4);
+    padding: 8px 0;
+    height: 60px;
+}
+
+.navbar:hover {
+    box-shadow: 0 6px 25px rgba(102, 126, 234, 0.4);
 }
 
 .nav-container {
@@ -52,12 +159,17 @@ button:hover {
     justify-content: space-between;
     align-items: center;
     padding: 0 20px;
+    flex-wrap: nowrap;
+    gap: 20px;
+    width: 100%;
 }
 
 .nav-links {
     display: flex;
     list-style: none;
-    gap: 30px;
+    gap: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
 }
 
 .nav-links li {
@@ -213,10 +325,31 @@ button:hover {
 
 /* ===== 页脚样式 ===== */
 .footer {
-    background-color: #2c3e50;
-    color: #ecf0f1;
-    padding: 40px 0 20px;
-    margin-top: 40px;
+    background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+    color: #e2e8f0;
+    padding: 60px 0 30px;
+    margin-top: 60px;
+    border-top: 4px solid #667eea;
+    position: relative;
+    overflow: hidden;
+}
+
+.footer::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(90deg, #667eea, #764ba2, #f093fb, #f5576c);
+    background-size: 400% 100%;
+    animation: gradientShift 15s ease infinite;
+}
+
+@keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
 }
 
 .footer-content {
@@ -226,40 +359,115 @@ button:hover {
     flex-wrap: wrap;
     justify-content: space-between;
     padding: 0 20px;
+    gap: 40px;
 }
 
 .footer-section {
     flex: 1;
     min-width: 250px;
-    margin-bottom: 20px;
+    margin-bottom: 30px;
     padding: 0 15px;
 }
 
 .footer-section h3 {
-    font-size: 1.3rem;
-    margin-bottom: 20px;
-    color: #3498db;
+    font-size: 1.5rem;
+    margin-bottom: 25px;
+    color: #667eea;
+    position: relative;
+    padding-bottom: 12px;
+}
+
+.footer-section h3::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 60px;
+    height: 3px;
+    background: linear-gradient(90deg, #667eea, #764ba2);
+    border-radius: 2px;
 }
 
 .footer-section p,
 .footer-section li {
-    margin-bottom: 10px;
+    margin-bottom: 15px;
+    line-height: 1.7;
+    color: #cbd5e1;
 }
 
 .footer-section ul {
     list-style: none;
+    padding: 0;
+}
+
+.footer-section ul li {
+    transition: transform 0.3s ease;
+}
+
+.footer-section ul li:hover {
+    transform: translateX(5px);
 }
 
 .footer-section a {
-    color: #ecf0f1;
+    color: #cbd5e1;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    display: inline-block;
+}
+
+.footer-section a:hover {
+    color: #667eea;
+    transform: translateX(3px);
 }
 
 /* 页脚底部版权区域 */
 .footer-bottom {
     text-align: center;
-    padding-top: 20px;
-    border-top: 1px solid rgba(255,255,255,0.1);
+    padding-top: 30px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    margin-top: 30px;
+    font-size: 0.9rem;
+    color: #94a3b8;
+    position: relative;
+}
+
+.footer-bottom::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #667eea, transparent);
+}
+
+/* 页脚社交媒体图标 */
+.social-links {
+    display: flex;
+    gap: 15px;
     margin-top: 20px;
+}
+
+.social-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    color: #e2e8f0;
+    font-size: 18px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.social-link:hover {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: #fff;
+    transform: translateY(-3px);
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
 }
 
 
@@ -289,11 +497,19 @@ button:hover {
 /*    color: white;*/
 /*}*/
 
+/* ===== 搜索区域样式 ===== */
+.search-section {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex: 1;
+    max-width: 400px;
+}
+
 /* ===== 搜索栏样式 ===== */
 .search-bar {
     width: 100%;
-    max-width: 260px;
-    height: 42px;
+    height: 46px;
     background: rgba(255, 255, 255, 0.12);
     border-radius: 25px;
     overflow: hidden;
@@ -318,13 +534,120 @@ button:hover {
     outline: none;
     background: transparent;
     color: #fff;
-    padding: 0 20px;
+    padding: 0 24px;
     font-size: 0.95rem;
     font-weight: 400;
 }
 
 .search-bar input::placeholder {
     color: rgba(255, 255, 255, 0.8);
+    opacity: 1;
+}
+
+/* ===== 模态框样式 ===== */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(5px);
+    justify-content: center;
+    align-items: center;
+    animation: fadeIn 0.3s ease;
+}
+
+.modal-content {
+    background-color: white;
+    border-radius: 12px;
+    width: 90%;
+    max-width: 500px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+    animation: slideIn 0.3s ease;
+    overflow: hidden;
+}
+
+.modal-header {
+    padding: 20px 24px;
+    border-bottom: 1px solid #e9ecef;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.modal-header h3 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 600;
+    color: #2c3e50;
+}
+
+.modal-close {
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+    color: #95a5a6;
+    padding: 0;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+    transition: all 0.2s ease;
+}
+
+.modal-close:hover {
+    background-color: #f5f7fa;
+    color: #333;
+}
+
+.modal-body {
+    padding: 24px;
+    font-size: 15px;
+    line-height: 1.7;
+    color: #6c757d;
+}
+
+.modal-footer {
+    padding: 16px 24px;
+    border-top: 1px solid #e9ecef;
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+}
+
+.modal-footer .btn {
+    min-width: 80px;
+    padding: 8px 16px;
+    font-size: 14px;
+}
+
+/* 模态框动画 */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes slideIn {
+    from { transform: translateY(-20px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+/* 全局淡入动画类 */
+.fade-in {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeIn 0.6s ease-out forwards;
+}
+
+/* 模态框显示时的body样式 */
+body.modal-open {
+    overflow: hidden;
 }
 
 /* ===== 搜索按钮样式 ===== */
@@ -339,10 +662,149 @@ button:hover {
     font-weight: 600;
     border-radius: 25px;
     transition: all 0.3s ease;
+    writing-mode: horizontal-tb;
+    text-orientation: mixed;
 }
 
 .search-btn:hover {
     background: linear-gradient(135deg, rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0.25));
     transform: translateY(-2px) scale(1.03);
     box-shadow: 0 4px 20px rgba(102, 126, 234, 0.25);
+}
+
+/* ===== 响应式设计 ===== */
+/* 中等屏幕 (平板, 768px 以下) */
+@media (max-width: 768px) {
+    /* 导航栏 */
+    .navbar {
+        height: auto;
+        padding: 12px 0;
+    }
+    
+    .nav-container {
+        padding: 0 15px;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 15px;
+    }
+    
+    .nav-links {
+        gap: 10px;
+        margin-top: 5px;
+        justify-content: center;
+    }
+    
+    .nav-links a {
+        padding: 10px 14px;
+        font-size: 0.95rem;
+    }
+    
+    .logo {
+        text-align: center;
+        font-size: 1.6rem;
+        margin: 0 auto;
+    }
+    
+    /* 搜索区域 */
+    .search-section {
+        max-width: 100%;
+        order: 3;
+        margin-top: 5px;
+    }
+    
+    /* 搜索按钮纵向显示 */
+    .search-btn {
+        writing-mode: vertical-rl;
+        text-orientation: mixed;
+        padding: 8px 8px;
+        height: auto;
+        width: 42px;
+    }
+    
+    /* 下拉菜单 */
+    .dropdown-content {
+        position: relative;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        margin-top: 5px;
+    }
+    
+    /* 发帖子按钮 */
+    .nav-links .btn-primary {
+        padding: 10px 20px;
+    }
+    
+    /* 页脚 */
+    .footer-content {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+    
+    .footer-section {
+        min-width: 100%;
+    }
+    
+    .footer-section h3::after {
+        left: 50%;
+        transform: translateX(-50%);
+    }
+    
+    /* 模态框 */
+    .modal-content {
+        width: 95%;
+        margin: 10px;
+    }
+}
+
+/* 小屏幕 (手机, 480px 以下) */
+@media (max-width: 480px) {
+    /* 导航栏 */
+    .navbar {
+        padding: 10px 0;
+    }
+    
+    .nav-links {
+        flex-direction: column;
+        gap: 8px;
+    }
+    
+    .nav-links a {
+        padding: 10px 12px;
+        text-align: center;
+        font-size: 0.95rem;
+    }
+    
+    /* 搜索栏 */
+    .search-bar {
+        height: 40px;
+    }
+    
+    /* 页脚 */
+    .footer {
+        padding: 40px 0 20px;
+    }
+    
+    .footer-section {
+        padding: 0 10px;
+    }
+    
+    .footer-bottom {
+        padding: 20px 10px;
+    }
+    
+    /* 模态框 */
+    .modal-header,
+    .modal-body,
+    .modal-footer {
+        padding: 16px;
+    }
+    
+    .modal-footer {
+        flex-direction: column;
+    }
+    
+    .modal-footer .btn {
+        width: 100%;
+        margin-bottom: 8px;
+    }
 }

@@ -20,13 +20,13 @@
     <div class="content">
         <div class="content-header">
                 <h2>最新消息</h2>
-                <a href="/post/create" class="btn-new-article">+ 去写文章</a>
+                <a href="/post/create" class="btn btn-primary">+ 去写文章</a>
             </div>
 
             <div class="blog-list">
                 {% if articles %}
-                    {% for article in articles %}
-                    <div class="blog-card">
+                    {% for index, article in enumerate(articles) %}
+                    <div class="blog-card fade-in" style="animation-delay: {{ (index + 1) * 0.1 }}s;">
                         <h3>
                             <a href="/post/{{ article['id'] }}">
                                 {{ escape(article['title']) }}
@@ -42,12 +42,12 @@
                     </div>
                     {% end %}
                 {% else %}
-                    <div class="no-articles">
+                    <div class="no-articles empty-state fade-in">
                         <p>还没有发布的文章，成为第一个发表文章的人吧！</p>
                         {% if current_user %}
-                        <a href="/post/create" class="btn-new-article">开始写作</a>
+                        <a href="/post/create" class="btn btn-primary">开始写作</a>
                         {% else %}
-                        <a href="/login" class="btn-login">登录后开始写作</a>
+                        <a href="/login" class="btn btn-success">登录后开始写作</a>
                         {% end %}
                     </div>
                 {% end %}
@@ -55,7 +55,7 @@
     </div>
     <div class="sidebar">
         <!-- 热门标签 -->
-        <div class="widget">
+        <div class="widget fade-in" style="animation-delay: 0.2s;">
             <h3>热门标签</h3>
             <div class="tag-cloud">
                 {% if hot_tags %}
@@ -72,12 +72,12 @@
         </div>
 
         <!-- 热门文章 -->
-        <div class="widget">
+        <div class="widget fade-in" style="animation-delay: 0.4s;">
             <h3>热门文章</h3>
             <ul class="hot-posts-list">
                 {% if hot_posts %}
-                    {% for post in hot_posts %}
-                        <li class="hot-post-item">
+                    {% for index, post in enumerate(hot_posts) %}
+                        <li class="hot-post-item fade-in" style="animation-delay: {{ (index + 1) * 0.1 }}s;">
                             <a href="/post/{{ post['id'] }}" class="hot-post-title">
                                 {{ escape(post['title']) }}
                             </a>
@@ -95,7 +95,7 @@
 </div>
     <!-- 分页 -->
     {% if pagination and pagination['pages'] > 1 %}
-    <nav class="pagination-container">
+    <nav class="pagination-container fade-in" style="animation-delay: 0.6s;">
         <ul class="pagination">
             {# 上一页 #}
             <li class="pagination-item {% if not pagination['has_prev'] %}disabled{% end %}">

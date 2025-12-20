@@ -9,8 +9,8 @@
     <div class="card-body">
         {% if following %}
             <ul class="following-list">
-                {% for follow in following %}
-                    <li class="following-item">
+                {% for i, follow in enumerate(following) %}
+                    <li class="following-item fade-in" style="animation-delay: {{ i * 0.1 }}s;">
                         <div class="following-avatar">
                             {% if follow['avatar'] %}
                                 <img src="{{ follow['avatar'] }}" alt="{{ follow['username'] }}">
@@ -26,8 +26,9 @@
                 {% end %}
             </ul>
         {% else %}
-            <div class="empty-state">
+            <div class="empty-state empty-following">
                 <p>还没有关注任何人</p>
+                <a href="/post" class="btn btn-primary">浏览文章</a>
             </div>
         {% end %}
     </div>

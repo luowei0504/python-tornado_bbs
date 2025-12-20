@@ -11,7 +11,7 @@
     <p class="intro">有问题、建议或合作意向？欢迎与我们联系！</p>
 
     <div class="contact-grid">
-        <div class="contact-info">
+        <div class="content-card contact-info fade-in">
             <h2>联系方式</h2>
             <ul>
                 <li><strong>邮箱：</strong> support@haojixing.com</li>
@@ -20,7 +20,7 @@
             </ul>
         </div>
 
-        <div class="contact-form">
+        <div class="content-card contact-form fade-in" style="animation-delay: 0.2s;">
             <h2>留言给我们</h2>
             <form method="POST" action="">
                 {% module xsrf_form_html() %}
@@ -33,7 +33,7 @@
                 <label for="message">留言内容：</label>
                 <textarea id="message" name="message" rows="5" required></textarea>
 
-                <button type="submit">发送</button>
+                <button type="submit" class="btn btn-primary">发送</button>
             </form>
         </div>
     </div>

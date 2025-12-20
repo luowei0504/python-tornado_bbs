@@ -5,41 +5,60 @@
 .contact-section h1 {
     text-align: center;
     font-size: 2rem;
-    color: #2575fc;
+    color: var(--primary-color);
     margin-bottom: 20px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
 }
 
 .contact-section .intro {
     text-align: center;
     margin-bottom: 40px;
-    color: #555;
+    color: var(--text-secondary);
     font-size: 1.1rem;
+    padding: 0 15px;
 }
 
 .contact-grid {
     display: flex;
     flex-wrap: wrap;
-    justify-content: space-between;
+    justify-content: center;
     gap: 30px;
 }
 
-.contact-info, .contact-form {
+/* 卡片样式使用全局content-card，这里修改为不透明背景 */
+.content-card.contact-info, .content-card.contact-form {
     flex: 1;
     min-width: 300px;
-    background: #fff;
-    border-radius: 12px;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
-    padding: 25px;
+    max-width: 500px;
+    padding: 30px;
+    background: var(--bg-primary) !important;
+    backdrop-filter: none !important;
+    border: 1px solid var(--border-color) !important;
 }
 
 .contact-info h2, .contact-form h2 {
-    color: #6a11cb;
+    color: var(--primary-color);
     margin-bottom: 15px;
+    font-size: 1.4rem;
+    font-weight: 600;
 }
 
 .contact-info ul {
     list-style: none;
-    line-height: 1.8;
+    line-height: 2.2;
+    color: var(--text-secondary);
+    padding: 0;
+}
+
+.contact-info li {
+    padding: 5px 0;
+    transition: all var(--transition-normal);
+}
+
+.contact-info li:hover {
+    color: var(--primary-color);
+    transform: translateX(5px);
 }
 
 .contact-form form {
@@ -48,37 +67,92 @@
 }
 
 .contact-form label {
-    margin: 10px 0 5px;
+    margin: 12px 0 6px;
     font-weight: 500;
+    color: var(--text-primary);
 }
 
 .contact-form input,
 .contact-form textarea {
-    padding: 10px;
-    border: 1px solid #ddd;
-    border-radius: 6px;
+    padding: 12px 15px;
+    border: 1px solid #000000;
+    border-radius: var(--radius-md);
     font-size: 1rem;
     outline: none;
-    transition: border 0.3s ease;
+    transition: all var(--transition-normal);
+    background: var(--bg-primary);
 }
 
 .contact-form input:focus,
 .contact-form textarea:focus {
-    border-color: #2575fc;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px var(--primary-light);
 }
 
-.contact-form button {
-    margin-top: 15px;
-    background: linear-gradient(135deg, #6a11cb, #2575fc);
-    color: #fff;
-    padding: 10px;
-    border-radius: 6px;
-    border: none;
-    font-weight: bold;
-    cursor: pointer;
-    transition: background 0.3s ease;
+.contact-form textarea {
+    resize: vertical;
+    min-height: 120px;
 }
 
-.contact-form button:hover {
-    background: linear-gradient(135deg, #7b2ff7, #3a8efc);
+/* 提交按钮使用全局btn类 */
+.contact-form .btn {
+    margin-top: 20px;
+    width: auto;
+    align-self: flex-start;
+}
+
+/* 渐入动画效果 */
+/* 使用base.css中的全局fade-in动画 */
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .contact-section {
+        padding: 40px 0;
+    }
+    
+    .contact-section h1 {
+        font-size: 1.8rem;
+    }
+    
+    .contact-section .intro {
+        font-size: 1rem;
+        margin-bottom: 30px;
+    }
+    
+    .contact-grid {
+        gap: 25px;
+    }
+    
+    .contact-info, .contact-form {
+        padding: 25px;
+        max-width: 100%;
+    }
+    
+    .contact-form .btn {
+        width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    .contact-section {
+        padding: 30px 0;
+    }
+    
+    .contact-section h1 {
+        font-size: 1.6rem;
+    }
+    
+    .contact-info, .contact-form {
+        padding: 20px;
+    }
+    
+    .contact-form input,
+    .contact-form textarea {
+        padding: 14px 15px;
+        font-size: 1rem;
+    }
+    
+    .contact-form .btn {
+        padding: 14px 20px;
+    }
 }

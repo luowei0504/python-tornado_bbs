@@ -9,8 +9,8 @@
     <div class="card-body">
         {% if my_comments %}
             <ul class="comment-list">
-                {% for comment in my_comments %}
-                    <li class="comment-item">
+                {% for i, comment in enumerate(my_comments) %}
+                    <li class="comment-item fade-in" style="animation-delay: {{ i * 0.1 }}s;">
                         <div class="comment-content">{{ comment['content'] }}</div>
                         <div class="comment-meta">
                             <span>评论于: {{ comment['created_at'] }}</span>

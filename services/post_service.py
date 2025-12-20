@@ -159,12 +159,13 @@ class PostService:
     async def create_post(user_id: int, title: str, content: str, tags: List[int] = None) -> Optional[Dict]:
         try:
             # 插入帖子基本信息
+            from database.models import PostStatus
             post_sql = """
             INSERT INTO posts (user_id, title, content, status, is_passed)
             VALUES (%s, %s, %s, %s, %s)
             """
             post_id = await db.execute_in_transaction(
-                post_sql, (user_id, title, content, 1, True)
+                post_sql, (user_id, title, content, PostStatus.NORMAL.value, True)
             )
 
             # 处理标签

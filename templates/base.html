@@ -13,20 +13,37 @@
 
     <!-- 页面特定脚本 -->
     {% block extra_js %}{% end %}
+
+<script>
+    // 导航栏滚动效果
+    window.addEventListener('scroll', function() {
+        const navbar = document.querySelector('.navbar');
+        if (window.scrollY > 50) {
+            navbar.classList.add('scrolled');
+        } else {
+            navbar.classList.remove('scrolled');
+        }
+    });
+</script>
 </head>
 
 <body>
     <!-- 导航栏 -->
     <nav class="navbar">
         <div class="nav-container">
-            <a href="/static" class="logo">MC论坛</a>
-            <div class="search-bar">
-                <input type="text" placeholder="搜索...">
+            <a href="{{ reverse_url('index') }}" class="logo">MC论坛</a>
+            
+            <div class="search-section">
+                <div class="search-bar">
+                    <input type="text" placeholder="搜索帖子、用户或标签...">
+                </div>
+                <button class="search-btn">搜索</button>
             </div>
-            <button class="search-btn">搜索</button>
 
             <ul class="nav-links">
                 <li><a href="{{ reverse_url('index') }}">首页</a></li>
+                <li><a href="/ranking">排行榜</a></li>
+                
                 <!--下拉菜单 -->
                 <li class="dropdown">
                     <p class="dropbtn">关于</p>
@@ -35,15 +52,14 @@
                         <li><a href="/contact">联系我们</a></li>
                     </ul>
                 </li>
+                
                 {% if current_user %}
-                    <li><a href="/ranking">排行榜</a></li>
-                    <li><a href="/user">个人页面</a></li>
-                    <li><a href="/logout">退出登录</a></li>
+                    <li><a href="/user">个人中心</a></li>
+                    <li><a href="{{ reverse_url('post_create') }}" class="btn btn-primary">发帖子</a></li>
+                    <li><a href="/logout" onclick="showLogoutConfirm()">退出登录</a></li>
                 {% else %}
                     <li><a href="/login">登录</a></li>
                     <li><a href="/register">注册</a></li>
-                    <li><a href="/ranking">排行榜</a></li>
-                    <li><a href="/user">个人页面</a></li>
                 {% end %}
             </ul>
 
@@ -54,6 +70,191 @@
     <main>
         {% block content %}{% end %}
     </main>
+
+    <!-- 统一的模态框组件 -->
+    <div id="unified-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modal-title">提示</h3>
+                <button type="button" class="modal-close" onclick="closeUnifiedModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p id="modal-message">请确认您的操作</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline" onclick="closeUnifiedModal()">取消</button>
+                <button id="modal-confirm-btn" type="button" class="btn btn-primary">确定</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="footer-content container">
+            <div class="footer-section">
+                <h3>MC论坛</h3>
+                <p>探索你的MC世界，分享你的游戏心得和创意！</p>
+            </div>
+            <div class="footer-section">
+                <h3>快速链接</h3>
+                <ul>
+                    <li><a href="{{ reverse_url('index') }}">首页</a></li>
+                    <li><a href="/ranking">排行榜</a></li>
+                    <li><a href="/about">关于我们</a></li>
+                    <li><a href="/contact">联系我们</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>联系我们</h3>
+                <p>邮箱: contact@mcforum.com</p>
+                <p>微信: MCForum</p>
+                <div class="social-links">
+                    <a href="#" class="social-link" title="微信">
+                        <span class="social-icon">📱</span>
+                    </a>
+                    <a href="#" class="social-link" title="QQ">
+                        <span class="social-icon">💬</span>
+                    </a>
+                    <a href="#" class="social-link" title="微博">
+                        <span class="social-icon">📢</span>
+                    </a>
+                    <a href="#" class="social-link" title="GitHub">
+                        <span class="social-icon">💻</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 MC论坛. 保留所有权利.</p>
+        </div>
+    </footer>
+
+    <!-- 统一模态框的JavaScript功能 -->
+    <script>
+        // 模态框相关DOM元素
+        const modal = document.getElementById('unified-modal');
+        const modalTitle = document.getElementById('modal-title');
+        const modalMessage = document.getElementById('modal-message');
+        const modalConfirmBtn = document.getElementById('modal-confirm-btn');
+        
+        // 存储确认按钮的回调函数
+        let confirmCallback = null;
+        // 存储倒计时计时器
+        let countdownTimer = null;
+        // 存储原始按钮文本
+        let originalConfirmBtnText = modalConfirmBtn ? modalConfirmBtn.textContent : '确定';
+        
+        // 显示统一模态框
+        function showUnifiedModal(title, message, confirmAction, delaySeconds = 0) {
+            if (modal && modalTitle && modalMessage && modalConfirmBtn) {
+                // 清除之前的计时器
+                if (countdownTimer) {
+                    clearInterval(countdownTimer);
+                    countdownTimer = null;
+                }
+                
+                // 设置模态框标题和消息
+                modalTitle.textContent = title || '提示';
+                modalMessage.textContent = message || '请确认您的操作';
+                
+                // 存储确认回调
+                confirmCallback = confirmAction || null;
+                
+                // 设置确认按钮状态
+                if (delaySeconds > 0) {
+                    let countdown = delaySeconds;
+                    modalConfirmBtn.textContent = `确定 (${countdown})`;
+                    modalConfirmBtn.disabled = true;
+                    
+                    // 开始倒计时
+                    countdownTimer = setInterval(function() {
+                        countdown--;
+                        if (countdown > 0) {
+                            modalConfirmBtn.textContent = `确定 (${countdown})`;
+                        } else {
+                            clearInterval(countdownTimer);
+                            countdownTimer = null;
+                            modalConfirmBtn.textContent = originalConfirmBtnText;
+                            modalConfirmBtn.disabled = false;
+                            modalConfirmBtn.focus();
+                        }
+                    }, 1000);
+                } else {
+                    modalConfirmBtn.textContent = originalConfirmBtnText;
+                    modalConfirmBtn.disabled = false;
+                }
+                
+                // 显示模态框
+                modal.style.display = 'flex';
+                document.body.classList.add('modal-open');
+                
+                // 聚焦确认按钮
+                if (delaySeconds === 0) {
+                    modalConfirmBtn.focus();
+                }
+            }
+        }
+        
+        // 隐藏统一模态框
+        function closeUnifiedModal() {
+            if (modal) {
+                // 清除计时器
+                if (countdownTimer) {
+                    clearInterval(countdownTimer);
+                    countdownTimer = null;
+                }
+                
+                modal.style.display = 'none';
+                document.body.classList.remove('modal-open');
+                confirmCallback = null;
+                
+                // 恢复确认按钮原始状态
+                if (modalConfirmBtn) {
+                    modalConfirmBtn.textContent = originalConfirmBtnText;
+                    modalConfirmBtn.disabled = false;
+                }
+            }
+        }
+        
+        // 确认按钮点击事件
+        modalConfirmBtn.addEventListener('click', function() {
+            if (confirmCallback && !modalConfirmBtn.disabled) {
+                confirmCallback();
+            }
+            closeUnifiedModal();
+        });
+        
+        // 退出登录确认函数
+        function showLogoutConfirm() {
+            // 阻止默认的<a>标签跳转行为
+            event.preventDefault();
+            
+            // 显示退出登录确认模态框，不设置延迟
+            showUnifiedModal(
+                '退出登录确认',
+                '确定要退出登录吗？',
+                function() {
+                    // 确认回调：执行退出登录操作
+                    window.location.href = '/logout';
+                },
+                0 // 不设置延迟
+            );
+        }
+        
+        // 点击模态框外部区域关闭模态框
+        modal.addEventListener('click', function(e) {
+            if (e.target === modal) {
+                closeUnifiedModal();
+            }
+        });
+        
+        // 按ESC键关闭模态框
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape' && modal.style.display === 'flex') {
+                closeUnifiedModal();
+            }
+        });
+    </script>
 
 </body>
 </html>

@@ -145,7 +145,6 @@ class UserFollowersHandler(BaseHandler):
                     following=profile_data['following'],
                     active_tab='followers')
 
-
 # 账号注销
 class AccountDeleteHandler(BaseHandler):
     async def get(self):
@@ -172,3 +171,84 @@ class AccountDeleteHandler(BaseHandler):
         else:
             self.set_status(500)
             self.render("500.html")
+
+# 个人资料编辑
+class UserProfileHandler(BaseHandler):
+    @authenticated
+    async def get(self):
+        # 从current_user获取user_id（注意：BaseHandler返回的是bytes类型的user_id）
+        user_id = self.current_user
+        if isinstance(user_id, bytes):
+            user_id = user_id.decode()
+        user_id = int(user_id)
+        
+        # 获取用户信息
+        from services.user_service import UserService
+        user_info = await UserService.get_user_by_id(user_id)
+        if not user_info:
+            self.redirect('/login')
+            return
+        
+        # 获取用户活动记录
+        username = user_info['username']
+        profile_data = await UserService.get_user_profile_data(username)
+        
+        self.render("user/user_profile.html",
+                    user=user_info,
+                    activities=profile_data['activities'],
+                    error_msg="")
+    
+    @authenticated
+    async def post(self):
+        # 从current_user获取user_id（注意：BaseHandler返回的是bytes类型的user_id）
+        user_id = self.current_user
+        if isinstance(user_id, bytes):
+            user_id = user_id.decode()
+        user_id = int(user_id)
+        
+        # 获取表单数据
+        username = self.get_argument("username", "")
+        bio = self.get_argument("bio", "")
+        avatar = self.get_argument("avatar", "")
+        
+        # 验证数据
+        error_msg = ""
+        if not username:
+            error_msg = "用户名不能为空"
+        elif len(username) < 2 or len(username) > 20:
+            error_msg = "用户名长度必须在2-20个字符之间"
+        
+        if error_msg:
+            # 重新渲染表单，显示错误信息
+            from services.user_service import UserService
+            user_info = await UserService.get_user_by_id(user_id)
+            
+            # 获取用户活动记录
+            username = user_info['username']
+            profile_data = await UserService.get_user_profile_data(username)
+            
+            self.render("user/user_profile.html",
+                        user=user_info,
+                        activities=profile_data['activities'],
+                        error_msg=error_msg)
+            return
+        
+        # 更新用户信息
+        from services.user_service import UserService
+        updated_data = {
+            "username": username,
+            "bio": bio,
+            "avatar": avatar
+        }
+        
+        success = await UserService.update_user_profile(user_id, updated_data)
+        if success:
+            # 更新成功，重定向到个人中心
+            self.redirect('/user')
+        else:
+            # 更新失败
+            error_msg = "更新个人资料失败，请稍后重试"
+            user_info = await UserService.get_user_by_id(user_id)
+            self.render("user/user_profile.html",
+                        user=user_info,
+                        error_msg=error_msg)
