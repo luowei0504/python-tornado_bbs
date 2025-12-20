@@ -1,0 +1,208 @@
+{% extends '../base.html' %}
+
+{% block title %}{{ user['username'] }}的个人空间 - CSDN风格{% end %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ static_url('css/user/user.css') }}">
+{% end %}
+
+{% block content %}
+<!-- 顶部用户信息区域 -->
+<header class="profile-header">
+    <div class="profile-banner"></div>
+    <div class="profile-info-wrapper">
+        <div class="profile-info">
+            <!-- 头像 -->
+            <section class="avatar-section">
+                {% if user['avatar'] %}
+                    <img src="{{ user['avatar'] }}" alt="{{ user['username'] }}的头像" class="avatar">
+                {% else %}
+                    <div class="avatar">{{ user['username'][0] }}</div>
+                {% end %}
+            </section>
+            
+            <!-- 用户基本信息 -->
+            <section class="user-basic-info">
+                <div class="content-card">
+                    <div class="card-body">
+                        <div class="username-area">
+                            <h1 class="username">{{ user['username'] }}</h1>
+                            {% if user['vip_level'] > 0 %}
+                                <div class="vip-badge">VIP{{ user['vip_level'] }}</div>
+                            {% end %}
+                        </div>
+                        
+                        {% if user['bio'] %}
+                            <p class="bio">{{ user['bio'] }}</p>
+                        {% else %}
+                            <p class="bio">这个人很懒，还没有填写个人简介。</p>
+                        {% end %}
+                        
+                        <div class="user-stats">
+                            <div class="stat-item">
+                                <span class="stat-value">{{ user['post_count'] }}</span>
+                                <span class="stat-label">文章</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-value">{{ user['comment_count'] }}</span>
+                                <span class="stat-label">评论</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-value">{{ user['follower_count'] }}</span>
+                                <span class="stat-label">粉丝</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-value">{{ user['following_count'] or 0 }}</span>
+                                <span class="stat-label">关注</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-value">{{ user['score'] }}</span>
+                                <span class="stat-label">积分</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- 操作按钮 -->
+            <section class="user-actions">
+                <a href="#" class="btn btn-primary">编辑资料</a>
+                <a href="/logout" class="btn btn-outline">退出登录</a>
+                <button id="delete-account-btn" class="btn btn-danger">注销账号</button>
+            </section>
+
+            <!-- 注销账号确认模态框 -->
+            <div id="delete-account-modal" class="modal">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h3>确认注销账号</h3>
+                        <button type="button" class="modal-close" onclick="closeModal()">&times;</button>
+                    </div>
+                    <div class="modal-body">
+                        <p>注销账号后，您的所有数据将被标记为已删除，该操作不可恢复。</p>
+                        <p>请确认您是否要继续注销账号？</p>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-outline" onclick="closeModal()">取消</button>
+                        <button id="confirm-delete-btn" type="button" class="btn btn-danger" disabled>确定 (5)</button>
+                    </div>
+                </div>
+            </div>
+
+            <script>
+                // 显示账号注销模态框
+                document.getElementById('delete-account-btn').addEventListener('click', function() {
+                    document.getElementById('delete-account-modal').style.display = 'block';
+                    
+                    // 倒计时功能
+                    let countdown = 5;
+                    const confirmBtn = document.getElementById('confirm-delete-btn');
+                    
+                    confirmBtn.innerHTML = `确定 (${countdown})`;
+                    confirmBtn.disabled = true;
+                    
+                    const timer = setInterval(function() {
+                        countdown--;
+                        confirmBtn.innerHTML = `确定 (${countdown})`;
+                        
+                        if (countdown <= 0) {
+                            clearInterval(timer);
+                            confirmBtn.innerHTML = '确定';
+                            confirmBtn.disabled = false;
+                        }
+                    }, 1000);
+                });
+                
+                // 关闭账号注销模态框
+                function closeModal() {
+                    document.getElementById('delete-account-modal').style.display = 'none';
+                }
+                
+                // 确认注销账号
+                document.getElementById('confirm-delete-btn').addEventListener('click', function() {
+                    window.location.href = '/account/delete';
+                });
+                
+                // 点击账号注销模态框外部关闭
+                window.addEventListener('click', function(event) {
+                    const modal = document.getElementById('delete-account-modal');
+                    if (event.target === modal) {
+                        closeModal();
+                    }
+                });
+            </script>
+        </div>
+    </div>
+</header>
+
+<!-- 标签页导航 -->
+<nav class="profile-nav">
+    <div class="nav-container">
+        <ul class="nav-tabs">
+            <li class="nav-tab {% if active_tab == 'posts' %}active{% end %}"><a href="/user">文章</a></li>
+            <li class="nav-tab {% if active_tab == 'comments' %}active{% end %}"><a href="/user/comments">评论</a></li>
+            <li class="nav-tab {% if active_tab == 'favorites' %}active{% end %}"><a href="/user/favorites">收藏</a></li>
+            <li class="nav-tab {% if active_tab == 'following' %}active{% end %}"><a href="/user/following">关注</a></li>
+            <li class="nav-tab {% if active_tab == 'followers' %}active{% end %}"><a href="/user/followers">粉丝</a></li>
+        </ul>
+    </div>
+</nav>
+
+<!-- 主要内容区域 -->
+<main class="profile-content">
+    <div class="content-container">
+        <!-- 左侧主要内容 -->
+        <section class="main-content">
+            {% block main_content %}
+            {% end %}
+        </section>
+        
+        <!-- 右侧边栏 -->
+        <aside class="sidebar">
+            <!-- 最近活动 -->
+            <article class="sidebar-card">
+                <header class="card-header">
+                    <h3 class="card-title">最近活动</h3>
+                </header>
+                <div class="card-body">
+                    {% if activities %}
+                        <ul class="activity-list">
+                            {% for activity in activities %}
+                                <li class="activity-item">
+                                    <div class="activity-icon">📌</div>
+                                    <div class="activity-content">
+                                        {{ activity['content'] }}
+                                        <span class="activity-time">({{ activity['time'] }})</span>
+                                    </div>
+                                </li>
+                            {% end %}
+                        </ul>
+                    {% else %}
+                        <div class="empty-state empty-activities">
+                            <p>最近没有活动记录</p>
+                        </div>
+                    {% end %}
+                </div>
+            </article>
+            
+            <!-- 成就 -->
+            <article class="sidebar-card">
+                <header class="card-header">
+                    <h3 class="card-title">我的成就</h3>
+                </header>
+                <div class="card-body">
+                    <div class="achievement-list">
+                        <div class="achievement-item">
+                            <div class="achievement-icon">🏆</div>
+                            <div class="achievement-info">
+                                <div class="achievement-name">等级 {{ user['level'] }}</div>
+                                <div class="achievement-desc">积极参与社区</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </article>
+        </aside>
+    </div>
+</main>
+{% end %}

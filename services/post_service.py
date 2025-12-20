@@ -235,4 +235,29 @@ class PostService:
 
         return post
 
+    # 删除帖子
+    @staticmethod
+    async def delete_post(post_id: int, user_id: int) -> bool:
+        """删除帖子（软删除）"""
+        try:
+            # 检查权限
+            check_sql = """
+            SELECT id FROM posts WHERE id = %s AND user_id = %s
+            """
+            post = await db.fetchone(check_sql, (post_id, user_id))
+            if not post:
+                return False
+
+            # 软删除帖子
+            delete_sql = """
+            UPDATE posts
+            SET deleted_at = NOW(), status = 0
+            WHERE id = %s AND user_id = %s
+            """
+            affected = await db.execute(delete_sql, (post_id, user_id))
+            return affected > 0
+        except Exception as e:
+            logger.error(f"删除帖子失败: {e}")
+            return False
+
 

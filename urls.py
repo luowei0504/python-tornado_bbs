@@ -1,6 +1,6 @@
 from handlers.index import IndexHandler
 from handlers.auth import LoginHandler, RegisterHandler, CaptchaHandler, LogoutHandler
-from handlers.user import UserHandler, PostDetailHandler, PostCreateHandler, PostEditHandler
+from handlers.user import UserHandler, UserCommentsHandler, UserFavoritesHandler, UserFollowingHandler, UserFollowersHandler, PostDetailHandler, PostCreateHandler, PostEditHandler, PostDeleteHandler, AccountDeleteHandler
 from handlers.ranking import RankHandler
 from handlers.tag import TagHandler
 from handlers.about import ProfileHandler, ContactHandler
@@ -22,11 +22,18 @@ class URLPatterns:
         (r"/api/captcha", CaptchaHandler, {}, "captcha"),
         # 退出登录
         (r"/logout", LogoutHandler, {}, "logout"),
-
         # 排行榜
         (r"/ranking", RankHandler, {}, "ranking"),
-        # 用户页面
+        # 用户页面 - 帖子
         (r"/user", UserHandler),
+        # 用户页面 - 评论
+        (r"/user/comments", UserCommentsHandler),
+        # 用户页面 - 收藏
+        (r"/user/favorites", UserFavoritesHandler),
+        # 用户页面 - 关注
+        (r"/user/following", UserFollowingHandler),
+        # 用户页面 - 粉丝
+        (r"/user/followers", UserFollowersHandler),
         # 帖子列表
         # (r"/posts", PostListHandler),
         # 文章详情页
@@ -36,6 +43,10 @@ class URLPatterns:
         (r"/post/create", PostCreateHandler),
         # 编辑帖子
         (r"/post/edit/(\d+)", PostEditHandler),
+        # 删除帖子
+        (r"/post/delete/(\d+)", PostDeleteHandler),
+        # 账号注销
+        (r"/account/delete", AccountDeleteHandler),
         # 标签页面
         (r"/tags/(\d+)", TagHandler)
     ]

@@ -1,0 +1,16 @@
+{% extends '../user/base.html' %}
+
+{% block main_content %}
+<!-- 我的收藏 -->
+<article class="content-card">
+    <header class="card-header">
+        <h2 class="card-title">我的收藏</h2>
+    </header>
+    <div class="card-body">
+        <div class="empty-state empty-favorites">
+            <p>还没有收藏任何内容</p>
+            <a href="/post" class="btn btn-primary">浏览文章</a>
+        </div>
+    </div>
+</article>
+{% end %}

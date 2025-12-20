@@ -201,6 +201,20 @@ class UserService:
             "created_at": user.get("created_at"),
             "last_login": user.get("last_login")
         }
+    
+    # 账号注销
+    @staticmethod
+    async def delete_account(user_id: int) -> bool:
+        """注销账号（软删除）"""
+        from database.deletion import DeleteService
+        from database import db
+        try:
+            delete_service = DeleteService(db)
+            return await delete_service.soft_delete_user(user_id)
+        except Exception as e:
+            import logging
+            logging.error(f"账号注销失败: {e}")
+            return False
 
 # 创建用户服务实例
 user_service = UserService()

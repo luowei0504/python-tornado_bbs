@@ -1,0 +1,30 @@
+{% extends '../user/base.html' %}
+
+{% block main_content %}
+<!-- 我的评论 -->
+<article class="content-card">
+    <header class="card-header">
+        <h2 class="card-title">我的评论</h2>
+    </header>
+    <div class="card-body">
+        {% if my_comments %}
+            <ul class="comment-list">
+                {% for comment in my_comments %}
+                    <li class="comment-item">
+                        <div class="comment-content">{{ comment['content'] }}</div>
+                        <div class="comment-meta">
+                            <span>评论于: {{ comment['created_at'] }}</span>
+                            <span>文章: <a href="/post/{{ comment['post_id'] }}">{{ comment['post_title'] }}</a></span>
+                        </div>
+                    </li>
+                {% end %}
+            </ul>
+        {% else %}
+            <div class="empty-state empty-comments">
+                <p>还没有发表任何评论，快去参与讨论吧！</p>
+                <a href="/post" class="btn btn-primary">浏览文章</a>
+            </div>
+        {% end %}
+    </div>
+</article>
+{% end %}

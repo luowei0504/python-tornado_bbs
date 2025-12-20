@@ -1,0 +1,17 @@
+{% extends '../user/base.html' %}
+
+
+{% block main_content %}
+<!-- 我的粉丝 -->
+<article class="content-card">
+    <header class="card-header">
+        <h2 class="card-title">我的粉丝</h2>
+    </header>
+    <div class="card-body">
+        <div class="empty-state empty-followers">
+            <p>还没有粉丝关注你</p>
+            <a href="/post" class="btn btn-primary">发布更多文章</a>
+        </div>
+    </div>
+</article>
+{% end %}

@@ -8,6 +8,29 @@
     gap: 30px;
 }
 
+/* 返回按钮样式 */
+.post-back-button {
+    margin-bottom: 15px;
+}
+
+.btn-back {
+    display: inline-flex;
+    align-items: center;
+    padding: 8px 16px;
+    background: #f5f5f5;
+    color: #666;
+    text-decoration: none;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.btn-back:hover {
+    background: #e5e5e5;
+    transform: translateY(-2px);
+}
+
 /* 文章主体 */
 .post-detail {
     background: #fff;
