@@ -1,7 +1,6 @@
 import argparse
 import asyncio
 import logging
-from typing import Optional
 
 # 设置日志
 logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(name)s - %(levelname)s - %(message)s')
@@ -11,9 +10,8 @@ logger = logging.getLogger(__name__)
 from .core import db
 from .migration import DatabaseMigration
 
-
+#创建所有表
 async def create_tables():
-    """创建所有数据库表"""
     logger.info("开始创建数据库表...")
     if not await db.connect():
         logger.error("数据库连接失败")
@@ -26,8 +24,8 @@ async def create_tables():
         await db.close()
 
 
+#删除所有表
 async def drop_tables():
-    """删除所有数据库表"""
     logger.info("开始删除数据库表...")
     if not await db.connect():
         logger.error("数据库连接失败")
@@ -39,9 +37,8 @@ async def drop_tables():
     finally:
         await db.close()
 
-
+#重置所有表
 async def reset_tables():
-    """重置所有数据库表"""
     logger.info("开始重置数据库表...")
     if not await db.connect():
         logger.error("数据库连接失败")
@@ -53,9 +50,8 @@ async def reset_tables():
     finally:
         await db.close()
 
-
+#初始化默认数据
 async def init_data():
-    """初始化默认数据"""
     logger.info("开始初始化默认数据...")
     if not await db.connect():
         logger.error("数据库连接失败")
@@ -67,9 +63,8 @@ async def init_data():
     finally:
         await db.close()
 
-
+#检查数据库健康状态
 async def health_check():
-    """检查数据库健康状态"""
     logger.info("开始数据库健康检查...")
     if not await db.connect():
         logger.error("数据库连接失败")
@@ -81,9 +76,8 @@ async def health_check():
     finally:
         await db.close()
 
-
+#显示所有表的状态
 async def show_table_status():
-    """显示所有表的状态"""
     logger.info("开始获取表状态...")
     if not await db.connect():
         logger.error("数据库连接失败")
@@ -96,9 +90,8 @@ async def show_table_status():
     finally:
         await db.close()
 
-
+#显示数据库信息
 async def show_database_info():
-    """显示数据库信息"""
     logger.info("开始获取数据库信息...")
     if not await db.connect():
         logger.error("数据库连接失败")
@@ -112,9 +105,8 @@ async def show_database_info():
     finally:
         await db.close()
 
-
+#初始化整个数据库（创建表和初始化数据）
 async def init_all():
-    """初始化整个数据库（创建表和初始化数据）"""
     logger.info("开始初始化整个数据库...")
     if not await db.connect():
         logger.error("数据库连接失败")
@@ -141,8 +133,8 @@ async def init_all():
         await db.close()
 
 
+# 命令行主函数
 async def main():
-    """命令行主函数"""
     parser = argparse.ArgumentParser(description="数据库管理工具")
     
     subparsers = parser.add_subparsers(dest="command", help="可用命令")

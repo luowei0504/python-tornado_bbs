@@ -9,6 +9,7 @@ logger = logging.getLogger(__name__)
 class DeleteService:
     def __init__(self, db):
         self.db = db
+
     #软删除用户
     async def soft_delete_user(self, user_id: int) -> bool:
         sql = """
@@ -24,6 +25,7 @@ class DeleteService:
         except Exception as e:
             logger.error(f"软删除用户失败: {e}")
             return False
+
     #软删除帖子
     async def soft_delete_post(self, post_id: int) -> bool:
         sql = """
@@ -39,6 +41,7 @@ class DeleteService:
         except Exception as e:
             logger.error(f"软删除帖子失败: {e}")
             return False
+
     #软删除评论
     async def soft_delete_comment(self, comment_id: int) -> bool:
         sql = """
@@ -54,6 +57,7 @@ class DeleteService:
         except Exception as e:
             logger.error(f"软删除评论失败: {e}")
             return False
+
     #恢复用户
     async def restore_user(self, user_id: int) -> bool:
         sql = """
@@ -69,6 +73,7 @@ class DeleteService:
         except Exception as e:
             logger.error(f"恢复用户失败: {e}")
             return False
+
     #恢复帖子
     async def restore_post(self, post_id: int) -> bool:
         sql = """
@@ -84,6 +89,7 @@ class DeleteService:
         except Exception as e:
             logger.error(f"恢复帖子失败: {e}")
             return False
+
     #恢复评论
     async def restore_comment(self, comment_id: int) -> bool:
         sql = """

@@ -1,6 +1,7 @@
 from handlers.base import BaseHandler
 from services.post_service import PostService
 
+# 标签详情页
 class TagHandler(BaseHandler):
     async def get(self, tag_id=None):
         if not tag_id:

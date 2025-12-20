@@ -10,7 +10,11 @@ class DatabaseQuery:
     def __init__(self, db):
         self.db = db
 
-    # 用户相关查询
+# ============================================================================
+# 用户相关查询（根据id、用户名、邮箱获取用户信息、更新用户登录信息）
+# ============================================================================
+
+    # 根据ID获取用户信息
     async def get_user_by_id(self, user_id: int) -> Optional[Dict]:
         """根据ID获取用户信息"""
         sql = """
@@ -21,8 +25,8 @@ class DatabaseQuery:
         """
         return await self.db.fetchone(sql, (user_id,))
 
+    # 根据用户名获取用户信息
     async def get_user_by_username(self, username: str) -> Optional[Dict]:
-        """根据用户名获取用户信息"""
         sql = """
         SELECT id, username, password_hash, email, avatar, score, status
         FROM users 
@@ -30,8 +34,8 @@ class DatabaseQuery:
         """
         return await self.db.fetchone(sql, (username,))
 
+    # 根据邮箱获取用户信息
     async def get_user_by_email(self, email: str) -> Optional[Dict]:
-        """根据邮箱获取用户信息"""
         sql = """
         SELECT id, username, password_hash, email, avatar, score, status
         FROM users 
@@ -39,8 +43,8 @@ class DatabaseQuery:
         """
         return await self.db.fetchone(sql, (email,))
 
+    # 更新用户登录信息
     async def update_user_login_info(self, user_id: int, ip_address: str) -> bool:
-        """更新用户登录信息"""
         sql = """
         UPDATE users 
         SET last_login_time = NOW(), 
@@ -55,12 +59,12 @@ class DatabaseQuery:
             logger.error(f"更新用户登录信息失败: {e}")
             return False
 
-    # ============================================================================
-    # 帖子相关查询
-    # ============================================================================
+# ============================================================================
+# 帖子相关查询（根据id、状态、是否通过审核获取帖子信息、获取帖子列表）
+# ============================================================================
 
+    # 根据ID获取帖子
     async def get_post_by_id(self, post_id: int) -> Optional[Dict]:
-        """根据ID获取帖子"""
         sql = """
         SELECT p.*, u.username, u.avatar, u.score as user_score
         FROM posts p
@@ -69,10 +73,10 @@ class DatabaseQuery:
         """
         return await self.db.fetchone(sql, (post_id,))
 
+    # 获取帖子列表（分页）
     async def get_posts(self, page: int = 1, page_size: int = 20,
                         status: int = PostStatus.NORMAL.value,
                         is_passed: bool = True) -> Dict:
-        """获取帖子列表（分页）"""
         offset = (page - 1) * page_size
 
         sql = """
@@ -122,9 +126,9 @@ class DatabaseQuery:
             'total_pages': (total + page_size - 1) // page_size
         }
 
+    # 获取用户发布的帖子（分页）
     async def get_posts_by_user(self, user_id: int, page: int = 1,
                                 page_size: int = 20) -> Dict:
-        """获取用户发布的帖子"""
         offset = (page - 1) * page_size
 
         sql = """
@@ -169,8 +173,8 @@ class DatabaseQuery:
             'page_size': page_size
         }
 
+    # 增加帖子浏览数
     async def increment_post_view_count(self, post_id: int) -> bool:
-        """增加帖子浏览数"""
         sql = """
         UPDATE posts 
         SET view_count = view_count + 1,
@@ -184,8 +188,8 @@ class DatabaseQuery:
             logger.error(f"增加帖子浏览数失败: {e}")
             return False
 
+    # 获取帖子的标签
     async def get_post_tags(self, post_id: int) -> List[Dict]:
-        """获取帖子的标签"""
         sql = """
         SELECT t.id, t.name, t.description
         FROM tags t
@@ -194,12 +198,12 @@ class DatabaseQuery:
         """
         return await self.db.fetchall(sql, (post_id,))
 
-    # ============================================================================
-    # 标签相关查询
-    # ============================================================================
+# ============================================================================
+# 标签相关查询
+# ============================================================================
 
+    # 获取所有标签（按帖子数量排序）
     async def get_all_tags(self) -> List[Dict]:
-        """获取所有标签"""
         sql = """
         SELECT t.*, COUNT(pt.post_id) as post_count
         FROM tags t
@@ -209,14 +213,14 @@ class DatabaseQuery:
         """
         return await self.db.fetchall(sql)
 
+    # 根据名称获取标签
     async def get_tag_by_name(self, name: str) -> Optional[Dict]:
-        """根据名称获取标签"""
         sql = "SELECT * FROM tags WHERE name = %s"
         return await self.db.fetchone(sql, (name,))
 
+    # 根据标签获取帖子（分页）
     async def get_posts_by_tag(self, tag_id: int, page: int = 1,
                                page_size: int = 20) -> Dict:
-        """根据标签获取帖子"""
         offset = (page - 1) * page_size
 
         sql = """
@@ -254,13 +258,13 @@ class DatabaseQuery:
             'page_size': page_size
         }
 
-    # ============================================================================
-    # 评论相关查询
-    # ============================================================================
+# ============================================================================
+# 评论相关查询
+# ============================================================================
 
+    # 获取帖子的评论（分页）
     async def get_comments_by_post(self, post_id: int, page: int = 1,
                                    page_size: int = 50) -> Dict:
-        """获取帖子的评论"""
         offset = (page - 1) * page_size
 
         # 获取顶级评论
@@ -314,8 +318,8 @@ class DatabaseQuery:
             'page_size': page_size
         }
 
+    # 根据ID获取评论
     async def get_comment_by_id(self, comment_id: int) -> Optional[Dict]:
-        """根据ID获取评论"""
         sql = """
         SELECT c.*, u.username, u.avatar, p.title as post_title
         FROM comments c
@@ -325,8 +329,11 @@ class DatabaseQuery:
         """
         return await self.db.fetchone(sql, (comment_id,))
 
-    async def get_comments_by_user(self, user_id: int, limit: int = 10) -> List[Dict]:
-        """获取用户的评论列表"""
+    # 获取用户的评论列表（分页）
+    async def get_comments_by_user(self, user_id: int, page: int = 1,
+                                   page_size: int = 10) -> Dict:
+        offset = (page - 1) * page_size
+
         sql = """
         SELECT c.*, u.username, u.avatar, p.title as post_title, p.id as post_id
         FROM comments c
@@ -337,12 +344,12 @@ class DatabaseQuery:
           AND u.deleted_at IS NULL
           AND p.deleted_at IS NULL
         ORDER BY c.created_at DESC
-        LIMIT %s
+        LIMIT %s OFFSET %s
         """
-        return await self.db.fetchall(sql, (user_id, limit))
+        return await self.db.fetchall(sql, (user_id, page_size, offset))
 
+    # 增加评论点赞数
     async def increment_comment_like_count(self, comment_id: int) -> bool:
-        """增加评论点赞数"""
         sql = """
         UPDATE comments 
         SET like_count = like_count + 1,
@@ -356,18 +363,18 @@ class DatabaseQuery:
             logger.error(f"增加评论点赞数失败: {e}")
             return False
 
-    # ============================================================================
-    # 积分相关查询
-    # ============================================================================
+# ============================================================================
+# 积分相关查询
+# ============================================================================
 
+    # 获取用户积分（从users表）
     async def get_user_score(self, user_id: int) -> Optional[Dict]:
-        """获取用户积分（从users表）"""
         sql = "SELECT id, username, score FROM users WHERE id = %s AND deleted_at IS NULL"
         return await self.db.fetchone(sql, (user_id,))
 
+    # 获取用户积分记录（分页）
     async def get_score_records(self, user_id: int, page: int = 1,
                                 page_size: int = 20) -> Dict:
-        """获取用户积分记录"""
         offset = (page - 1) * page_size
 
         sql = """
@@ -391,9 +398,9 @@ class DatabaseQuery:
             'page_size': page_size
         }
 
+    # 添加积分记录
     async def add_score_record(self, user_id: int, value: int,
                                source_type: str, source_id: int = None) -> bool:
-        """添加积分记录"""
         sql = """
         INSERT INTO scores (user_id, value, source_type, source_id)
         VALUES (%s, %s, %s, %s)
@@ -416,12 +423,12 @@ class DatabaseQuery:
             logger.error(f"添加积分记录失败: {e}")
             return False
 
-    # ============================================================================
-    # 收藏相关查询
-    # ============================================================================
+# ============================================================================
+# 收藏相关查询
+# ============================================================================
 
+    # 检查用户是否收藏了帖子
     async def is_post_favorited(self, user_id: int, post_id: int) -> bool:
-        """检查用户是否收藏了帖子"""
         sql = """
         SELECT COUNT(*) as count
         FROM favorites
@@ -430,8 +437,8 @@ class DatabaseQuery:
         result = await self.db.fetchone(sql, (user_id, post_id))
         return result['count'] > 0 if result else False
 
+    # 添加收藏
     async def add_favorite(self, user_id: int, post_id: int) -> bool:
-        """添加收藏"""
         sql = """
         INSERT INTO favorites (user_id, post_id)
         VALUES (%s, %s)
@@ -455,8 +462,8 @@ class DatabaseQuery:
             logger.error(f"添加收藏失败: {e}")
             return False
 
+    # 移除收藏
     async def remove_favorite(self, user_id: int, post_id: int) -> bool:
-        """移除收藏"""
         sql = "DELETE FROM favorites WHERE user_id = %s AND post_id = %s"
         try:
             affected = await self.db.execute(sql, (user_id, post_id))
@@ -476,9 +483,9 @@ class DatabaseQuery:
             logger.error(f"移除收藏失败: {e}")
             return False
 
+    # 获取用户收藏的帖子（分页）
     async def get_user_favorites(self, user_id: int, page: int = 1,
                                  page_size: int = 20) -> Dict:
-        """获取用户收藏的帖子"""
         offset = (page - 1) * page_size
 
         sql = """
@@ -512,12 +519,12 @@ class DatabaseQuery:
             'page_size': page_size
         }
 
-    # ============================================================================
-    # 统计查询
-    # ============================================================================
+ # ============================================================================
+ # 统计查询
+ # ============================================================================
 
+    # 获取用户积分排行榜
     async def get_user_ranking(self, limit: int = 100) -> List[Dict]:
-        """获取用户积分排行榜"""
         sql = """
         SELECT u.id, u.username, u.avatar, u.score, u.status as user_status,
                u.last_login_time, u.last_login_ip,
@@ -533,8 +540,8 @@ class DatabaseQuery:
         """
         return await self.db.fetchall(sql, (limit,))
 
+    # 获取热门帖子（指定天数内）
     async def get_hot_posts(self, days: int = 7, limit: int = 10) -> List[Dict]:
-        """获取热门帖子（指定天数内）"""
         sql = """
         SELECT p.*, u.username, u.avatar,
                (p.comment_count * 3 + p.like_count * 2 + p.view_count * 1) as hot_score
@@ -549,8 +556,8 @@ class DatabaseQuery:
         """
         return await self.db.fetchall(sql, (days, limit))
 
+    # 获取系统统计信息
     async def get_statistics(self) -> Dict:
-        """获取系统统计信息"""
         try:
             stats = {}
 

@@ -1360,3 +1360,202 @@ FileNotFoundError: [Errno 2] No such file or directory: 'C:\\data\\Tornado_bbs\\
 2025-12-20 15:18:06 - tornado.access                 - WARNING  - 404 GET /static/avatars/admin.png (::1) 3.23ms
 2025-12-20 15:18:06 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__f098be3c_e829_40da_92b3_6d2c6868d7f0__0 (::1) 1.45ms
 2025-12-20 15:18:06 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__ece2bfd3_fb6e_4d2b_8747_33c6bfbdb579__1 (::1) 0.88ms
+2025-12-20 15:33:54 - tornado_bbs.app                - INFO     - 跳过数据库初始化，直接连接...
+2025-12-20 15:33:54 - tornado_bbs.database.core      - INFO     - ✅ 数据库已存在，成功连接到: localhost:3306/tornado_bbs
+2025-12-20 15:33:54 - tornado_bbs.app                - INFO     - 正在测试数据库...
+2025-12-20 15:34:00 - tornado.access                 - INFO     - 304 GET /user (::1) 19.84ms
+2025-12-20 15:34:00 - tornado.access                 - WARNING  - 404 GET /static/avatars/admin.png (::1) 4.13ms
+2025-12-20 15:34:00 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__29c603c3_852f_4a27_b5fa_734ea7bf21f2__0 (::1) 1.25ms
+2025-12-20 15:34:00 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__bab258c8_8f4c_4f72_9dae_7b861771e072__1 (::1) 0.73ms
+2025-12-20 15:34:02 - tornado.access                 - INFO     - 304 GET /user/comments (::1) 24.58ms
+2025-12-20 15:34:02 - tornado.access                 - WARNING  - 404 GET /static/avatars/admin.png (::1) 2.85ms
+2025-12-20 15:34:02 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__8362e429_11f2_4a76_8d80_794d96e046fd__0 (::1) 0.72ms
+2025-12-20 15:34:02 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__a1715671_87fa_472a_b05e_4879bae57d23__1 (::1) 1.18ms
+2025-12-20 15:34:03 - tornado.access                 - INFO     - 304 GET /user/favorites (::1) 29.13ms
+2025-12-20 15:34:03 - tornado.access                 - WARNING  - 404 GET /static/avatars/admin.png (::1) 6.10ms
+2025-12-20 15:34:03 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__b0280c68_77be_4253_81a4_9f4d11a9cdf9__0 (::1) 1.36ms
+2025-12-20 15:34:03 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__9fa0d5ce_8ba8_432e_881e_af0803361c2c__1 (::1) 1.29ms
+2025-12-20 15:34:04 - tornado.access                 - INFO     - 304 GET /user/following (::1) 25.05ms
+2025-12-20 15:34:04 - tornado.access                 - WARNING  - 404 GET /static/avatars/admin.png (::1) 9.23ms
+2025-12-20 15:34:04 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__7e4b08b3_6fe1_4fd0_bbc7_5a29c9afb7be__0 (::1) 2.27ms
+2025-12-20 15:34:04 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__aa17a483_462b_48fe_a868_d1a6349a86ab__1 (::1) 1.97ms
+2025-12-20 15:34:05 - tornado.access                 - INFO     - 304 GET /user/followers (::1) 23.00ms
+2025-12-20 15:34:05 - tornado.access                 - WARNING  - 404 GET /static/avatars/admin.png (::1) 3.18ms
+2025-12-20 15:34:05 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__df1248b8_9579_449e_8c01_05334731bb31__0 (::1) 3.40ms
+2025-12-20 15:34:05 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__e20dd5e5_401b_4b97_b767_8c5562691891__1 (::1) 2.21ms
+2025-12-20 15:34:06 - tornado.access                 - INFO     - 304 GET / (::1) 24.41ms
+2025-12-20 15:34:07 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__7d05263a_2ab7_440e_8cd6_6af35cb8f108__0 (::1) 1.94ms
+2025-12-20 15:34:07 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__ff012b91_dc54_4213_bc5f_822681faafea__1 (::1) 2.16ms
+2025-12-20 15:34:07 - tornado.access                 - INFO     - 304 GET /about (::1) 4.42ms
+2025-12-20 15:34:07 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__ce9934f5_e94d_4873_a3ca_4bc3bc2db6b3__0 (::1) 2.19ms
+2025-12-20 15:34:07 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__6148e044_4d41_4b8e_8c19_6c7bb4dba8c6__1 (::1) 0.94ms
+2025-12-20 15:34:08 - tornado.access                 - INFO     - 200 GET /contact (::1) 3.39ms
+2025-12-20 15:34:08 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__cc3f9b57_e14d_4236_9288_24210eb4fecd__0 (::1) 1.74ms
+2025-12-20 15:34:08 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__9aeb45b1_a698_41eb_8413_4a51a61206a5__1 (::1) 0.86ms
+2025-12-20 15:34:09 - tornado.access                 - INFO     - 200 GET /ranking (::1) 7.02ms
+2025-12-20 15:34:09 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__7d228717_fafb_4338_85c0_d6775103c4df__0 (::1) 3.39ms
+2025-12-20 15:34:09 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__ccf27e35_ce84_4cb0_98a3_a0309fc07d64__1 (::1) 1.94ms
+2025-12-20 15:34:09 - tornado.access                 - INFO     - 304 GET /user (::1) 22.44ms
+2025-12-20 15:34:09 - tornado.access                 - WARNING  - 404 GET /static/avatars/admin.png (::1) 2.09ms
+2025-12-20 15:34:09 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__a71e0062_a1bf_4e04_9c3d_a99e4081a19f__0 (::1) 1.83ms
+2025-12-20 15:34:09 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__0969c1fc_3d87_4366_96d1_910420e279e0__1 (::1) 1.91ms
+2025-12-20 15:43:42 - tornado_bbs.app                - INFO     - 跳过数据库初始化，直接连接...
+2025-12-20 15:43:42 - tornado_bbs.database.core      - INFO     - ✅ 数据库已存在，成功连接到: localhost:3306/tornado_bbs
+2025-12-20 15:43:42 - tornado_bbs.app                - INFO     - 正在测试数据库...
+2025-12-20 15:55:30 - tornado.general                - INFO     - C:\data\Tornado_bbs\database\queries.py modified; restarting server
+2025-12-20 15:55:30 - tornado_bbs.app                - INFO     - 跳过数据库初始化，直接连接...
+2025-12-20 15:55:30 - tornado_bbs.database.core      - INFO     - ✅ 数据库已存在，成功连接到: localhost:3306/tornado_bbs
+2025-12-20 15:55:30 - tornado_bbs.app                - INFO     - 正在测试数据库...
+2025-12-20 16:08:59 - tornado.general                - INFO     - C:\data\Tornado_bbs\database\queries.py modified; restarting server
+2025-12-20 16:08:59 - tornado_bbs.app                - INFO     - 跳过数据库初始化，直接连接...
+2025-12-20 16:08:59 - tornado_bbs.database.core      - INFO     - ✅ 数据库已存在，成功连接到: localhost:3306/tornado_bbs
+2025-12-20 16:08:59 - tornado_bbs.app                - INFO     - 正在测试数据库...
+2025-12-20 16:10:06 - tornado_bbs.app                - INFO     - 跳过数据库初始化，直接连接...
+2025-12-20 16:10:06 - tornado_bbs.database.core      - INFO     - ✅ 数据库已存在，成功连接到: localhost:3306/tornado_bbs
+2025-12-20 16:10:06 - tornado_bbs.app                - INFO     - 正在测试数据库...
+2025-12-20 16:10:06 - tornado_bbs.app                - ERROR    - 应用初始化失败: [WinError 10048] 通常每个套接字地址(协议/网络地址/端口)只允许使用一次。
+2025-12-20 16:10:06 - tornado_bbs.app                - INFO     - 正在关闭数据库连接...
+2025-12-20 16:10:06 - tornado_bbs.database.core      - INFO     - PASS: 数据库连接已关闭
+2025-12-20 16:10:06 - tornado_bbs.app                - INFO     - 数据库连接已关闭
+2025-12-20 16:10:13 - tornado_bbs.app                - INFO     - 跳过数据库初始化，直接连接...
+2025-12-20 16:10:13 - tornado_bbs.database.core      - INFO     - ✅ 数据库已存在，成功连接到: localhost:3306/tornado_bbs
+2025-12-20 16:10:13 - tornado_bbs.app                - INFO     - 正在测试数据库...
+2025-12-20 16:10:16 - tornado.application            - ERROR    - Uncaught exception GET /user (::1)
+HTTPServerRequest(protocol='http', host='localhost:8888', method='GET', uri='/user', version='HTTP/1.1', remote_ip='::1')
+Traceback (most recent call last):
+  File "C:\data\Tornado_bbs\.venv\Lib\site-packages\tornado\web.py", line 1859, in _execute
+    result = await result
+             ^^^^^^^^^^^^
+  File "C:\data\Tornado_bbs\handlers\user.py", line 26, in get
+    profile_data = await UserService.get_user_profile_data(username)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\data\Tornado_bbs\services\user_service.py", line 143, in get_user_profile_data
+    my_comments = await UserService.get_user_comments(username)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\data\Tornado_bbs\services\user_service.py", line 71, in get_user_comments
+    comments = await db.query.get_comments_by_user(user["id"], limit)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\data\Tornado_bbs\database\queries.py", line 349, in get_comments_by_user
+    return await self.db.fetchall(sql, (user_id, page_size, offset))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\data\Tornado_bbs\database\core.py", line 138, in fetchall
+    await cursor.execute(sql, args or ())
+  File "C:\data\Tornado_bbs\.venv\Lib\site-packages\aiomysql\cursors.py", line 237, in execute
+    query = query % self._escape_args(args, conn)
+            ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+TypeError: not all arguments converted during string formatting
+2025-12-20 16:10:16 - tornado.access                 - ERROR    - 500 GET /user (::1) 24.17ms
+2025-12-20 16:10:16 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__7692d13e_365f_4545_b069_a2d18536f61a__0 (::1) 0.92ms
+2025-12-20 16:10:16 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__b41703e7_3ba7_4d41_8162_f473603172a8__1 (::1) 0.62ms
+2025-12-20 16:10:22 - tornado.access                 - INFO     - 304 GET / (::1) 20.46ms
+2025-12-20 16:10:22 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__900e7c50_fd34_4672_9524_fb77fb76b8bf__0 (::1) 1.39ms
+2025-12-20 16:10:22 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__1a3024f5_2c35_454f_b259_11c000fff1f7__1 (::1) 0.97ms
+2025-12-20 16:10:24 - tornado.access                 - INFO     - 304 GET /about (::1) 4.19ms
+2025-12-20 16:10:24 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__d0013021_a3f9_4f3f_9118_b9661ed0fb9e__0 (::1) 2.39ms
+2025-12-20 16:10:24 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__7dc0014a_5450_47d1_b240_5b4ba402916d__1 (::1) 0.73ms
+2025-12-20 16:10:25 - tornado.access                 - INFO     - 200 GET /contact (::1) 5.22ms
+2025-12-20 16:10:25 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__bc068f5f_b9b9_4247_add2_07d958b62e4f__0 (::1) 2.19ms
+2025-12-20 16:10:25 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__52005878_a722_490b_993d_df0b362d72c2__1 (::1) 0.73ms
+2025-12-20 16:10:25 - tornado.access                 - INFO     - 200 GET /ranking (::1) 9.46ms
+2025-12-20 16:10:25 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__119b8450_06b6_490d_a1dc_ecf03193c1a3__0 (::1) 2.26ms
+2025-12-20 16:10:25 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__6a1b906f_b9c6_43d8_bd32_370c8251ef33__1 (::1) 1.31ms
+2025-12-20 16:10:26 - tornado.application            - ERROR    - Uncaught exception GET /user (::1)
+HTTPServerRequest(protocol='http', host='localhost:8888', method='GET', uri='/user', version='HTTP/1.1', remote_ip='::1')
+Traceback (most recent call last):
+  File "C:\data\Tornado_bbs\.venv\Lib\site-packages\tornado\web.py", line 1859, in _execute
+    result = await result
+             ^^^^^^^^^^^^
+  File "C:\data\Tornado_bbs\handlers\user.py", line 26, in get
+    profile_data = await UserService.get_user_profile_data(username)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\data\Tornado_bbs\services\user_service.py", line 143, in get_user_profile_data
+    my_comments = await UserService.get_user_comments(username)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\data\Tornado_bbs\services\user_service.py", line 71, in get_user_comments
+    comments = await db.query.get_comments_by_user(user["id"], limit)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\data\Tornado_bbs\database\queries.py", line 349, in get_comments_by_user
+    return await self.db.fetchall(sql, (user_id, page_size, offset))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\data\Tornado_bbs\database\core.py", line 138, in fetchall
+    await cursor.execute(sql, args or ())
+  File "C:\data\Tornado_bbs\.venv\Lib\site-packages\aiomysql\cursors.py", line 237, in execute
+    query = query % self._escape_args(args, conn)
+            ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+TypeError: not all arguments converted during string formatting
+2025-12-20 16:10:26 - tornado.access                 - ERROR    - 500 GET /user (::1) 16.21ms
+2025-12-20 16:10:26 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__c460e361_4ba8_4be0_a23d_b37aba6cd1bd__0 (::1) 0.56ms
+2025-12-20 16:10:26 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__76849ea3_3a15_4bc8_991c_57624a804df0__1 (::1) 0.57ms
+2025-12-20 16:11:29 - tornado.general                - INFO     - C:\data\Tornado_bbs\database\queries.py modified; restarting server
+2025-12-20 16:11:29 - tornado_bbs.app                - INFO     - 跳过数据库初始化，直接连接...
+2025-12-20 16:11:29 - tornado_bbs.database.core      - INFO     - ✅ 数据库已存在，成功连接到: localhost:3306/tornado_bbs
+2025-12-20 16:11:29 - tornado_bbs.app                - INFO     - 正在测试数据库...
+2025-12-20 16:11:48 - tornado.access                 - INFO     - 200 GET /user (::1) 18.66ms
+2025-12-20 16:11:48 - tornado.access                 - WARNING  - 404 GET /static/avatars/admin.png (::1) 1.39ms
+2025-12-20 16:11:48 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__afcb0e47_fa69_4d6a_9165_2190c2c04554__0 (::1) 1.18ms
+2025-12-20 16:11:48 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__331dd4e0_9afe_4a88_937d_e8f598e34fde__1 (::1) 0.91ms
+2025-12-20 16:11:51 - tornado.access                 - INFO     - 304 GET /user/comments (::1) 11.96ms
+2025-12-20 16:11:51 - tornado.access                 - WARNING  - 404 GET /static/avatars/admin.png (::1) 1.69ms
+2025-12-20 16:11:51 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__170ab165_84fd_42bb_a227_ce3cc41b6970__0 (::1) 1.07ms
+2025-12-20 16:11:51 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__2d22dc3e_b58c_47c7_a43a_d6dd5bcb6844__1 (::1) 1.12ms
+2025-12-20 16:11:52 - tornado.access                 - INFO     - 304 GET /user/favorites (::1) 19.44ms
+2025-12-20 16:11:52 - tornado.access                 - WARNING  - 404 GET /static/avatars/admin.png (::1) 1.70ms
+2025-12-20 16:11:52 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__7b5b8aa7_251d_44be_bd3a_153adde31454__0 (::1) 1.77ms
+2025-12-20 16:11:52 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__cbad513f_38fc_43bc_8624_1398a15405ce__1 (::1) 2.17ms
+2025-12-20 16:11:53 - tornado.access                 - INFO     - 304 GET /user/following (::1) 27.16ms
+2025-12-20 16:11:53 - tornado.access                 - WARNING  - 404 GET /static/avatars/admin.png (::1) 2.24ms
+2025-12-20 16:11:53 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__9315e683_a9f3_42a4_9bcc_14bdb576f298__0 (::1) 1.33ms
+2025-12-20 16:11:53 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__95a4fa50_da08_42c1_9e69_9571fc012c50__1 (::1) 0.85ms
+2025-12-20 16:11:53 - tornado.access                 - INFO     - 304 GET /user/followers (::1) 27.46ms
+2025-12-20 16:11:53 - tornado.access                 - WARNING  - 404 GET /static/avatars/admin.png (::1) 2.43ms
+2025-12-20 16:11:53 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__f43c980f_ed7f_4eb7_a703_0164e3358c4d__0 (::1) 2.05ms
+2025-12-20 16:11:53 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__5a614358_8c66_4efe_b889_ef0e96005615__1 (::1) 2.36ms
+2025-12-20 16:11:54 - tornado.access                 - INFO     - 304 GET /user (::1) 49.72ms
+2025-12-20 16:11:54 - tornado.access                 - WARNING  - 404 GET /static/avatars/admin.png (::1) 4.84ms
+2025-12-20 16:11:54 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__4d21a417_ba00_46b9_90f1_da7f1469d89d__0 (::1) 2.12ms
+2025-12-20 16:11:54 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__59b34d86_f01a_442c_84c2_5995ff04a0ea__1 (::1) 2.30ms
+2025-12-20 16:11:58 - tornado.access                 - INFO     - 200 GET /post/create (::1) 10.89ms
+2025-12-20 16:11:58 - tornado.access                 - INFO     - 200 GET /static/css/post/post_create.css?v=637c20857c1c7288de817527b21954aa8fc106c93a6ecc79027a57f863926c4b5cf218c03ed1e55f1e40b19105b074b297887d2bd1cbc7c7fe5492096098f081 (::1) 53.35ms
+2025-12-20 16:11:58 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__568f16de_f4fa_46c0_a7cd_6c7cf6f003fb__0 (::1) 3.61ms
+2025-12-20 16:11:58 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__e184af82_0f40_48d3_bac7_fb07997c9a7b__1 (::1) 2.27ms
+2025-12-20 16:12:00 - tornado.access                 - INFO     - 304 GET /user (::1) 20.17ms
+2025-12-20 16:12:00 - tornado.access                 - WARNING  - 404 GET /static/avatars/admin.png (::1) 3.90ms
+2025-12-20 16:12:00 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__ae7d7cb1_3966_443d_ae32_1f539310ff07__0 (::1) 1.82ms
+2025-12-20 16:12:00 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__d777d281_c324_4845_be38_f7a1f1cf0585__1 (::1) 1.78ms
+2025-12-20 16:12:05 - tornado.access                 - INFO     - 200 GET /post/edit/1 (::1) 12.05ms
+2025-12-20 16:12:05 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__035e8f64_98b6_4878_9ec2_9b098e992c8d__0 (::1) 4.21ms
+2025-12-20 16:12:05 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__d126a8c7_b0f9_4adc_977f_1ab74945f2b1__1 (::1) 1.40ms
+2025-12-20 16:12:06 - tornado.access                 - INFO     - 304 GET /user (::1) 20.86ms
+2025-12-20 16:12:06 - tornado.access                 - WARNING  - 404 GET /static/avatars/admin.png (::1) 4.18ms
+2025-12-20 16:12:07 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__079154b8_b67e_484b_b3ee_acde20d126cf__0 (::1) 1.43ms
+2025-12-20 16:12:07 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__781e7e33_8e13_4c01_aa25_7e4faa61e081__1 (::1) 1.69ms
+2025-12-20 16:12:08 - tornado.access                 - INFO     - 304 GET /post/edit/1 (::1) 13.33ms
+2025-12-20 16:12:08 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__7e7bd7bd_3d85_4334_8684_8355176f8944__0 (::1) 1.96ms
+2025-12-20 16:12:08 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__6c39a2c1_4ca4_4c29_b6f9_def34b58a47b__1 (::1) 0.84ms
+2025-12-20 16:12:09 - tornado.access                 - INFO     - 302 POST /post/edit/1 (::1) 23.58ms
+2025-12-20 16:12:09 - tornado.access                 - INFO     - 304 GET /user (::1) 17.01ms
+2025-12-20 16:12:09 - tornado.access                 - WARNING  - 404 GET /static/avatars/admin.png (::1) 2.97ms
+2025-12-20 16:12:09 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__65ef1c0b_288b_4530_bc9e_26632ec6f8c6__0 (::1) 1.23ms
+2025-12-20 16:12:09 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__3a5ad030_1001_494a_b45b_67056bd8c744__1 (::1) 1.68ms
+2025-12-20 16:12:23 - tornado.access                 - INFO     - 304 GET / (::1) 18.23ms
+2025-12-20 16:12:23 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__7b989cd6_2c60_422a_aa7e_07c41bafa8ab__0 (::1) 1.57ms
+2025-12-20 16:12:23 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__15a43688_f653_46f9_9158_be7e809214e1__1 (::1) 0.70ms
+2025-12-20 16:12:24 - tornado.access                 - INFO     - 304 GET /user (::1) 15.21ms
+2025-12-20 16:12:24 - tornado.access                 - WARNING  - 404 GET /static/avatars/admin.png (::1) 1.91ms
+2025-12-20 16:12:24 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__dfbc2106_6ec8_4769_9641_0ad2145ce9b6__0 (::1) 1.38ms
+2025-12-20 16:12:24 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__44da8944_155c_4b8c_9dcb_2be3cf213689__1 (::1) 1.07ms
+2025-12-20 16:12:25 - tornado.access                 - INFO     - 200 GET /post/create (::1) 8.64ms
+2025-12-20 16:12:25 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__4e0ce248_52f2_40f2_983c_b3eb615a5d8b__0 (::1) 1.75ms
+2025-12-20 16:12:25 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__34c56734_b54a_4e8e_8cf9_1570ea8ba6b0__1 (::1) 0.71ms
+2025-12-20 16:12:29 - tornado.access                 - INFO     - 302 POST /post/create (::1) 14.17ms
+2025-12-20 16:12:29 - tornado.access                 - INFO     - 304 GET /user (::1) 21.88ms
+2025-12-20 16:12:29 - tornado.access                 - WARNING  - 404 GET /static/avatars/admin.png (::1) 4.02ms
+2025-12-20 16:12:29 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__ca35376f_c9b5_49d5_b53b_8548ef2ff71b__0 (::1) 1.27ms
+2025-12-20 16:12:29 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__5fac352a_60e2_4344_b9da_bb5d8addfb93__1 (::1) 1.84ms
+2025-12-20 16:12:31 - tornado.access                 - INFO     - 304 GET /user (::1) 24.75ms
+2025-12-20 16:12:31 - tornado.access                 - WARNING  - 404 GET /static/avatars/admin.png (::1) 3.22ms
+2025-12-20 16:12:32 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__19e2a696_e0ef_41d3_bc88_cdd1e289ff98__0 (::1) 1.68ms
+2025-12-20 16:12:32 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__c3239a78_d6b6_433e_8498_908693575aa1__1 (::1) 2.12ms
+2025-12-20 16:12:34 - tornado.access                 - INFO     - 200 GET / (::1) 18.41ms
+2025-12-20 16:12:34 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__40c73bf0_3cf5_4b32_8055_5a98252283f8__0 (::1) 2.68ms
+2025-12-20 16:12:34 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__a85158ec_dc8d_4fd4_9aff_217939e1e0b2__1 (::1) 0.76ms

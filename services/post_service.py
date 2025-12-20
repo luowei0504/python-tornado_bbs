@@ -5,6 +5,7 @@ from typing import Dict, List, Any, Optional
 # 创建日志记录器
 logger = logging.getLogger(__name__)
 
+# 帖子服务类
 class PostService:
 
     # 首页帖子列表
@@ -156,7 +157,6 @@ class PostService:
     # 创建帖子
     @staticmethod
     async def create_post(user_id: int, title: str, content: str, tags: List[int] = None) -> Optional[Dict]:
-        """创建新帖子"""
         try:
             # 插入帖子基本信息
             post_sql = """
@@ -185,7 +185,6 @@ class PostService:
     # 更新帖子
     @staticmethod
     async def update_post(post_id: int, title: str, content: str, tags: List[int] = None) -> Optional[Dict]:
-        """更新帖子信息"""
         try:
             # 更新帖子基本信息
             update_sql = """
@@ -219,7 +218,6 @@ class PostService:
     # 根据ID获取帖子（用于编辑）
     @staticmethod
     async def get_post_for_edit(post_id: int) -> Optional[Dict]:
-        """获取帖子详情（用于编辑）"""
         post = await PostService.get_post_by_id(post_id)
         if not post:
             return None
@@ -235,10 +233,9 @@ class PostService:
 
         return post
 
-    # 删除帖子
+    # 删除帖子（软删除）
     @staticmethod
     async def delete_post(post_id: int, user_id: int) -> bool:
-        """删除帖子（软删除）"""
         try:
             # 检查权限
             check_sql = """

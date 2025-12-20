@@ -148,7 +148,7 @@ class RegisterHandler(BaseHandler):
         # 注册成功后重定向到登录页，并传递成功信息
         self.redirect(self.reverse_url('login') + f'?success=1&username={result["user"]["username"]}')
 
-# 生成验证码图片的API路由
+# 生成验证码图片
 class CaptchaHandler(BaseHandler):
     def get(self):
         # 生成新的验证码

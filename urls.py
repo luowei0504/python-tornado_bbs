@@ -1,6 +1,7 @@
 from handlers.index import IndexHandler
 from handlers.auth import LoginHandler, RegisterHandler, CaptchaHandler, LogoutHandler
-from handlers.user import UserHandler, UserCommentsHandler, UserFavoritesHandler, UserFollowingHandler, UserFollowersHandler, PostDetailHandler, PostCreateHandler, PostEditHandler, PostDeleteHandler, AccountDeleteHandler
+from handlers.user import UserHandler, UserCommentsHandler, UserFavoritesHandler, UserFollowingHandler, UserFollowersHandler, AccountDeleteHandler
+from handlers.post import PostDetailHandler, PostCreateHandler, PostEditHandler, PostDeleteHandler
 from handlers.ranking import RankHandler
 from handlers.tag import TagHandler
 from handlers.about import ProfileHandler, ContactHandler

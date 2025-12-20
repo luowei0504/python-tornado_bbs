@@ -202,10 +202,9 @@ class UserService:
             "last_login": user.get("last_login")
         }
     
-    # 账号注销
+    # 账号注销（软删除）
     @staticmethod
     async def delete_account(user_id: int) -> bool:
-        """注销账号（软删除）"""
         from database.deletion import DeleteService
         from database import db
         try:
