@@ -2,6 +2,9 @@
 from .core import Database
 from .queries import DatabaseQuery
 from .deletion import DeleteService
+from .create import DatabaseCreate
+from .delete import DatabaseDelete
+from .update import DatabaseUpdate
 from .migration import DatabaseMigration
 
 # 导出全局数据库实例
@@ -12,11 +15,11 @@ async def init_database():
     from .core import db
     await db.connect()
     # 创建表（如果不存在）
-    await db.migration.create_tables()
+    #await db.create.create_all_tables()
     #重置表
-    #await db.migration.reset_tables()
+    await db.update.reset_tables()
     # 初始化默认数据
-    await db.migration.init_default_data()
+    await db.create.init_default_data()
     
 
 # 关闭数据库连接

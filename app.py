@@ -112,4 +112,4 @@ async def initialize_app(no_init_db: bool = False):
 
 if __name__ == "__main__":
     # 解析命令行参数
-    asyncio.run(initialize_app(no_init_db=True))
+    asyncio.run(initialize_app(no_init_db=False))

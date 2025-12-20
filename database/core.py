@@ -1,6 +1,6 @@
 import aiomysql
 import logging
-from typing import Dict, List, Optional, Any, Tuple, Union
+from typing import Dict, List, Optional
 
 # 从配置文件导入MySQL配置
 from config import MYSQL_Config
@@ -25,7 +25,10 @@ class Database:
             cls._instance.pool = None
             cls._instance.redis_client = None
             cls._instance.query = None
-            cls._instance.delete_service = None
+            cls._instance.deletion = None
+            cls._instance.create = None
+            cls._instance.delete = None
+            cls._instance.update = None
         return cls._instance
 
     #连接到MySQL数据库
@@ -71,9 +74,15 @@ class Database:
             # 初始化工具类
             from .queries import DatabaseQuery
             from .deletion import DeleteService
+            from .create import DatabaseCreate
+            from .delete import DatabaseDelete
+            from .update import DatabaseUpdate
             from .migration import DatabaseMigration
             self.query = DatabaseQuery(self)
-            self.delete_service = DeleteService(self)
+            self.deletion = DeleteService(self)
+            self.create = DatabaseCreate(self)
+            self.delete = DatabaseDelete(self)
+            self.update = DatabaseUpdate(self)
             self.migration = DatabaseMigration(self)
 
             return True
