@@ -208,6 +208,7 @@ class UserProfileHandler(BaseHandler):
         
         # 获取表单数据
         username = self.get_argument("username", "")
+        email = self.get_argument("email", "")
         bio = self.get_argument("bio", "")
         avatar = self.get_argument("avatar", "")
         

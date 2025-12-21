@@ -158,8 +158,6 @@ class Database:
                 await cursor.execute(sql, args or ())
                 return await cursor.fetchall()
 
-
-
 # 创建全局数据库实例
 db = Database()
 
@@ -173,93 +171,10 @@ async def init_database():
     await DatabaseUpdate(db).reset_all_tables()
     # 初始化默认数据
     await DatabaseCreate(db).init_default_data()
-    
 
 # 关闭数据库连接
 async def close_database():
     await db.close()
-
-
-# 数据库迁移函数
-async def run_migrations(target_version: str = None) -> bool:
-    """运行数据库迁移"""
-    logger.info("🔄 开始应用数据库迁移...")
-    
-    # 确保数据库连接已建立
-    if db.pool is None:
-        logger.info("📡 数据库未连接，正在连接...")
-        if not await db.connect():
-            logger.error("❌ 数据库连接失败，无法进行迁移")
-            return False
-    
-    try:
-        # 应用迁移
-        success = await migrate_database(db, target_version)
-        if success:
-            logger.info("✅ 数据库迁移成功完成")
-        else:
-            logger.error("❌ 数据库迁移失败")
-        return success
-    except Exception as e:
-        logger.error(f"❌ 数据库迁移过程中发生错误: {e}")
-        import traceback
-        traceback.print_exc()
-        return False
-
-
-# 数据库回滚函数
-async def run_rollback(steps: int = 1) -> bool:
-    """回滚数据库迁移"""
-    logger.info(f"🔄 开始回滚数据库迁移 (回滚 {steps} 步)...")
-    
-    # 确保数据库连接已建立
-    if db.pool is None:
-        logger.info("📡 数据库未连接，正在连接...")
-        if not await db.connect():
-            logger.error("❌ 数据库连接失败，无法进行回滚")
-            return False
-    
-    try:
-        # 执行回滚
-        success = await rollback_database(db, steps)
-        if success:
-            logger.info("✅ 数据库回滚成功完成")
-        else:
-            logger.error("❌ 数据库回滚失败")
-        return success
-    except Exception as e:
-        logger.error(f"❌ 数据库回滚过程中发生错误: {e}")
-        import traceback
-        traceback.print_exc()
-        return False
-
-
-# 数据库当前版本函数
-async def get_database_version() -> List[str]:
-    """获取数据库当前迁移版本"""
-    logger.info("📋 获取数据库迁移状态...")
-    
-    # 确保数据库连接已建立
-    if db.pool is None:
-        logger.info("📡 数据库未连接，正在连接...")
-        if not await db.connect():
-            logger.error("❌ 数据库连接失败，无法获取版本信息")
-            return []
-    
-    try:
-        # 显示迁移状态
-        await show_migration_status(db)
-        
-        # 返回已应用的版本
-        from .migration import SimpleMigrationManager
-        manager = SimpleMigrationManager(db)
-        return await manager.get_applied_versions()
-    except Exception as e:
-        logger.error(f"❌ 获取数据库版本过程中发生错误: {e}")
-        import traceback
-        traceback.print_exc()
-        return []
-
 
 # 导出测试函数
 async def test_database():
@@ -269,7 +184,7 @@ async def test_database():
     if db.pool is None:
         print("❌ 数据库未连接，正在连接...")
         await db.connect()
-    
+
     # 确保维护服务已初始化
     if db.maintenance is None:
         print("❌ 维护服务未初始化，正在初始化...")
@@ -330,7 +245,6 @@ async def database_rollback(steps: int = 1) -> bool:
 
 # 数据库迁移状态函数
 async def database_migration_status():
-
     from .migration import show_migration_status
     
     # 确保数据库连接已建立

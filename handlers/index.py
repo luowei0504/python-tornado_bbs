@@ -11,10 +11,21 @@ class IndexHandler(BaseHandler):
         except ValueError:
             page = 1
 
-        # 从服务层获取帖子列表和分页数据
-        posts_result = await PostService.get_posts_with_pagination(page=page, page_size=10)
-        articles = posts_result['posts']
-        pagination = posts_result['pagination']
+        # 获取搜索关键词
+        keyword = self.get_argument('q', '').strip()
+
+        if keyword:
+            # 搜索帖子
+            posts_result = await PostService.search_posts_with_pagination(keyword=keyword, page=page, page_size=10)
+            articles = posts_result['posts']
+            pagination = posts_result['pagination']
+            search_keyword = posts_result['keyword']
+        else:
+            # 正常获取帖子列表
+            posts_result = await PostService.get_posts_with_pagination(page=page, page_size=10)
+            articles = posts_result['posts']
+            pagination = posts_result['pagination']
+            search_keyword = ''
 
         # 从业务层获取热门帖子
         hot_posts = await PostService.get_hot_posts(days=7, limit=5)
@@ -51,5 +62,6 @@ class IndexHandler(BaseHandler):
                     articles=articles,
                     current_user=current_user,
                     current_user_info=current_user_info,
-                    pagination=pagination)
+                    pagination=pagination,
+                    search_keyword=search_keyword)
 

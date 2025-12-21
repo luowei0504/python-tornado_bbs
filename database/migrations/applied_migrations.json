@@ -3,5 +3,10 @@
     "version": "001_initial",
     "name": "创建初始表结构",
     "applied_at": 1766315218
+  },
+  {
+    "version": "002_add_comment_unique_constraint",
+    "name": "为评论表添加用户帖子唯一约束",
+    "applied_at": 1766329534
   }
 ]

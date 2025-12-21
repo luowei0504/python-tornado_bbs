@@ -143,6 +143,63 @@ class PostQuery:
             'total_pages': (total + page_size - 1) // page_size
         }
 
+    # 搜索帖子（分页）
+    async def search_posts(self, keyword: str, page: int = 1, page_size: int = 20,
+                           status: int = PostStatus.NORMAL.value,
+                           is_passed: bool = True) -> Dict:
+        offset = (page - 1) * page_size
+        search_term = f"%{keyword}%"
+
+        sql = """
+        SELECT p.*, u.username, u.avatar,
+               GROUP_CONCAT(t.name) as tag_names
+        FROM posts p
+        JOIN users u ON p.user_id = u.id
+        LEFT JOIN post_tags pt ON p.id = pt.post_id
+        LEFT JOIN tags t ON pt.tag_id = t.id
+        WHERE p.status = %s 
+          AND p.is_passed = %s
+          AND p.deleted_at IS NULL
+          AND u.deleted_at IS NULL
+          AND (p.title LIKE %s OR p.content LIKE %s)
+        GROUP BY p.id
+        ORDER BY p.created_at DESC
+        LIMIT %s OFFSET %s
+        """
+
+        posts = await self.db.fetchall(sql, (status, is_passed, search_term, search_term, page_size, offset))
+
+        # 处理标签
+        for post in posts:
+            if post['tag_names']:
+                post['tags'] = post['tag_names'].split(',')
+            else:
+                post['tags'] = []
+            del post['tag_names']
+
+        # 查询总数
+        count_sql = """
+        SELECT COUNT(*) as total
+        FROM posts p
+        JOIN users u ON p.user_id = u.id
+        WHERE p.status = %s 
+          AND p.is_passed = %s
+          AND p.deleted_at IS NULL
+          AND u.deleted_at IS NULL
+          AND (p.title LIKE %s OR p.content LIKE %s)
+        """
+        total_result = await self.db.fetchone(count_sql, (status, is_passed, search_term, search_term))
+        total = total_result['total'] if total_result else 0
+
+        return {
+            'posts': posts,
+            'total': total,
+            'page': page,
+            'page_size': page_size,
+            'total_pages': (total + page_size - 1) // page_size,
+            'keyword': keyword
+        }
+
     # 获取用户发布的帖子（分页）
     async def get_posts_by_user(self, user_id: int, page: int = 1,
                                 page_size: int = 20) -> Dict:
@@ -359,13 +416,36 @@ class CommentQuery:
         JOIN users u ON c.user_id = u.id
         JOIN posts p ON c.post_id = p.id
         WHERE c.user_id = %s
+          AND c.status = %s
           AND c.deleted_at IS NULL
           AND u.deleted_at IS NULL
           AND p.deleted_at IS NULL
         ORDER BY c.created_at DESC
         LIMIT %s OFFSET %s
         """
-        return await self.db.fetchall(sql, (user_id, page_size, offset))
+        comments = await self.db.fetchall(sql, (user_id, CommentStatus.NORMAL.value, page_size, offset))
+        
+        # 获取总数
+        count_sql = """
+        SELECT COUNT(*) as total
+        FROM comments c
+        JOIN users u ON c.user_id = u.id
+        JOIN posts p ON c.post_id = p.id
+        WHERE c.user_id = %s
+          AND c.status = %s
+          AND c.deleted_at IS NULL
+          AND u.deleted_at IS NULL
+          AND p.deleted_at IS NULL
+        """
+        total_result = await self.db.fetchone(count_sql, (user_id, CommentStatus.NORMAL.value))
+        total = total_result['total'] if total_result else 0
+        
+        return {
+            'comments': comments,
+            'total': total,
+            'page': page,
+            'page_size': page_size
+        }
 
     # 增加评论点赞数
     async def increment_comment_like_count(self, comment_id: int) -> bool:
@@ -381,6 +461,21 @@ class CommentQuery:
         except Exception as e:
             logger.error(f"增加评论点赞数失败: {e}")
             return False
+    
+    # 创建评论
+    async def create_comment(self, user_id: int, post_id: int, content: str, parent_id: int = None) -> int:
+        sql = """
+        INSERT INTO comments (user_id, post_id, parent_id, content, status)
+        VALUES (%s, %s, %s, %s, %s)
+        """
+        try:
+            comment_id = await self.db.execute_in_transaction(
+                sql, (user_id, post_id, parent_id, content, CommentStatus.NORMAL.value)
+            )
+            return comment_id
+        except Exception as e:
+            logger.error(f"创建评论失败: {e}")
+            raise e
 
 # 积分相关查询类
 class ScoreQuery:
@@ -540,6 +635,123 @@ class FavoriteQuery:
             'page_size': page_size
         }
 
+# 点赞相关查询类
+class LikeQuery:
+    def __init__(self, db):
+        self.db = db
+
+    # 检查用户是否点赞了帖子
+    async def is_post_liked(self, user_id: int, post_id: int) -> bool:
+        sql = """
+        SELECT COUNT(*) as count
+        FROM likes
+        WHERE user_id = %s AND post_id = %s
+        """
+        result = await self.db.fetchone(sql, (user_id, post_id))
+        return result['count'] > 0 if result else False
+
+    # 添加帖子点赞
+    async def add_post_like(self, user_id: int, post_id: int) -> bool:
+        sql = """
+        INSERT INTO likes (user_id, post_id)
+        VALUES (%s, %s)
+        ON DUPLICATE KEY UPDATE created_at = CURRENT_TIMESTAMP
+        """
+        try:
+            affected = await self.db.execute(sql, (user_id, post_id))
+
+            # 更新帖子的点赞数
+            if affected > 0:
+                update_sql = """
+                UPDATE posts 
+                SET like_count = like_count + 1,
+                    updated_at = NOW()
+                WHERE id = %s
+                """
+                await self.db.execute(update_sql, (post_id,))
+
+            return affected > 0
+        except Exception as e:
+            logger.error(f"添加帖子点赞失败: {e}")
+            return False
+
+    # 移除帖子点赞
+    async def remove_post_like(self, user_id: int, post_id: int) -> bool:
+        sql = "DELETE FROM likes WHERE user_id = %s AND post_id = %s"
+        try:
+            affected = await self.db.execute(sql, (user_id, post_id))
+
+            # 更新帖子的点赞数
+            if affected > 0:
+                update_sql = """
+                UPDATE posts 
+                SET like_count = GREATEST(like_count - 1, 0),
+                    updated_at = NOW()
+                WHERE id = %s
+                """
+                await self.db.execute(update_sql, (post_id,))
+
+            return affected > 0
+        except Exception as e:
+            logger.error(f"移除帖子点赞失败: {e}")
+            return False
+
+    # 检查用户是否点赞了评论
+    async def is_comment_liked(self, user_id: int, comment_id: int) -> bool:
+        sql = """
+        SELECT COUNT(*) as count
+        FROM likes
+        WHERE user_id = %s AND comment_id = %s
+        """
+        result = await self.db.fetchone(sql, (user_id, comment_id))
+        return result['count'] > 0 if result else False
+
+    # 添加评论点赞
+    async def add_comment_like(self, user_id: int, comment_id: int) -> bool:
+        sql = """
+        INSERT INTO likes (user_id, comment_id)
+        VALUES (%s, %s)
+        ON DUPLICATE KEY UPDATE created_at = CURRENT_TIMESTAMP
+        """
+        try:
+            affected = await self.db.execute(sql, (user_id, comment_id))
+
+            # 更新评论的点赞数
+            if affected > 0:
+                update_sql = """
+                UPDATE comments 
+                SET like_count = like_count + 1,
+                    updated_at = NOW()
+                WHERE id = %s
+                """
+                await self.db.execute(update_sql, (comment_id,))
+
+            return affected > 0
+        except Exception as e:
+            logger.error(f"添加评论点赞失败: {e}")
+            return False
+
+    # 移除评论点赞
+    async def remove_comment_like(self, user_id: int, comment_id: int) -> bool:
+        sql = "DELETE FROM likes WHERE user_id = %s AND comment_id = %s"
+        try:
+            affected = await self.db.execute(sql, (user_id, comment_id))
+
+            # 更新评论的点赞数
+            if affected > 0:
+                update_sql = """
+                UPDATE comments 
+                SET like_count = GREATEST(like_count - 1, 0),
+                    updated_at = NOW()
+                WHERE id = %s
+                """
+                await self.db.execute(update_sql, (comment_id,))
+
+            return affected > 0
+        except Exception as e:
+            logger.error(f"移除评论点赞失败: {e}")
+            return False
+
 # 统计相关查询类
 class StatisticsQuery:
     def __init__(self, db):
@@ -640,6 +852,7 @@ class DatabaseQuery:
         self.comment = CommentQuery(db)
         self.score = ScoreQuery(db)
         self.favorite = FavoriteQuery(db)
+        self.like = LikeQuery(db)
         self.statistics = StatisticsQuery(db)
 
     # 检查帖子是否收藏
@@ -682,6 +895,10 @@ class DatabaseQuery:
     # 获取标签下的帖子
     async def get_posts_by_tag(self, tag_id: int, page: int = 1, page_size: int = 20) -> Dict:
         return await self.post.get_posts_by_tag(tag_id, page=page, page_size=page_size)
+    
+    # 搜索帖子
+    async def search_posts(self, keyword: str, page: int = 1, page_size: int = 20) -> Dict:
+        return await self.post.search_posts(keyword=keyword, page=page, page_size=page_size)
 
     # 标签相关方法
     async def get_all_tags(self) -> List[Dict]:
@@ -690,3 +907,27 @@ class DatabaseQuery:
     # 评论相关方法
     async def get_comments_by_user(self, user_id: int, page: int = 1, page_size: int = 20) -> Dict:
         return await self.comment.get_comments_by_user(user_id, page=page, page_size=page_size)
+    
+    # 增加帖子浏览量
+    async def increment_post_view_count(self, post_id: int) -> bool:
+        return await self.post.increment_post_view_count(post_id)
+    
+    # 点赞相关方法
+    async def is_post_liked(self, user_id: int, post_id: int) -> bool:
+        return await self.like.is_post_liked(user_id, post_id)
+    
+    async def add_post_like(self, user_id: int, post_id: int) -> bool:
+        return await self.like.add_post_like(user_id, post_id)
+    
+    async def remove_post_like(self, user_id: int, post_id: int) -> bool:
+        return await self.like.remove_post_like(user_id, post_id)
+    
+    # 评论相关方法
+    async def get_comments_by_post(self, post_id: int, page: int = 1, page_size: int = 50) -> Dict:
+        return await self.comment.get_comments_by_post(post_id, page=page, page_size=page_size)
+    
+    async def get_comment_by_id(self, comment_id: int) -> Optional[Dict]:
+        return await self.comment.get_comment_by_id(comment_id)
+    
+    async def create_comment(self, user_id: int, post_id: int, content: str, parent_id: int = None) -> int:
+        return await self.comment.create_comment(user_id, post_id, content, parent_id)

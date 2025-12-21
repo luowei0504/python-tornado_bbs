@@ -1,5 +1,6 @@
 from handlers.base import BaseHandler
 from tornado.web import authenticated
+from tornado import escape
 from services.post_service import PostService
 
 
@@ -26,15 +27,31 @@ class PostDetailHandler(BaseHandler):
             self.set_status(404)
             self.render("404.html")
             return
+        
+        # 增加浏览量
+        await PostService.increment_post_view_count(post_id)
 
-        # 临时设置current_user为文章作者ID（用于测试编辑按钮显示）
-        self.set_secure_cookie("user_id", str(article['user_id']))
+        # 注释掉临时测试代码，不再覆盖用户的真实登录状态
+        # self.set_secure_cookie("user_id", str(article['user_id']))
         
         # 获取来源URL，用于返回按钮
         referer = self.request.headers.get('Referer', '/')
         
+        # 获取当前用户是否已点赞该帖子
+        is_liked = False
+        user_id = self.get_current_user()
+        if user_id:
+            try:
+                is_liked = await PostService.is_post_liked(int(user_id), post_id)
+            except:
+                is_liked = False
+        
+        # 获取帖子的评论列表
+        comments_data = await PostService.get_post_comments(post_id)
+        comments = comments_data.get('comments', [])
+        
         # 渲染文章详情页
-        self.render("post/post_detail.html", article=article, referer=referer)
+        self.render("post/post_detail.html", article=article, referer=referer, is_liked=is_liked, comments=comments)
 
 
 # 创建帖子
@@ -223,3 +240,102 @@ class PostDeleteHandler(BaseHandler):
         else:
             self.set_status(403)
             self.render("403.html")
+
+
+# 点赞/取消点赞帖子
+class PostLikeHandler(BaseHandler):
+    async def post(self):
+        # 检查用户是否登录
+        user_id = self.get_current_user()
+        if not user_id:
+            self.write({"success": False, "message": "用户未登录"})
+            return
+
+        try:
+            user_id = int(user_id)
+            # 尝试从JSON请求体获取参数
+            data = None
+            if self.request.body:
+                try:
+                    data = escape.json_decode(self.request.body)
+                except:
+                    pass
+                    
+            if data and "post_id" in data:
+                post_id = int(data["post_id"])
+            else:
+                post_id = int(self.get_argument("post_id"))
+        except (ValueError, TypeError) as e:
+            self.write({"success": False, "message": "参数错误"})
+            return
+        except Exception as e:
+            self.write({"success": False, "message": "服务器错误"})
+            return
+
+        # 调用服务层切换点赞状态
+        try:
+            result = await PostService.toggle_post_like(user_id, post_id)
+            self.write(result)
+        except Exception as e:
+            self.write({"success": False, "message": "服务器错误"})
+
+
+# 提交评论
+class PostCommentHandler(BaseHandler):
+    async def post(self):
+        # 检查用户是否登录
+        user_id = self.get_current_user()
+        if not user_id:
+            self.write({"success": False, "message": "用户未登录"})
+            return
+
+        try:
+            user_id = int(user_id)
+            # 尝试从JSON请求体获取参数
+            data = None
+            if self.request.body:
+                try:
+                    data = escape.json_decode(self.request.body)
+                except:
+                    pass
+                    
+            if data:
+                post_id = int(data.get("post_id", 0))
+                content = data.get("content", "").strip()
+                parent_id = data.get("parent_id")
+                if parent_id:
+                    parent_id = int(parent_id)
+            else:
+                post_id = int(self.get_argument("post_id"))
+                content = self.get_argument("content", "").strip()
+                parent_id = self.get_argument("parent_id", None)
+                if parent_id:
+                    parent_id = int(parent_id)
+        except (ValueError, TypeError) as e:
+            self.write({"success": False, "message": "参数错误"})
+            return
+        except Exception as e:
+            self.write({"success": False, "message": "服务器错误"})
+            return
+
+        # 验证评论内容
+        if not content:
+            self.write({"success": False, "message": "评论内容不能为空"})
+            return
+
+        # 调用服务层创建评论
+        try:
+            comment = await PostService.create_comment(user_id, post_id, content, parent_id)
+            if comment:
+                self.write({
+                    "success": True,
+                    "comment": comment
+                })
+            else:
+                self.write({"success": False, "message": "评论创建失败"})
+        except Exception as e:
+            import logging
+            import traceback
+            logging.error(f"PostCommentHandler创建评论异常: {e}")
+            logging.error(f"异常堆栈信息: {traceback.format_exc()}")
+            self.write({"success": False, "message": "服务器错误"})

@@ -2,14 +2,70 @@
 
 document.addEventListener('DOMContentLoaded', function() {
     // 点赞按钮事件
-    const likeBtn = document.querySelector('.btn-like');
-    if (likeBtn) {
-        likeBtn.addEventListener('click', function() {
-            // 这里可以添加点赞功能的AJAX请求
-            alert('点赞功能已触发');
-            // 更新点赞数逻辑
+    const likeBtns = document.querySelectorAll('.btn-like');
+    likeBtns.forEach(likeBtn => {
+        likeBtn.addEventListener('click', async function() {
+            const postId = this.getAttribute('data-post-id');
+            const commentId = this.getAttribute('data-comment-id');
+            
+            if (!postId) return;
+            
+            try {
+                const url = commentId ? '/api/comment/like' : '/api/post/like';
+                const response = await fetch(url, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        post_id: postId,
+                        comment_id: commentId
+                    })
+                });
+                
+                if (response.ok) {
+                    const data = await response.json();
+                    if (data.success) {
+                        // 更新按钮样式和点赞数
+                        if (data.liked) {
+                            this.style.backgroundColor = '#e8f5e9';
+                            this.style.color = '#2e7d32';
+                        } else {
+                            this.style.backgroundColor = '';
+                            this.style.color = '';
+                        }
+                        
+                        // 更新点赞数显示
+                        if (commentId) {
+                            // 更新评论点赞数
+                            const likeCountText = this.textContent.match(/👍\s*(\d+)/);
+                            if (likeCountText) {
+                                const newCount = parseInt(likeCountText[1]) + (data.liked ? 1 : -1);
+                                this.textContent = `👍 ${newCount}`;
+                            }
+                        } else {
+                            // 更新帖子点赞数显示
+                            const postLikes = document.querySelector('.post-likes');
+                            if (postLikes) {
+                                const newLikeCount = postLikes.textContent.match(/点赞: (\d+)/);
+                                if (newLikeCount) {
+                                    const newCount = parseInt(newLikeCount[1]) + (data.liked ? 1 : -1);
+                                    postLikes.textContent = `点赞: ${newCount}`;
+                                }
+                            }
+                        }
+                    } else {
+                        alert('操作失败: ' + (data.message || '未知错误'));
+                    }
+                } else {
+                    alert('请求失败，请稍后重试');
+                }
+            } catch (error) {
+                console.error('点赞请求失败:', error);
+                alert('网络错误，请稍后重试');
+            }
         });
-    }
+    });
 
     // 评论按钮事件
     const commentBtn = document.querySelector('.btn-comment');
@@ -75,17 +131,93 @@ document.addEventListener('DOMContentLoaded', function() {
     // 提交评论按钮事件
     const submitCommentBtn = document.querySelector('.btn-submit-comment');
     if (submitCommentBtn) {
-        submitCommentBtn.addEventListener('click', function() {
-            const commentTextarea = document.querySelector('.comment-form textarea');
-            if (commentTextarea && commentTextarea.value.trim()) {
-                // 这里可以添加提交评论的AJAX请求
-                alert('评论已提交');
-                // 清空输入框
-                commentTextarea.value = '';
-            } else {
+        submitCommentBtn.addEventListener('click', async function() {
+            const commentTextarea = document.querySelector('#comment-content');
+            const postId = this.getAttribute('data-post-id');
+            
+            if (!commentTextarea || !commentTextarea.value.trim() || !postId) {
                 alert('请输入评论内容');
+                return;
+            }
+            
+            const content = commentTextarea.value.trim();
+            
+            try {
+                const response = await fetch('/api/post/comment', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        post_id: postId,
+                        content: content
+                    })
+                });
+                
+                if (response.ok) {
+                    const data = await response.json();
+                    if (data.success) {
+                        // 清空输入框
+                        commentTextarea.value = '';
+                        
+                        // 更新评论数显示
+                        const postComments = document.querySelector('.post-comments');
+                        if (postComments) {
+                            const newCommentCount = postComments.textContent.match(/评论: (\d+)/);
+                            if (newCommentCount) {
+                                const newCount = parseInt(newCommentCount[1]) + 1;
+                                postComments.textContent = `评论: ${newCount}`;
+                            }
+                        }
+                        
+                        // 添加新评论到评论列表
+                        const commentsList = document.querySelector('.comments-list');
+                        if (commentsList) {
+                            const newComment = data.comment;
+                            const commentHtml = `
+                                <div class="comment-item">
+                                    <div class="comment-meta">
+                                        <span class="comment-author">${escapeHtml(newComment.username)}</span>
+                                        <span class="comment-date">${escapeHtml(newComment.created_at)}</span>
+                                    </div>
+                                    <div class="comment-content">
+                                        ${escapeHtml(newComment.content)}
+                                    </div>
+                                    <div class="comment-actions">
+                                        <button class="btn btn-sm btn-like" data-comment-id="${newComment.id}" data-post-id="${postId}">👍 0</button>
+                                        <button class="btn btn-sm btn-reply" data-comment-id="${newComment.id}">回复</button>
+                                    </div>
+                                </div>
+                            `;
+                            
+                            // 检查是否有"暂无评论"提示
+                            const noComments = commentsList.querySelector('.no-comments');
+                            if (noComments) {
+                                noComments.remove();
+                            }
+                            
+                            // 添加新评论
+                            commentsList.insertAdjacentHTML('beforeend', commentHtml);
+                        }
+                        
+                    } else {
+                        alert('评论提交失败: ' + (data.message || '未知错误'));
+                    }
+                } else {
+                    alert('请求失败，请稍后重试');
+                }
+            } catch (error) {
+                console.error('评论提交失败:', error);
+                alert('网络错误，请稍后重试');
             }
         });
+    }
+    
+    // 简单的HTML转义函数
+    function escapeHtml(text) {
+        const div = document.createElement('div');
+        div.textContent = text;
+        return div.innerHTML;
     }
 
     // 评论输入框回车提交

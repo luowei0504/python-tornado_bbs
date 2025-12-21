@@ -19,7 +19,13 @@
 <div class="main-content container">
     <div class="content">
         <div class="content-header">
-                <h2>最新消息</h2>
+                <h2>{% if search_keyword %}搜索结果: "{{ escape(search_keyword) }}"{% else %}最新消息{% end %}</h2>
+                <div class="search-form">
+                    <form action="/" method="get">
+                        <input type="text" name="q" placeholder="搜索帖子..." value="{{ escape(search_keyword) if search_keyword else '' }}">
+                        <button type="submit" class="btn btn-secondary">搜索</button>
+                    </form>
+                </div>
                 <a href="/post/create" class="btn btn-primary">+ 去写文章</a>
             </div>
 
@@ -100,7 +106,7 @@
             {# 上一页 #}
             <li class="pagination-item {% if not pagination['has_prev'] %}disabled{% end %}">
                 {% if pagination['has_prev'] %}
-                <a href="{{ reverse_url('index') }}?page={{ pagination['prev_num'] }}" class="pagination-link">
+                <a href="{{ reverse_url('index') }}?page={{ pagination['prev_num'] }}{% if search_keyword %}&q={{ escape(search_keyword) }}{% end %}" class="pagination-link">
                     &laquo; 上一页
                 </a>
                 {% else %}
@@ -113,7 +119,7 @@
                 {% if page %}
                     {% if page != pagination['page'] %}
                     <li class="pagination-item">
-                        <a href="{{ reverse_url('index') }}?page={{ page }}" class="pagination-link">{{ page }}</a>
+                        <a href="{{ reverse_url('index') }}?page={{ page }}{% if search_keyword %}&q={{ escape(search_keyword) }}{% end %}" class="pagination-link">{{ page }}</a>
                     </li>
                     {% else %}
                     <li class="pagination-item active">
@@ -130,7 +136,7 @@
             {# 下一页 #}
             <li class="pagination-item {% if not pagination['has_next'] %}disabled{% end %}">
                 {% if pagination['has_next'] %}
-                <a href="{{ reverse_url('index') }}?page={{ pagination['next_num'] }}" class="pagination-link">
+                <a href="{{ reverse_url('index') }}?page={{ pagination['next_num'] }}{% if search_keyword %}&q={{ escape(search_keyword) }}{% end %}" class="pagination-link">
                     下一页 &raquo;
                 </a>
                 {% else %}

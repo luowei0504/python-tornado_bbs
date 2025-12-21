@@ -333,7 +333,7 @@ class SimpleMigrationManager:
             
             # 构建文件内容
             content = f"""# 迁移文件: {version_id} - {name}
-# 自动生成时间: {time.strftime('%Y-%m-%d %H:%M:%S')}
+            # 自动生成时间: {time.strftime('%Y-%m-%d %H:%M:%S')}
 
 from typing import List
 from database.migration import MigrationVersion, MigrationOperation, CreateTableOperation

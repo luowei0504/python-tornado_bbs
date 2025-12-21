@@ -8,20 +8,7 @@
         <a href="/post/create" class="btn btn-success btn-sm">写文章</a>
     </header>
     <div class="card-body">
-        <script>
-            // 显示帖子删除确认模态框
-            function showPostDeleteModal(postId) {
-                // 使用统一模态框
-                showUnifiedModal(
-                    '确认删除帖子',
-                    '删除帖子后，该操作不可恢复。\n请确认您是否要继续删除该帖子？',
-                    function() {
-                        // 确认后跳转到删除页面
-                        window.location.href = `/post/delete/${postId}`;
-                    }
-                );
-            }
-        </script>
+
 
         {% if my_posts %}
             <ul class="post-list">

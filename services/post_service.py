@@ -32,6 +32,31 @@ class PostService:
             'pagination': pagination
         }
 
+    # 搜索帖子列表（分页）
+    @staticmethod
+    async def search_posts_with_pagination(keyword: str, page: int = 1, page_size: int = 10) -> Dict[str, Any]:
+        # 确保数据库查询服务已初始化
+        if db.query is None:
+            await db.connect()
+        
+        # 从数据库获取搜索结果
+        posts_data = await db.query.search_posts(keyword=keyword, page=page, page_size=page_size)
+        articles = posts_data['posts']
+        total_posts = posts_data['total']
+        total_pages = posts_data['total_pages']
+        
+        # 格式化帖子数据
+        formatted_articles = PostService._format_posts(articles)
+        
+        # 生成分页数据
+        pagination = PostService._generate_pagination(page, total_pages, total_posts)
+        
+        return {
+            'posts': formatted_articles,
+            'pagination': pagination,
+            'keyword': keyword
+        }
+
     # 首页热门帖子列表
     @staticmethod
     async def get_hot_posts(days: int = 7, limit: int = 5) -> List[Dict]:
@@ -118,6 +143,63 @@ class PostService:
         if post:
             return PostService._format_posts([post])[0]  # 使用现有的格式化方法
         return None
+    
+    # 增加帖子浏览量
+    @staticmethod
+    async def increment_post_view_count(post_id: int) -> bool:
+        # 确保数据库查询服务已初始化
+        if db.query is None:
+            await db.connect()
+        
+        return await db.query.increment_post_view_count(post_id)
+    
+    # 检查用户是否已点赞帖子
+    @staticmethod
+    async def is_post_liked(user_id: int, post_id: int) -> bool:
+        # 确保数据库查询服务已初始化
+        if db.query is None:
+            await db.connect()
+        
+        return await db.query.is_post_liked(user_id, post_id)
+    
+    # 切换帖子点赞状态（点赞/取消点赞）
+    @staticmethod
+    async def toggle_post_like(user_id: int, post_id: int) -> Dict:
+        # 确保数据库查询服务已初始化
+        if db.query is None:
+            await db.connect()
+        
+        try:
+            # 检查当前点赞状态
+            is_liked = await db.query.is_post_liked(user_id, post_id)
+            
+            if is_liked:
+                # 已点赞，取消点赞
+                success = await db.query.remove_post_like(user_id, post_id)
+                if success:
+                    # 获取更新后的帖子信息
+                    post = await PostService.get_post_by_id(post_id)
+                    return {
+                        "success": True,
+                        "liked": False,
+                        "like_count": post.get("like_count", 0)
+                    }
+                return {"success": False, "message": "取消点赞失败"}
+            else:
+                # 未点赞，添加点赞
+                success = await db.query.add_post_like(user_id, post_id)
+                if success:
+                    # 获取更新后的帖子信息
+                    post = await PostService.get_post_by_id(post_id)
+                    return {
+                        "success": True,
+                        "liked": True,
+                        "like_count": post.get("like_count", 0)
+                    }
+                return {"success": False, "message": "点赞失败"}
+        except Exception as e:
+            logger.error(f"切换帖子点赞状态失败: {e}")
+            return {"success": False, "message": "服务器错误"}
 
     # 格式化帖子数据(给本类使用)
     @staticmethod
@@ -286,3 +368,83 @@ class PostService:
         except Exception as e:
             logger.error(f"删除帖子失败: {e}")
             return False
+    
+    # 获取帖子的评论列表
+    @staticmethod
+    async def get_post_comments(post_id: int, page: int = 1, page_size: int = 50) -> Dict[str, Any]:
+        # 确保数据库查询服务已初始化
+        if db.query is None:
+            await db.connect()
+        
+        # 从数据库获取评论列表
+        comments_data = await db.query.get_comments_by_post(post_id=post_id, page=page, page_size=page_size)
+        
+        # 格式化评论数据
+        formatted_comments = PostService._format_comments(comments_data['comments'])
+        
+        return {
+            'comments': formatted_comments,
+            'total': comments_data['total'],
+            'page': comments_data['page'],
+            'page_size': comments_data['page_size']
+        }
+    
+    # 创建评论
+    @staticmethod
+    async def create_comment(user_id: int, post_id: int, content: str, parent_id: int = None) -> Optional[Dict]:
+        try:
+            # 确保数据库查询服务已初始化
+            if db.query is None:
+                await db.connect()
+            
+            # 通过db.query创建评论（包含事务处理）
+            comment_id = await db.query.create_comment(user_id, post_id, content, parent_id)
+            
+            if comment_id:
+                # 更新帖子的评论数
+                update_sql = """
+                UPDATE posts
+                SET comment_count = comment_count + 1, updated_at = NOW()
+                WHERE id = %s
+                """
+                await db.execute(update_sql, (post_id,))
+                
+                # 返回创建的评论信息
+                return await PostService.get_comment_by_id(comment_id)
+            return None
+        except Exception as e:
+            logger.error(f"创建评论失败: {e}")
+            return None
+    
+    # 根据ID获取评论
+    @staticmethod
+    async def get_comment_by_id(comment_id: int) -> Optional[Dict]:
+        # 确保数据库查询服务已初始化
+        if db.query is None:
+            await db.connect()
+        
+        comment = await db.query.get_comment_by_id(comment_id)
+        if comment:
+            return PostService._format_comments([comment])[0]
+        return None
+    
+    # 格式化评论数据
+    @staticmethod
+    def _format_comments(comments: List[Dict]) -> List[Dict]:
+        formatted_comments = []
+        for comment in comments:
+            formatted_comment = comment.copy()
+            
+            # 将datetime对象转换为字符串
+            datetime_fields = ['created_at', 'updated_at', 'deleted_at']
+            for field in datetime_fields:
+                if field in formatted_comment and formatted_comment[field]:
+                    formatted_comment[field] = formatted_comment[field].strftime('%Y-%m-%d %H:%M:%S')
+            
+            # 处理子评论
+            if 'replies' in formatted_comment:
+                formatted_comment['replies'] = PostService._format_comments(formatted_comment['replies'])
+            
+            formatted_comments.append(formatted_comment)
+        
+        return formatted_comments

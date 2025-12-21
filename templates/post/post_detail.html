@@ -31,9 +31,9 @@
         
         <!-- 文章操作按钮 -->
         <div class="post-actions">
-            <button class="btn btn-outline">👍 点赞</button>
-            <button class="btn btn-outline">💬 评论</button>
-            <button class="btn btn-outline">📤 分享</button>
+            <button class="btn btn-outline btn-like" data-post-id="{{ article['id'] }}" {% if is_liked %}style="background-color: #e8f5e9; color: #2e7d32;"{% end %}>👍 点赞</button>
+            <button class="btn btn-outline btn-comment">💬 评论</button>
+            <button class="btn btn-outline btn-share">📤 分享</button>
             {% if current_user %} <!-- 检查是否登录 -->
                 {% if article['user_id'] == int(current_user.decode()) %} <!-- 检查是否是文章作者 -->
                     <a href="/post/edit/{{ article['id'] }}" class="btn btn-primary">✏️ 编辑</a>
@@ -70,11 +70,50 @@
     <div class="comments-section fade-in" style="animation-delay: 0.5s;">
         <h3>评论</h3>
         <div class="comment-form">
-            <textarea placeholder="写下你的评论..." rows="4"></textarea>
-            <button class="btn btn-primary">发表评论</button>
+            <textarea id="comment-content" placeholder="写下你的评论..." rows="4"></textarea>
+            <button class="btn btn-primary btn-submit-comment" data-post-id="{{ article['id'] }}">发表评论</button>
         </div>
         <div class="comments-list">
-            <!-- 这里可以添加评论列表 -->
+            {% if comments %}
+                {% for comment in comments %}
+                <div class="comment-item">
+                    <div class="comment-meta">
+                        <span class="comment-author">{{ escape(comment['username']) }}</span>
+                        <span class="comment-date">{{ escape(comment['created_at']) }}</span>
+                    </div>
+                    <div class="comment-content">
+                        {{ escape(comment['content']) }}
+                    </div>
+                    <div class="comment-actions">
+                        <button class="btn btn-sm btn-like" data-comment-id="{{ comment['id'] }}" data-post-id="{{ article['id'] }}">👍 {{ comment['like_count'] }}</button>
+                        <button class="btn btn-sm btn-reply" data-comment-id="{{ comment['id'] }}">回复</button>
+                    </div>
+                    {% if comment['replies'] %}
+                    <div class="comment-replies">
+                        {% for reply in comment['replies'] %}
+                        <div class="comment-item reply-item">
+                            <div class="comment-meta">
+                                <span class="comment-author">{{ escape(reply['username']) }}</span>
+                                <span class="comment-date">{{ escape(reply['created_at']) }}</span>
+                            </div>
+                            <div class="comment-content">
+                                {{ escape(reply['content']) }}
+                            </div>
+                            <div class="comment-actions">
+                                <button class="btn btn-sm btn-like" data-comment-id="{{ reply['id'] }}" data-post-id="{{ article['id'] }}">👍 {{ reply['like_count'] }}</button>
+                                <button class="btn btn-sm btn-reply" data-comment-id="{{ reply['id'] }}">回复</button>
+                            </div>
+                        </div>
+                        {% end %}
+                    </div>
+                    {% end %}
+                </div>
+                {% end %}
+            {% else %}
+                <div class="no-comments">
+                    暂无评论，快来发表你的看法吧！
+                </div>
+            {% end %}
         </div>
     </div>
 </div>

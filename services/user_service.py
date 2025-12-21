@@ -21,6 +21,7 @@ class UserService:
 
         return {
             "username": user["username"],
+            "email": user.get("email"),  # 添加email字段
             "nickname": user.get("nickname", user["username"]),
             "level": level,
             "score": user_score,
@@ -68,7 +69,8 @@ class UserService:
             return []
 
         # 获取用户的评论
-        comments = await db.query.get_comments_by_user(user["id"], limit)
+        comments_result = await db.query.get_comments_by_user(user["id"], page=1, page_size=limit)
+        comments = comments_result.get("comments", [])
         
         # 转换为需要的格式
         result = []
@@ -188,6 +190,7 @@ class UserService:
         return {
             "id": user["id"],
             "username": user["username"],
+            "email": user.get("email"),  # 添加email字段
             "nickname": user.get("nickname", user["username"]),
             "level": level,
             "score": user_score,
@@ -205,11 +208,10 @@ class UserService:
     # 账号注销（软删除）
     @staticmethod
     async def delete_account(user_id: int) -> bool:
-        from database.deletion import DeleteService
+
         from database import db
         try:
-            delete_service = DeleteService(db)
-            return await delete_service.soft_delete_user(user_id)
+            return await db.soft_delete_user(user_id)
         except Exception as e:
             import logging
             logging.error(f"账号注销失败: {e}")

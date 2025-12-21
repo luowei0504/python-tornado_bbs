@@ -6,6 +6,10 @@
 <link rel="stylesheet" href="{{ static_url('css/user/user.css') }}">
 {% end %}
 
+{% block extra_js %}
+<script src="{{ static_url('js/user/user.js') }}"></script>
+{% end %}
+
 {% block content %}
 <!-- 顶部用户信息区域 -->
 <header class="profile-header">
@@ -70,24 +74,7 @@
                 <button id="delete-account-btn" class="btn btn-danger">注销账号</button>
             </section>
 
-            <script>
-                // 为注销账号按钮添加统一模态框确认
-                const deleteAccountBtn = document.getElementById('delete-account-btn');
-                if (deleteAccountBtn) {
-                    deleteAccountBtn.addEventListener('click', function() {
-                        // 使用统一模态框，添加5秒延迟
-                        showUnifiedModal(
-                            '确认注销账号',
-                            '注销账号后，您的所有数据将被标记为已删除，该操作不可恢复。\n请确认您是否要继续注销账号？',
-                            function() {
-                                // 确认后跳转到注销页面
-                                window.location.href = '/account/delete';
-                            },
-                            5 // 5秒延迟
-                        );
-                    });
-                }
-            </script>
+
         </div>
     </div>
 </header>

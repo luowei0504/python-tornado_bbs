@@ -36,6 +36,7 @@ class TableManager:
             CommentsTable,
             ScoresTable,
             FavoritesTable,
+            LikesTable,
         ]
 
     # 生成所有表的创建SQL
@@ -54,6 +55,7 @@ class DatabaseSchemaGenerator:
     #删除所有表
     def generate_drop_all_tables_sql():
         tables = [
+            'likes',
             'favorites',
             'scores',
             'comments',
@@ -67,13 +69,13 @@ class DatabaseSchemaGenerator:
 # 表结构基类
 class BaseTable:
     @classmethod
+    # 获取表名
     def get_table_name(cls):
-        """获取表名"""
         return cls.__name__.replace('Table', '').lower()
 
     @classmethod
+    # 生成创建表的SQL语句
     def generate_create_sql(cls):
-        """生成创建表的SQL语句"""
         raise NotImplementedError("子类必须实现此方法")
 
 # 用户表 (users)
@@ -289,4 +291,43 @@ class FavoritesTable(BaseTable):
                 ON DELETE CASCADE
                 ON UPDATE CASCADE
         ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='收藏表';
+        """
+
+# 点赞表 (likes)
+class LikesTable(BaseTable):
+    @classmethod
+    def generate_create_sql(cls):
+        return """
+        CREATE TABLE IF NOT EXISTS `likes` (
+            `id` INT UNSIGNED NOT NULL AUTO_INCREMENT COMMENT '点赞ID',
+            `user_id` INT UNSIGNED NOT NULL COMMENT '用户ID',
+            `post_id` INT UNSIGNED DEFAULT NULL COMMENT '帖子ID',
+            `comment_id` INT UNSIGNED DEFAULT NULL COMMENT '评论ID',
+            `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+
+            PRIMARY KEY (`id`),
+            UNIQUE KEY `uk_user_post` (`user_id`, `post_id`),
+            UNIQUE KEY `uk_user_comment` (`user_id`, `comment_id`),
+            INDEX `idx_user_id` (`user_id`),
+            INDEX `idx_post_id` (`post_id`),
+            INDEX `idx_comment_id` (`comment_id`),
+
+            CONSTRAINT `fk_likes_user_id`
+                FOREIGN KEY (`user_id`)
+                REFERENCES `users` (`id`)
+                ON DELETE CASCADE
+                ON UPDATE CASCADE,
+
+            CONSTRAINT `fk_likes_post_id`
+                FOREIGN KEY (`post_id`)
+                REFERENCES `posts` (`id`)
+                ON DELETE CASCADE
+                ON UPDATE CASCADE,
+
+            CONSTRAINT `fk_likes_comment_id`
+                FOREIGN KEY (`comment_id`)
+                REFERENCES `comments` (`id`)
+                ON DELETE CASCADE
+                ON UPDATE CASCADE
+        ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='点赞表';
         """
