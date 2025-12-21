@@ -19,13 +19,6 @@ class DatabaseDelete:
             except Exception as e:
                 logger.error(f"❌ 删除表失败: {e}")
 
-    # 重置所有表（删除后创建）
-    async def reset_tables(self):
-        from .create import DatabaseCreate
-        await self.drop_all_tables()
-        await DatabaseCreate(self.db).create_all_tables()
-        logger.info("🔄 数据库表已重置")
-
     # 删除单表
     async def drop_table(self, table_name: str) -> bool:
         sql = f"DROP TABLE IF EXISTS `{table_name}`;"
@@ -121,7 +114,6 @@ class DatabaseDelete:
         except Exception as e:
             logger.error(f"❌ 硬删除用户积分记录失败: {e}")
             return False
-
 
     # 硬删除收藏
     async def hard_delete_favorite(self, user_id: int, post_id: int) -> bool:

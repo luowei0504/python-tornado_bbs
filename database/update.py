@@ -8,13 +8,16 @@ class DatabaseUpdate:
     def __init__(self, db):
         self.db = db
 
-    # 重置数据库表（删除所有数据并重新创建）
-    async def reset_tables(self):
+    # 重置所有表
+    async def reset_all_tables(self) -> bool:
         from .delete import DatabaseDelete
         await DatabaseDelete(self.db).drop_all_tables()
-        from .create import DatabaseCreate  # 延迟导入
+        from .create import DatabaseCreate
         await DatabaseCreate(self.db).create_all_tables()
         logger.info("🔄 数据库表已重置")
+        return True
+
+
 # ============================================================================
 # 用户相关更新操作
 # ============================================================================

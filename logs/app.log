@@ -4677,3 +4677,1876 @@ NameError: name 'activities' is not defined
 2025-12-20 23:48:28 - tornado_bbs.app                - INFO     - 跳过数据库初始化，直接连接...
 2025-12-20 23:48:28 - tornado_bbs.database.core      - INFO     - ✅ 数据库已存在，成功连接到: localhost:3306/tornado_bbs
 2025-12-20 23:48:28 - tornado_bbs.app                - INFO     - 正在测试数据库...
+2025-12-21 01:08:14 - tornado_bbs.app                - INFO     - 正在初始化数据库...
+2025-12-21 01:08:14 - tornado_bbs.database.core      - INFO     - ✅ 数据库已存在，成功连接到: localhost:3306/tornado_bbs
+2025-12-21 01:08:14 - database.delete                - WARNING  - ⚠️  正在删除所有表...
+2025-12-21 01:08:14 - database.delete                - INFO     - 🗑️  删除表: favorites
+2025-12-21 01:08:14 - database.delete                - INFO     - 🗑️  删除表: scores
+2025-12-21 01:08:14 - database.delete                - INFO     - 🗑️  删除表: comments
+2025-12-21 01:08:14 - database.delete                - INFO     - 🗑️  删除表: post_tags
+2025-12-21 01:08:14 - database.delete                - INFO     - 🗑️  删除表: posts
+2025-12-21 01:08:14 - database.delete                - INFO     - 🗑️  删除表: tags
+2025-12-21 01:08:14 - database.delete                - INFO     - 🗑️  删除表: users
+2025-12-21 01:08:14 - database.create                - INFO     - 📦 开始创建数据库表...
+2025-12-21 01:08:14 - database.create                - INFO     - ✅ 表创建成功: users
+2025-12-21 01:08:14 - database.create                - INFO     - ✅ 表创建成功: posts
+2025-12-21 01:08:14 - database.create                - INFO     - ✅ 表创建成功: tags
+2025-12-21 01:08:14 - database.create                - INFO     - ✅ 表创建成功: post_tags
+2025-12-21 01:08:14 - database.create                - INFO     - ✅ 表创建成功: comments
+2025-12-21 01:08:14 - database.create                - INFO     - ✅ 表创建成功: scores
+2025-12-21 01:08:14 - database.create                - INFO     - ✅ 表创建成功: favorites
+2025-12-21 01:08:14 - database.create                - INFO     - 表创建完成: 成功 7个, 失败 0个
+2025-12-21 01:08:14 - database.update                - INFO     - 🔄 数据库表已重置
+2025-12-21 01:08:14 - database.create                - INFO     - 开始初始化默认数据...
+2025-12-21 01:08:15 - database.create                - INFO     - ✅ 用户数据初始化完成
+2025-12-21 01:08:15 - database.create                - INFO     - ✅ 初始化 10 个常用标签
+2025-12-21 01:08:15 - database.create                - INFO     - ✅ 示例帖子初始化完成
+2025-12-21 01:08:15 - tornado_bbs.app                - INFO     - ✅ 数据库初始化完成
+2025-12-21 01:08:15 - tornado_bbs.app                - INFO     - 正在测试数据库...
+2025-12-21 01:08:20 - tornado.access                 - INFO     - 200 GET / (::1) 10.62ms
+2025-12-21 01:08:20 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__8cc261e6_acd6_443a_9a7b_f071667029e3__0 (::1) 2.34ms
+2025-12-21 01:08:20 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__3ab48849_1b33_4f16_ad53_eef5079c36db__1 (::1) 0.82ms
+2025-12-21 01:08:23 - tornado.access                 - INFO     - 200 GET /login (::1) 4.62ms
+2025-12-21 01:08:23 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__145c8069_ebf4_4c27_a0d9_f7f996d748ac__0 (::1) 1.85ms
+2025-12-21 01:08:23 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__ea8cd7e0_3698_4852_9307_b62625200e3e__1 (::1) 0.66ms
+2025-12-21 01:08:29 - tornado.access                 - INFO     - 302 POST /login (::1) 231.09ms
+2025-12-21 01:08:29 - tornado.access                 - INFO     - 200 GET / (::1) 15.62ms
+2025-12-21 01:08:29 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__e8b069e2_ea97_4967_a38d_41e81702892d__0 (::1) 2.13ms
+2025-12-21 01:08:29 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__b35a7318_b404_4a2f_a9e3_146c4c4b140b__1 (::1) 1.03ms
+2025-12-21 01:08:31 - tornado.access                 - INFO     - 200 GET /post/create (::1) 8.86ms
+2025-12-21 01:08:31 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__44748619_9aa3_49db_87e0_10cd6119878f__0 (::1) 3.22ms
+2025-12-21 01:08:31 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__383fe55e_1934_4231_9a6b_2d6e9f6c7432__1 (::1) 0.88ms
+2025-12-21 01:08:41 - tornado.access                 - INFO     - 302 POST /post/create (::1) 13.71ms
+2025-12-21 01:08:41 - tornado.access                 - INFO     - 200 GET /user (::1) 23.34ms
+2025-12-21 01:08:41 - tornado.access                 - WARNING  - 404 GET /static/avatars/admin.png (::1) 3.07ms
+2025-12-21 01:08:41 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__28ee7008_91c6_48de_b1ce_0dff600c83fa__0 (::1) 1.38ms
+2025-12-21 01:08:41 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__4e9e2adc_06ed_4638_b6ad_1890453e2477__1 (::1) 0.70ms
+2025-12-21 01:08:44 - tornado.access                 - INFO     - 200 GET / (::1) 28.17ms
+2025-12-21 01:08:44 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__0c536e25_1591_4eca_a1ee_77e46acea41e__0 (::1) 3.55ms
+2025-12-21 01:08:44 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__672d1224_9d77_4f50_bdaf_58ddd5f513bb__1 (::1) 0.77ms
+2025-12-21 01:08:48 - tornado.access                 - INFO     - 200 GET /post/4 (::1) 8.17ms
+2025-12-21 01:08:48 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__208b4d58_eefd_48c1_bd11_fdd57ad26a23__0 (::1) 5.68ms
+2025-12-21 01:08:48 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__c6641a96_3de4_46a9_95e8_1f596ace61fe__1 (::1) 2.59ms
+2025-12-21 01:08:53 - tornado.access                 - INFO     - 304 GET / (::1) 18.21ms
+2025-12-21 01:08:53 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__bded8fde_17cb_492d_8da1_8dc9def2fed3__0 (::1) 3.19ms
+2025-12-21 01:08:53 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__6c103683_71f1_4fd8_875d_af0024800037__1 (::1) 0.75ms
+2025-12-21 01:08:56 - tornado.access                 - INFO     - 304 GET /post/4 (::1) 9.10ms
+2025-12-21 01:08:56 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__f380fa28_d5cb_46c2_b337_16b74ac36236__0 (::1) 3.45ms
+2025-12-21 01:08:56 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__198c2adf_5007_4101_aa01_25e0516de0d5__1 (::1) 0.96ms
+2025-12-21 01:09:00 - tornado.access                 - INFO     - 304 GET / (::1) 27.69ms
+2025-12-21 01:09:00 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__3fdf8ef8_14ba_433b_acbd_68162c0369c1__0 (::1) 2.77ms
+2025-12-21 01:09:00 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__89bfffa7_6e7d_433a_8217_93d58a3d0b2f__1 (::1) 0.98ms
+2025-12-21 01:12:45 - tornado.general                - INFO     - C:\data\Tornado_bbs\database\migration.py modified; restarting server
+2025-12-21 01:12:45 - tornado_bbs.app                - INFO     - 正在初始化数据库...
+2025-12-21 01:12:45 - tornado_bbs.database.core      - INFO     - ✅ 数据库已存在，成功连接到: localhost:3306/tornado_bbs
+2025-12-21 01:12:45 - database.delete                - WARNING  - ⚠️  正在删除所有表...
+2025-12-21 01:12:45 - database.delete                - INFO     - 🗑️  删除表: favorites
+2025-12-21 01:12:45 - database.delete                - INFO     - 🗑️  删除表: scores
+2025-12-21 01:12:45 - database.delete                - INFO     - 🗑️  删除表: comments
+2025-12-21 01:12:45 - database.delete                - INFO     - 🗑️  删除表: post_tags
+2025-12-21 01:12:45 - database.delete                - INFO     - 🗑️  删除表: posts
+2025-12-21 01:12:45 - database.delete                - INFO     - 🗑️  删除表: tags
+2025-12-21 01:12:45 - database.delete                - INFO     - 🗑️  删除表: users
+2025-12-21 01:12:45 - database.create                - INFO     - 📦 开始创建数据库表...
+2025-12-21 01:12:45 - database.create                - INFO     - ✅ 表创建成功: users
+2025-12-21 01:12:46 - database.create                - INFO     - ✅ 表创建成功: posts
+2025-12-21 01:12:46 - database.create                - INFO     - ✅ 表创建成功: tags
+2025-12-21 01:12:46 - database.create                - INFO     - ✅ 表创建成功: post_tags
+2025-12-21 01:12:46 - database.create                - INFO     - ✅ 表创建成功: comments
+2025-12-21 01:12:46 - database.create                - INFO     - ✅ 表创建成功: scores
+2025-12-21 01:12:46 - database.create                - INFO     - ✅ 表创建成功: favorites
+2025-12-21 01:12:46 - database.create                - INFO     - 表创建完成: 成功 7个, 失败 0个
+2025-12-21 01:12:46 - database.update                - INFO     - 🔄 数据库表已重置
+2025-12-21 01:12:46 - database.create                - INFO     - 开始初始化默认数据...
+2025-12-21 01:12:46 - database.create                - INFO     - ✅ 用户数据初始化完成
+2025-12-21 01:12:46 - database.create                - INFO     - ✅ 初始化 10 个常用标签
+2025-12-21 01:12:46 - database.create                - INFO     - ✅ 示例帖子初始化完成
+2025-12-21 01:12:46 - tornado_bbs.app                - INFO     - ✅ 数据库初始化完成
+2025-12-21 01:12:46 - tornado_bbs.app                - INFO     - 正在测试数据库...
+2025-12-21 01:13:35 - tornado.general                - INFO     - C:\data\Tornado_bbs\database\migration.py modified; restarting server
+2025-12-21 01:13:35 - tornado_bbs.app                - INFO     - 正在初始化数据库...
+2025-12-21 01:13:35 - tornado_bbs.database.core      - INFO     - ✅ 数据库已存在，成功连接到: localhost:3306/tornado_bbs
+2025-12-21 01:13:35 - database.delete                - WARNING  - ⚠️  正在删除所有表...
+2025-12-21 01:13:35 - database.delete                - INFO     - 🗑️  删除表: favorites
+2025-12-21 01:13:35 - database.delete                - INFO     - 🗑️  删除表: scores
+2025-12-21 01:13:35 - database.delete                - INFO     - 🗑️  删除表: comments
+2025-12-21 01:13:35 - database.delete                - INFO     - 🗑️  删除表: post_tags
+2025-12-21 01:13:35 - database.delete                - INFO     - 🗑️  删除表: posts
+2025-12-21 01:13:35 - database.delete                - INFO     - 🗑️  删除表: tags
+2025-12-21 01:13:35 - database.delete                - INFO     - 🗑️  删除表: users
+2025-12-21 01:13:35 - database.create                - INFO     - 📦 开始创建数据库表...
+2025-12-21 01:13:35 - database.create                - INFO     - ✅ 表创建成功: users
+2025-12-21 01:13:35 - database.create                - INFO     - ✅ 表创建成功: posts
+2025-12-21 01:13:35 - database.create                - INFO     - ✅ 表创建成功: tags
+2025-12-21 01:13:35 - database.create                - INFO     - ✅ 表创建成功: post_tags
+2025-12-21 01:13:35 - database.create                - INFO     - ✅ 表创建成功: comments
+2025-12-21 01:13:35 - database.create                - INFO     - ✅ 表创建成功: scores
+2025-12-21 01:13:35 - database.create                - INFO     - ✅ 表创建成功: favorites
+2025-12-21 01:13:35 - database.create                - INFO     - 表创建完成: 成功 7个, 失败 0个
+2025-12-21 01:13:35 - database.update                - INFO     - 🔄 数据库表已重置
+2025-12-21 01:13:35 - database.create                - INFO     - 开始初始化默认数据...
+2025-12-21 01:13:36 - database.create                - INFO     - ✅ 用户数据初始化完成
+2025-12-21 01:13:36 - database.create                - INFO     - ✅ 初始化 10 个常用标签
+2025-12-21 01:13:36 - database.create                - INFO     - ✅ 示例帖子初始化完成
+2025-12-21 01:13:36 - tornado_bbs.app                - INFO     - ✅ 数据库初始化完成
+2025-12-21 01:13:36 - tornado_bbs.app                - INFO     - 正在测试数据库...
+2025-12-21 11:49:28 - tornado_bbs.app                - INFO     - 正在初始化数据库...
+2025-12-21 11:49:28 - tornado_bbs.database.core      - INFO     - ✅ 数据库已存在，成功连接到: localhost:3306/tornado_bbs
+2025-12-21 11:49:28 - tornado_bbs.database.core      - ERROR    - FAIL: 数据库连接失败: cannot import name 'DatabaseMigration' from 'database.migration' (C:\data\Tornado_bbs\database\migration.py)
+2025-12-21 11:49:28 - tornado_bbs.app                - ERROR    - 应用初始化失败: 'NoneType' object has no attribute 'reset_tables'
+2025-12-21 11:49:28 - tornado_bbs.app                - INFO     - 正在关闭数据库连接...
+2025-12-21 11:49:28 - tornado_bbs.database.core      - INFO     - PASS: 数据库连接已关闭
+2025-12-21 11:49:28 - tornado_bbs.app                - INFO     - 数据库连接已关闭
+2025-12-21 11:50:59 - tornado_bbs.app                - INFO     - 正在初始化数据库...
+2025-12-21 11:50:59 - tornado_bbs.database.core      - INFO     - ✅ 数据库已存在，成功连接到: localhost:3306/tornado_bbs
+2025-12-21 11:50:59 - tornado_bbs.database.core      - ERROR    - FAIL: 数据库连接失败: cannot import name 'DatabaseMigration' from 'database.migration' (C:\data\Tornado_bbs\database\migration.py)
+2025-12-21 11:50:59 - tornado_bbs.app                - ERROR    - 应用初始化失败: 'NoneType' object has no attribute 'reset_all_tables'
+2025-12-21 11:50:59 - tornado_bbs.app                - INFO     - 正在关闭数据库连接...
+2025-12-21 11:50:59 - tornado_bbs.database.core      - INFO     - PASS: 数据库连接已关闭
+2025-12-21 11:50:59 - tornado_bbs.app                - INFO     - 数据库连接已关闭
+2025-12-21 11:52:26 - tornado_bbs.app                - INFO     - 正在初始化数据库...
+2025-12-21 11:52:26 - tornado_bbs.database.core      - INFO     - ✅ 数据库已存在，成功连接到: localhost:3306/tornado_bbs
+2025-12-21 11:52:26 - tornado_bbs.database.core      - ERROR    - FAIL: 数据库连接失败: cannot import name 'DatabaseMigration' from 'database.migration' (C:\data\Tornado_bbs\database\migration.py)
+2025-12-21 11:52:26 - database.delete                - WARNING  - ⚠️  正在删除所有表...
+2025-12-21 11:52:26 - database.delete                - INFO     - 🗑️  删除表: favorites
+2025-12-21 11:52:26 - database.delete                - INFO     - 🗑️  删除表: scores
+2025-12-21 11:52:26 - database.delete                - INFO     - 🗑️  删除表: comments
+2025-12-21 11:52:26 - database.delete                - INFO     - 🗑️  删除表: post_tags
+2025-12-21 11:52:26 - database.delete                - INFO     - 🗑️  删除表: posts
+2025-12-21 11:52:26 - database.delete                - INFO     - 🗑️  删除表: tags
+2025-12-21 11:52:26 - database.delete                - INFO     - 🗑️  删除表: users
+2025-12-21 11:52:26 - database.create                - INFO     - 📦 开始创建数据库表...
+2025-12-21 11:52:26 - database.create                - INFO     - ✅ 表创建成功: users
+2025-12-21 11:52:26 - database.create                - INFO     - ✅ 表创建成功: posts
+2025-12-21 11:52:26 - database.create                - INFO     - ✅ 表创建成功: tags
+2025-12-21 11:52:26 - database.create                - INFO     - ✅ 表创建成功: post_tags
+2025-12-21 11:52:26 - database.create                - INFO     - ✅ 表创建成功: comments
+2025-12-21 11:52:26 - database.create                - INFO     - ✅ 表创建成功: scores
+2025-12-21 11:52:26 - database.create                - INFO     - ✅ 表创建成功: favorites
+2025-12-21 11:52:26 - database.create                - INFO     - 表创建完成: 成功 7个, 失败 0个
+2025-12-21 11:52:26 - database.update                - INFO     - 🔄 数据库表已重置
+2025-12-21 11:52:26 - tornado_bbs.app                - ERROR    - 应用初始化失败: 'NoneType' object has no attribute 'init_default_data'
+2025-12-21 11:52:26 - tornado_bbs.app                - INFO     - 正在关闭数据库连接...
+2025-12-21 11:52:26 - tornado_bbs.database.core      - INFO     - PASS: 数据库连接已关闭
+2025-12-21 11:52:26 - tornado_bbs.app                - INFO     - 数据库连接已关闭
+2025-12-21 11:52:48 - tornado_bbs.app                - INFO     - 正在初始化数据库...
+2025-12-21 11:52:48 - tornado_bbs.database.core      - INFO     - ✅ 数据库已存在，成功连接到: localhost:3306/tornado_bbs
+2025-12-21 11:52:48 - tornado_bbs.database.core      - ERROR    - FAIL: 数据库连接失败: cannot import name 'DatabaseMigration' from 'database.migration' (C:\data\Tornado_bbs\database\migration.py)
+2025-12-21 11:52:48 - database.delete                - WARNING  - ⚠️  正在删除所有表...
+2025-12-21 11:52:48 - database.delete                - INFO     - 🗑️  删除表: favorites
+2025-12-21 11:52:48 - database.delete                - INFO     - 🗑️  删除表: scores
+2025-12-21 11:52:48 - database.delete                - INFO     - 🗑️  删除表: comments
+2025-12-21 11:52:48 - database.delete                - INFO     - 🗑️  删除表: post_tags
+2025-12-21 11:52:48 - database.delete                - INFO     - 🗑️  删除表: posts
+2025-12-21 11:52:48 - database.delete                - INFO     - 🗑️  删除表: tags
+2025-12-21 11:52:48 - database.delete                - INFO     - 🗑️  删除表: users
+2025-12-21 11:52:48 - database.create                - INFO     - 📦 开始创建数据库表...
+2025-12-21 11:52:48 - database.create                - INFO     - ✅ 表创建成功: users
+2025-12-21 11:52:48 - database.create                - INFO     - ✅ 表创建成功: posts
+2025-12-21 11:52:48 - database.create                - INFO     - ✅ 表创建成功: tags
+2025-12-21 11:52:48 - database.create                - INFO     - ✅ 表创建成功: post_tags
+2025-12-21 11:52:48 - database.create                - INFO     - ✅ 表创建成功: comments
+2025-12-21 11:52:48 - database.create                - INFO     - ✅ 表创建成功: scores
+2025-12-21 11:52:48 - database.create                - INFO     - ✅ 表创建成功: favorites
+2025-12-21 11:52:48 - database.create                - INFO     - 表创建完成: 成功 7个, 失败 0个
+2025-12-21 11:52:48 - database.update                - INFO     - 🔄 数据库表已重置
+2025-12-21 11:52:48 - database.create                - INFO     - 开始初始化默认数据...
+2025-12-21 11:52:49 - database.create                - INFO     - ✅ 用户数据初始化完成
+2025-12-21 11:52:49 - database.create                - INFO     - ✅ 初始化 10 个常用标签
+2025-12-21 11:52:49 - database.create                - INFO     - ✅ 示例帖子初始化完成
+2025-12-21 11:52:49 - tornado_bbs.app                - INFO     - ✅ 数据库初始化完成
+2025-12-21 11:52:49 - tornado_bbs.app                - INFO     - 正在测试数据库...
+2025-12-21 11:52:50 - tornado.application            - ERROR    - Uncaught exception GET / (::1)
+HTTPServerRequest(protocol='http', host='localhost:8888', method='GET', uri='/', version='HTTP/1.1', remote_ip='::1')
+Traceback (most recent call last):
+  File "C:\data\Tornado_bbs\.venv\Lib\site-packages\tornado\web.py", line 1859, in _execute
+    result = await result
+             ^^^^^^^^^^^^
+  File "C:\data\Tornado_bbs\handlers\index.py", line 15, in get
+    posts_result = await PostService.get_posts_with_pagination(page=page, page_size=10)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\data\Tornado_bbs\services\post_service.py", line 15, in get_posts_with_pagination
+    posts_data = await db.query.get_posts(page=page, page_size=page_size)
+                       ^^^^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'get_posts'
+2025-12-21 11:52:50 - tornado.access                 - ERROR    - 500 GET / (::1) 17.16ms
+2025-12-21 11:52:50 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__4661c3f1_c0b8_4745_a253_2cb3733ecae1__0 (::1) 0.98ms
+2025-12-21 11:52:50 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__97e603c6_edad_4e0d_abbb_fcc429f10c44__1 (::1) 0.52ms
+2025-12-21 11:52:51 - tornado.access                 - WARNING  - 404 GET /favicon.ico (::1) 0.67ms
+2025-12-21 11:54:13 - tornado.general                - INFO     - C:\data\Tornado_bbs\database\__init__.py modified; restarting server
+2025-12-21 11:54:13 - tornado_bbs.app                - INFO     - 正在初始化数据库...
+2025-12-21 11:54:13 - tornado_bbs.database.core      - INFO     - ✅ 数据库已存在，成功连接到: localhost:3306/tornado_bbs
+2025-12-21 11:54:13 - tornado_bbs.database.core      - ERROR    - FAIL: 数据库连接失败: cannot import name 'DatabaseMigration' from 'database.migration' (C:\data\Tornado_bbs\database\migration.py)
+2025-12-21 11:54:13 - tornado_bbs.app                - ERROR    - 应用初始化失败: 数据库连接失败
+2025-12-21 11:54:13 - tornado_bbs.app                - INFO     - 正在关闭数据库连接...
+2025-12-21 11:54:13 - tornado_bbs.database.core      - INFO     - PASS: 数据库连接已关闭
+2025-12-21 11:54:13 - tornado_bbs.app                - INFO     - 数据库连接已关闭
+2025-12-21 11:55:09 - tornado_bbs.app                - INFO     - 正在初始化数据库...
+2025-12-21 11:55:09 - tornado_bbs.database.core      - INFO     - ✅ 数据库已存在，成功连接到: localhost:3306/tornado_bbs
+2025-12-21 11:55:09 - tornado_bbs.database.core      - ERROR    - FAIL: 数据库连接失败: cannot import name 'DatabaseMigration' from 'database.migration' (C:\data\Tornado_bbs\database\migration.py)
+2025-12-21 11:55:09 - database.delete                - WARNING  - ⚠️  正在删除所有表...
+2025-12-21 11:55:09 - database.delete                - INFO     - 🗑️  删除表: favorites
+2025-12-21 11:55:09 - database.delete                - INFO     - 🗑️  删除表: scores
+2025-12-21 11:55:09 - database.delete                - INFO     - 🗑️  删除表: comments
+2025-12-21 11:55:09 - database.delete                - INFO     - 🗑️  删除表: post_tags
+2025-12-21 11:55:09 - database.delete                - INFO     - 🗑️  删除表: posts
+2025-12-21 11:55:09 - database.delete                - INFO     - 🗑️  删除表: tags
+2025-12-21 11:55:09 - database.delete                - INFO     - 🗑️  删除表: users
+2025-12-21 11:55:09 - database.create                - INFO     - 📦 开始创建数据库表...
+2025-12-21 11:55:09 - database.create                - INFO     - ✅ 表创建成功: users
+2025-12-21 11:55:09 - database.create                - INFO     - ✅ 表创建成功: posts
+2025-12-21 11:55:09 - database.create                - INFO     - ✅ 表创建成功: tags
+2025-12-21 11:55:09 - database.create                - INFO     - ✅ 表创建成功: post_tags
+2025-12-21 11:55:10 - database.create                - INFO     - ✅ 表创建成功: comments
+2025-12-21 11:55:10 - database.create                - INFO     - ✅ 表创建成功: scores
+2025-12-21 11:55:10 - database.create                - INFO     - ✅ 表创建成功: favorites
+2025-12-21 11:55:10 - database.create                - INFO     - 表创建完成: 成功 7个, 失败 0个
+2025-12-21 11:55:10 - database.update                - INFO     - 🔄 数据库表已重置
+2025-12-21 11:55:10 - database.create                - INFO     - 开始初始化默认数据...
+2025-12-21 11:55:10 - database.create                - INFO     - ✅ 用户数据初始化完成
+2025-12-21 11:55:10 - database.create                - INFO     - ✅ 初始化 10 个常用标签
+2025-12-21 11:55:10 - database.create                - INFO     - ✅ 示例帖子初始化完成
+2025-12-21 11:55:10 - tornado_bbs.app                - INFO     - ✅ 数据库初始化完成
+2025-12-21 11:55:10 - tornado_bbs.app                - INFO     - 正在测试数据库...
+2025-12-21 11:55:13 - tornado.application            - ERROR    - Uncaught exception GET / (::1)
+HTTPServerRequest(protocol='http', host='localhost:8888', method='GET', uri='/', version='HTTP/1.1', remote_ip='::1')
+Traceback (most recent call last):
+  File "C:\python 3.13.2\Lib\site-packages\tornado\web.py", line 1790, in _execute
+    result = await result
+             ^^^^^^^^^^^^
+  File "C:\data\Tornado_bbs\handlers\index.py", line 15, in get
+    posts_result = await PostService.get_posts_with_pagination(page=page, page_size=10)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\data\Tornado_bbs\services\post_service.py", line 15, in get_posts_with_pagination
+    posts_data = await db.query.get_posts(page=page, page_size=page_size)
+                       ^^^^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'get_posts'
+2025-12-21 11:55:13 - tornado.access                 - ERROR    - 500 GET / (::1) 28.77ms
+2025-12-21 11:55:13 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__b078e245_11f2_435b_a9c9_473c830727e4__0 (::1) 1.08ms
+2025-12-21 11:55:13 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__224079af_de71_4bdf_86da_a233673891ec__1 (::1) 0.61ms
+2025-12-21 11:59:35 - tornado.general                - INFO     - C:\data\Tornado_bbs\database\__init__.py modified; restarting server
+2025-12-21 13:12:44 - tornado_bbs.app                - INFO     - 正在初始化数据库...
+2025-12-21 13:12:44 - tornado_bbs.database.core      - INFO     - ✅ 数据库已存在，成功连接到: localhost:3306/tornado_bbs
+2025-12-21 13:12:44 - database.delete                - WARNING  - ⚠️  正在删除所有表...
+2025-12-21 13:12:44 - database.delete                - INFO     - 🗑️  删除表: favorites
+2025-12-21 13:12:44 - database.delete                - INFO     - 🗑️  删除表: scores
+2025-12-21 13:12:44 - database.delete                - INFO     - 🗑️  删除表: comments
+2025-12-21 13:12:44 - database.delete                - INFO     - 🗑️  删除表: post_tags
+2025-12-21 13:12:44 - database.delete                - INFO     - 🗑️  删除表: posts
+2025-12-21 13:12:44 - database.delete                - INFO     - 🗑️  删除表: tags
+2025-12-21 13:12:44 - database.delete                - INFO     - 🗑️  删除表: users
+2025-12-21 13:12:44 - database.create                - INFO     - 📦 开始创建数据库表...
+2025-12-21 13:12:44 - database.create                - INFO     - ✅ 表创建成功: users
+2025-12-21 13:12:44 - database.create                - INFO     - ✅ 表创建成功: posts
+2025-12-21 13:12:44 - database.create                - INFO     - ✅ 表创建成功: tags
+2025-12-21 13:12:44 - database.create                - INFO     - ✅ 表创建成功: post_tags
+2025-12-21 13:12:44 - database.create                - INFO     - ✅ 表创建成功: comments
+2025-12-21 13:12:44 - database.create                - INFO     - ✅ 表创建成功: scores
+2025-12-21 13:12:44 - database.create                - INFO     - ✅ 表创建成功: favorites
+2025-12-21 13:12:44 - database.create                - INFO     - 表创建完成: 成功 7个, 失败 0个
+2025-12-21 13:12:44 - database.update                - INFO     - 🔄 数据库表已重置
+2025-12-21 13:12:44 - database.create                - INFO     - 开始初始化默认数据...
+2025-12-21 13:12:44 - database.create                - INFO     - ✅ 用户数据初始化完成
+2025-12-21 13:12:44 - database.create                - INFO     - ✅ 初始化 10 个常用标签
+2025-12-21 13:12:44 - database.create                - INFO     - ✅ 示例帖子初始化完成
+2025-12-21 13:12:44 - tornado_bbs.app                - INFO     - ✅ 数据库初始化完成
+2025-12-21 13:12:44 - tornado_bbs.app                - INFO     - 正在测试数据库...
+2025-12-21 13:13:14 - tornado_bbs.app                - INFO     - 正在关闭数据库连接...
+2025-12-21 13:13:14 - tornado_bbs.database.core      - INFO     - PASS: 数据库连接已关闭
+2025-12-21 13:13:14 - tornado_bbs.app                - INFO     - 数据库连接已关闭
+2025-12-21 13:13:18 - tornado_bbs.app                - INFO     - 正在初始化数据库...
+2025-12-21 13:13:18 - tornado_bbs.database.core      - INFO     - ✅ 数据库已存在，成功连接到: localhost:3306/tornado_bbs
+2025-12-21 13:13:18 - database.delete                - WARNING  - ⚠️  正在删除所有表...
+2025-12-21 13:13:18 - database.delete                - INFO     - 🗑️  删除表: favorites
+2025-12-21 13:13:18 - database.delete                - INFO     - 🗑️  删除表: scores
+2025-12-21 13:13:18 - database.delete                - INFO     - 🗑️  删除表: comments
+2025-12-21 13:13:19 - database.delete                - INFO     - 🗑️  删除表: post_tags
+2025-12-21 13:13:19 - database.delete                - INFO     - 🗑️  删除表: posts
+2025-12-21 13:13:19 - database.delete                - INFO     - 🗑️  删除表: tags
+2025-12-21 13:13:19 - database.delete                - INFO     - 🗑️  删除表: users
+2025-12-21 13:13:19 - database.create                - INFO     - 📦 开始创建数据库表...
+2025-12-21 13:13:19 - database.create                - INFO     - ✅ 表创建成功: users
+2025-12-21 13:13:19 - database.create                - INFO     - ✅ 表创建成功: posts
+2025-12-21 13:13:19 - database.create                - INFO     - ✅ 表创建成功: tags
+2025-12-21 13:13:19 - database.create                - INFO     - ✅ 表创建成功: post_tags
+2025-12-21 13:13:19 - database.create                - INFO     - ✅ 表创建成功: comments
+2025-12-21 13:13:19 - database.create                - INFO     - ✅ 表创建成功: scores
+2025-12-21 13:13:19 - database.create                - INFO     - ✅ 表创建成功: favorites
+2025-12-21 13:13:19 - database.create                - INFO     - 表创建完成: 成功 7个, 失败 0个
+2025-12-21 13:13:19 - database.update                - INFO     - 🔄 数据库表已重置
+2025-12-21 13:13:19 - database.create                - INFO     - 开始初始化默认数据...
+2025-12-21 13:13:19 - database.create                - INFO     - ✅ 用户数据初始化完成
+2025-12-21 13:13:19 - database.create                - INFO     - ✅ 初始化 10 个常用标签
+2025-12-21 13:13:19 - database.create                - INFO     - ✅ 示例帖子初始化完成
+2025-12-21 13:13:19 - tornado_bbs.app                - INFO     - ✅ 数据库初始化完成
+2025-12-21 13:13:19 - tornado_bbs.app                - INFO     - 正在测试数据库...
+2025-12-21 13:13:21 - tornado.access                 - INFO     - 200 GET / (::1) 13.38ms
+2025-12-21 13:13:21 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__56cd95bc_9571_46d7_938b_22c98b09175b__0 (::1) 2.70ms
+2025-12-21 13:13:21 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__7795e211_50c8_4c8b_a854_4953fc30b129__1 (::1) 0.79ms
+2025-12-21 13:13:23 - tornado.access                 - INFO     - 200 GET /post/create (::1) 5.94ms
+2025-12-21 13:13:23 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__eda94891_8863_47b2_9a9e_a29bf2fb8aa8__0 (::1) 1.09ms
+2025-12-21 13:13:23 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__5ec0ce20_2feb_458a_ab1d_d150c2fae948__1 (::1) 0.48ms
+2025-12-21 13:13:47 - tornado.general                - INFO     - C:\data\Tornado_bbs\app.py modified; restarting server
+2025-12-21 13:13:47 - tornado_bbs.app                - INFO     - 跳过数据库初始化，直接连接...
+2025-12-21 13:13:47 - tornado_bbs.database.core      - INFO     - ✅ 数据库已存在，成功连接到: localhost:3306/tornado_bbs
+2025-12-21 13:13:47 - tornado_bbs.app                - INFO     - 正在测试数据库...
+2025-12-21 13:13:53 - tornado.access                 - INFO     - 200 GET /user (::1) 24.17ms
+2025-12-21 13:13:53 - tornado.access                 - WARNING  - 404 GET /static/avatars/admin.png (::1) 5.29ms
+2025-12-21 13:13:53 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__dde4d1ad_217b_41b2_bdb8_ae54d60981d9__0 (::1) 1.35ms
+2025-12-21 13:13:54 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__4bf204ac_c901_45db_b625_42e3e06c3f44__1 (::1) 1.68ms
+2025-12-21 13:13:56 - tornado.access                 - INFO     - 302 GET /logout (::1) 1.60ms
+2025-12-21 13:13:56 - tornado.access                 - INFO     - 200 GET /login (::1) 8.59ms
+2025-12-21 13:13:56 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__4691702b_545e_4ac8_8f2c_df9c3caf934f__0 (::1) 1.58ms
+2025-12-21 13:13:56 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__7e909fb2_06fb_4986_af17_c9e9c6728975__1 (::1) 0.82ms
+2025-12-21 13:14:03 - tornado.access                 - INFO     - 302 POST /login (::1) 233.34ms
+2025-12-21 13:14:03 - tornado.access                 - INFO     - 304 GET / (::1) 16.96ms
+2025-12-21 13:14:03 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__c4f54c79_ed67_4eff_8806_e71de0609264__0 (::1) 5.42ms
+2025-12-21 13:14:03 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__fc9362d6_b8d0_4f06_9cb1_b45eb1838f98__1 (::1) 1.09ms
+2025-12-21 13:14:04 - tornado.access                 - INFO     - 200 GET /post/create (::1) 12.68ms
+2025-12-21 13:14:04 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__55eb4315_ee67_42dd_83c8_f9d4c3423fb4__0 (::1) 4.14ms
+2025-12-21 13:14:04 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__11034eaf_e583_4dae_ad7a_9a32ecc14b59__1 (::1) 2.37ms
+2025-12-21 13:14:09 - tornado.access                 - INFO     - 200 POST /post/create (::1) 10.87ms
+2025-12-21 13:14:09 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__88c7e26f_6d7d_4ee1_b28e_0b8f5baf50fc__0 (::1) 3.44ms
+2025-12-21 13:14:09 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__c656e316_4cc8_4045_b9a8_59965801eea6__1 (::1) 1.23ms
+2025-12-21 13:14:13 - tornado.access                 - INFO     - 302 POST /post/create (::1) 9.72ms
+2025-12-21 13:14:13 - tornado.access                 - INFO     - 200 GET /user (::1) 24.73ms
+2025-12-21 13:14:13 - tornado.access                 - WARNING  - 404 GET /static/avatars/admin.png (::1) 4.38ms
+2025-12-21 13:14:14 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__e1dd28e5_978b_4b87_84fb_fac88d90bd62__0 (::1) 1.13ms
+2025-12-21 13:14:14 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__88e56809_83bc_4644_9026_784068d27ead__1 (::1) 0.96ms
+2025-12-21 13:14:17 - tornado.access                 - INFO     - 200 GET / (::1) 18.70ms
+2025-12-21 13:14:17 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__7bac07c1_1b92_471c_bcbf_7443fba349e3__0 (::1) 2.98ms
+2025-12-21 13:14:17 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__c4ff5193_ccd8_42e6_a1cd_6ee254504ce9__1 (::1) 1.48ms
+2025-12-21 13:14:20 - tornado.access                 - INFO     - 200 GET /post/create (::1) 7.90ms
+2025-12-21 13:14:21 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__8617ff71_be06_416c_9562_7087a09760aa__0 (::1) 1.77ms
+2025-12-21 13:14:21 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__e73ee732_490a_41fd_ba5c_d35d2c1a412c__1 (::1) 0.67ms
+2025-12-21 13:14:22 - tornado.access                 - INFO     - 304 GET /user (::1) 37.16ms
+2025-12-21 13:14:22 - tornado.access                 - WARNING  - 404 GET /static/avatars/admin.png (::1) 4.35ms
+2025-12-21 13:14:22 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__994751c8_4ce8_4d84_a1da_c8935c44b3ae__0 (::1) 2.53ms
+2025-12-21 13:14:22 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__2d3510f1_752e_4428_ac8e_73d42dc5f29f__1 (::1) 1.42ms
+2025-12-21 13:14:22 - tornado.access                 - INFO     - 304 GET /user/profile (::1) 30.00ms
+2025-12-21 13:14:22 - tornado.access                 - WARNING  - 404 GET /static/avatars/admin.png (::1) 5.36ms
+2025-12-21 13:14:22 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__50d03ad3_7d72_431b_a66c_f6789b281f29__0 (::1) 1.12ms
+2025-12-21 13:14:22 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__0e6e8b45_9dae_4307_9000_e32cabfbbbb3__1 (::1) 0.85ms
+2025-12-21 13:14:23 - tornado.access                 - INFO     - 304 GET /user (::1) 20.84ms
+2025-12-21 13:14:23 - tornado.access                 - WARNING  - 404 GET /static/avatars/admin.png (::1) 2.82ms
+2025-12-21 13:14:23 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__b670f5b0_5577_45e2_a95d_17da6b25747e__0 (::1) 0.88ms
+2025-12-21 13:14:23 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__7e2b1f6e_4eb5_4ab2_8a83_3182883b4661__1 (::1) 0.80ms
+2025-12-21 13:14:26 - tornado.access                 - INFO     - 302 GET /post/delete/4 (::1) 10.77ms
+2025-12-21 13:14:26 - tornado.access                 - INFO     - 200 GET /user (::1) 27.50ms
+2025-12-21 13:14:26 - tornado.access                 - WARNING  - 404 GET /static/avatars/admin.png (::1) 3.05ms
+2025-12-21 13:14:26 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__706f09a8_7bef_4833_8022_20195e6dae33__0 (::1) 2.18ms
+2025-12-21 13:14:26 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__bb9a26f3_368f_4415_bbed_070696ee6bf9__1 (::1) 1.28ms
+2025-12-21 13:14:28 - tornado.access                 - INFO     - 200 GET / (::1) 29.81ms
+2025-12-21 13:14:28 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__5950dc16_9af5_4043_a559_cf02504d9a2d__0 (::1) 3.90ms
+2025-12-21 13:14:28 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__6889be47_a58a_428b_a987_de623200f2c0__1 (::1) 1.71ms
+2025-12-21 13:14:30 - tornado.access                 - INFO     - 304 GET /user (::1) 17.02ms
+2025-12-21 13:14:30 - tornado.access                 - WARNING  - 404 GET /static/avatars/admin.png (::1) 1.95ms
+2025-12-21 13:14:30 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__c1f7a61c_301b_4cbd_a353_f3af73207c21__0 (::1) 1.51ms
+2025-12-21 13:14:30 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__dc8cfafb_1b70_4736_9038_10c9ea2e5b34__1 (::1) 1.31ms
+2025-12-21 13:14:31 - tornado.access                 - INFO     - 200 GET /post/edit/1 (::1) 20.11ms
+2025-12-21 13:14:31 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__612353a6_4fff_40c3_baec_ad058f7b5741__0 (::1) 3.55ms
+2025-12-21 13:14:31 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__1a32fd88_8465_474b_8eae_f4ca5a52ef7e__1 (::1) 2.89ms
+2025-12-21 13:14:36 - tornado.access                 - INFO     - 302 POST /post/edit/1 (::1) 25.07ms
+2025-12-21 13:14:36 - tornado.access                 - INFO     - 200 GET /user (::1) 21.85ms
+2025-12-21 13:14:36 - tornado.access                 - WARNING  - 404 GET /static/avatars/admin.png (::1) 4.70ms
+2025-12-21 13:14:36 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__aa1e266d_6d29_4c95_8f13_86b270e537c4__0 (::1) 1.82ms
+2025-12-21 13:14:36 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__12970ffc_3079_423f_bb89_22f66cc1ced7__1 (::1) 1.55ms
+2025-12-21 13:14:37 - tornado.access                 - INFO     - 200 GET / (::1) 32.59ms
+2025-12-21 13:14:37 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__dbfded92_8546_4507_b768_c936eefd957a__0 (::1) 1.68ms
+2025-12-21 13:14:37 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__bddc4493_6163_47f2_9cf0_d62d4752ebe1__1 (::1) 0.77ms
+2025-12-21 13:14:39 - tornado.access                 - INFO     - 200 GET /post/create (::1) 11.38ms
+2025-12-21 13:14:40 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__5d9d83f8_e18a_4671_b0e4_4d79f570ab1f__0 (::1) 2.14ms
+2025-12-21 13:14:40 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__407a7573_1668_400c_9180_0efceb2fe90a__1 (::1) 1.48ms
+2025-12-21 13:14:40 - tornado.access                 - INFO     - 304 GET /user (::1) 34.55ms
+2025-12-21 13:14:40 - tornado.access                 - WARNING  - 404 GET /static/avatars/admin.png (::1) 2.82ms
+2025-12-21 13:14:40 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__2ec9d513_0bad_452e_9fa6_19e9b990cc1c__0 (::1) 1.50ms
+2025-12-21 13:14:40 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__ba1c6e0d_d528_4b4f_9318_d0aabe0a939c__1 (::1) 1.53ms
+2025-12-21 13:14:43 - tornado.access                 - INFO     - 200 GET /user/comments (::1) 36.00ms
+2025-12-21 13:14:43 - tornado.access                 - WARNING  - 404 GET /static/avatars/admin.png (::1) 4.46ms
+2025-12-21 13:14:43 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__372a38a8_9169_41ee_9c55_60e4fbded62f__0 (::1) 1.61ms
+2025-12-21 13:14:43 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__44696e3d_5920_441e_b17b_a03cd1166387__1 (::1) 1.04ms
+2025-12-21 13:14:45 - tornado.access                 - INFO     - 304 GET /user (::1) 63.73ms
+2025-12-21 13:14:45 - tornado.access                 - WARNING  - 404 GET /static/avatars/admin.png (::1) 8.55ms
+2025-12-21 13:14:45 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__d3a714de_e076_4d46_a727_6163a9bd0981__0 (::1) 2.89ms
+2025-12-21 13:14:45 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__d37a1e54_df1b_4589_a73a_597f0a9c7baa__1 (::1) 2.29ms
+2025-12-21 13:15:49 - tornado.general                - INFO     - C:\data\Tornado_bbs\database\services.py modified; restarting server
+2025-12-21 13:15:49 - tornado_bbs.app                - INFO     - 跳过数据库初始化，直接连接...
+2025-12-21 13:15:49 - tornado_bbs.database.core      - INFO     - ✅ 数据库已存在，成功连接到: localhost:3306/tornado_bbs
+2025-12-21 13:15:49 - tornado_bbs.app                - INFO     - 正在测试数据库...
+2025-12-21 13:21:13 - tornado.general                - INFO     - C:\data\Tornado_bbs\database\queries.py modified; restarting server
+2025-12-21 13:21:14 - tornado_bbs.app                - INFO     - 跳过数据库初始化，直接连接...
+2025-12-21 13:21:14 - tornado_bbs.database.core      - INFO     - ✅ 数据库已存在，成功连接到: localhost:3306/tornado_bbs
+2025-12-21 13:21:14 - tornado_bbs.database.core      - ERROR    - FAIL: 数据库连接失败: No module named 'database.services'
+2025-12-21 13:21:14 - tornado_bbs.app                - INFO     - 正在测试数据库...
+2025-12-21 13:21:15 - tornado_bbs.app                - INFO     - 跳过数据库初始化，直接连接...
+2025-12-21 13:21:15 - tornado_bbs.database.core      - INFO     - ✅ 数据库已存在，成功连接到: localhost:3306/tornado_bbs
+2025-12-21 13:21:15 - tornado_bbs.database.core      - ERROR    - FAIL: 数据库连接失败: No module named 'database.services'
+2025-12-21 13:21:15 - tornado_bbs.app                - INFO     - 正在测试数据库...
+2025-12-21 13:21:15 - tornado_bbs.app                - ERROR    - 应用初始化失败: [WinError 10048] 通常每个套接字地址(协议/网络地址/端口)只允许使用一次。
+2025-12-21 13:21:15 - tornado_bbs.app                - INFO     - 正在关闭数据库连接...
+2025-12-21 13:21:15 - tornado_bbs.database.core      - INFO     - PASS: 数据库连接已关闭
+2025-12-21 13:21:15 - tornado_bbs.app                - INFO     - 数据库连接已关闭
+2025-12-21 13:21:25 - tornado_bbs.app                - INFO     - 跳过数据库初始化，直接连接...
+2025-12-21 13:21:25 - tornado_bbs.database.core      - INFO     - ✅ 数据库已存在，成功连接到: localhost:3306/tornado_bbs
+2025-12-21 13:21:25 - tornado_bbs.database.core      - ERROR    - FAIL: 数据库连接失败: No module named 'database.services'
+2025-12-21 13:21:25 - tornado_bbs.app                - INFO     - 正在测试数据库...
+2025-12-21 13:21:26 - tornado.application            - ERROR    - Uncaught exception GET / (::1)
+HTTPServerRequest(protocol='http', host='localhost:8888', method='GET', uri='/', version='HTTP/1.1', remote_ip='::1')
+Traceback (most recent call last):
+  File "C:\data\Tornado_bbs\.venv\Lib\site-packages\tornado\web.py", line 1859, in _execute
+    result = await result
+             ^^^^^^^^^^^^
+  File "C:\data\Tornado_bbs\handlers\index.py", line 15, in get
+    posts_result = await PostService.get_posts_with_pagination(page=page, page_size=10)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\data\Tornado_bbs\services\post_service.py", line 15, in get_posts_with_pagination
+    posts_data = await db.query.get_posts(page=page, page_size=page_size)
+                       ^^^^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'get_posts'
+2025-12-21 13:21:26 - tornado.access                 - ERROR    - 500 GET / (::1) 3.17ms
+2025-12-21 13:21:26 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__8ee57072_58f4_4026_9be2_af8fbc181ac2__0 (::1) 1.06ms
+2025-12-21 13:21:26 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__19148e80_f93a_4453_8c0d_9f87a16fc06c__1 (::1) 1.09ms
+2025-12-21 13:21:47 - tornado.application            - ERROR    - Uncaught exception GET / (::1)
+HTTPServerRequest(protocol='http', host='localhost:8888', method='GET', uri='/', version='HTTP/1.1', remote_ip='::1')
+Traceback (most recent call last):
+  File "C:\data\Tornado_bbs\.venv\Lib\site-packages\tornado\web.py", line 1859, in _execute
+    result = await result
+             ^^^^^^^^^^^^
+  File "C:\data\Tornado_bbs\handlers\index.py", line 15, in get
+    posts_result = await PostService.get_posts_with_pagination(page=page, page_size=10)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\data\Tornado_bbs\services\post_service.py", line 15, in get_posts_with_pagination
+    posts_data = await db.query.get_posts(page=page, page_size=page_size)
+                       ^^^^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'get_posts'
+2025-12-21 13:21:47 - tornado.access                 - ERROR    - 500 GET / (::1) 2.39ms
+2025-12-21 13:21:47 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__005e287e_7d80_4213_a757_8e5520b308e0__0 (::1) 1.86ms
+2025-12-21 13:21:47 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__67291b1f_0e11_44fb_bc3d_2ebd5d8d6cbe__1 (::1) 1.15ms
+2025-12-21 13:22:26 - tornado.application            - ERROR    - Uncaught exception GET / (::1)
+HTTPServerRequest(protocol='http', host='localhost:8888', method='GET', uri='/', version='HTTP/1.1', remote_ip='::1')
+Traceback (most recent call last):
+  File "C:\data\Tornado_bbs\.venv\Lib\site-packages\tornado\web.py", line 1859, in _execute
+    result = await result
+             ^^^^^^^^^^^^
+  File "C:\data\Tornado_bbs\handlers\index.py", line 15, in get
+    posts_result = await PostService.get_posts_with_pagination(page=page, page_size=10)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\data\Tornado_bbs\services\post_service.py", line 15, in get_posts_with_pagination
+    posts_data = await db.query.get_posts(page=page, page_size=page_size)
+                       ^^^^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'get_posts'
+2025-12-21 13:22:26 - tornado.access                 - ERROR    - 500 GET / (::1) 1.89ms
+2025-12-21 13:22:26 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__8b839fd5_b0c4_41ea_b14b_8c3ac37a724a__0 (::1) 0.82ms
+2025-12-21 13:22:26 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__9d5d5ded_c51c_4e15_b179_6685a50c5d7b__1 (::1) 0.87ms
+2025-12-21 13:22:28 - tornado.application            - ERROR    - Uncaught exception GET / (::1)
+HTTPServerRequest(protocol='http', host='localhost:8888', method='GET', uri='/', version='HTTP/1.1', remote_ip='::1')
+Traceback (most recent call last):
+  File "C:\data\Tornado_bbs\.venv\Lib\site-packages\tornado\web.py", line 1859, in _execute
+    result = await result
+             ^^^^^^^^^^^^
+  File "C:\data\Tornado_bbs\handlers\index.py", line 15, in get
+    posts_result = await PostService.get_posts_with_pagination(page=page, page_size=10)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\data\Tornado_bbs\services\post_service.py", line 15, in get_posts_with_pagination
+    posts_data = await db.query.get_posts(page=page, page_size=page_size)
+                       ^^^^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'get_posts'
+2025-12-21 13:22:28 - tornado.access                 - ERROR    - 500 GET / (::1) 3.37ms
+2025-12-21 13:22:28 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__a622eadd_5ee6_40da_9246_09782f099cf7__0 (::1) 1.52ms
+2025-12-21 13:22:28 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__a799f71d_ffe6_471f_b482_bed4f35c61bf__1 (::1) 0.97ms
+2025-12-21 13:22:28 - tornado.application            - ERROR    - Uncaught exception GET / (::1)
+HTTPServerRequest(protocol='http', host='localhost:8888', method='GET', uri='/', version='HTTP/1.1', remote_ip='::1')
+Traceback (most recent call last):
+  File "C:\data\Tornado_bbs\.venv\Lib\site-packages\tornado\web.py", line 1859, in _execute
+    result = await result
+             ^^^^^^^^^^^^
+  File "C:\data\Tornado_bbs\handlers\index.py", line 15, in get
+    posts_result = await PostService.get_posts_with_pagination(page=page, page_size=10)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\data\Tornado_bbs\services\post_service.py", line 15, in get_posts_with_pagination
+    posts_data = await db.query.get_posts(page=page, page_size=page_size)
+                       ^^^^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'get_posts'
+2025-12-21 13:22:28 - tornado.access                 - ERROR    - 500 GET / (::1) 2.06ms
+2025-12-21 13:22:28 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__9f2d4dff_cfcb_4912_9d20_6c40a43c23c4__0 (::1) 0.58ms
+2025-12-21 13:22:28 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__dcbf2426_4469_46bb_9232_d2ab543baf3b__1 (::1) 0.50ms
+2025-12-21 13:22:36 - tornado.application            - ERROR    - Uncaught exception GET / (::1)
+HTTPServerRequest(protocol='http', host='localhost:8888', method='GET', uri='/', version='HTTP/1.1', remote_ip='::1')
+Traceback (most recent call last):
+  File "C:\data\Tornado_bbs\.venv\Lib\site-packages\tornado\web.py", line 1859, in _execute
+    result = await result
+             ^^^^^^^^^^^^
+  File "C:\data\Tornado_bbs\handlers\index.py", line 15, in get
+    posts_result = await PostService.get_posts_with_pagination(page=page, page_size=10)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\data\Tornado_bbs\services\post_service.py", line 15, in get_posts_with_pagination
+    posts_data = await db.query.get_posts(page=page, page_size=page_size)
+                       ^^^^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'get_posts'
+2025-12-21 13:22:36 - tornado.access                 - ERROR    - 500 GET / (::1) 2.48ms
+2025-12-21 13:22:36 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__39fb06fa_dd1a_432a_9359_40b1390d65ef__0 (::1) 1.45ms
+2025-12-21 13:22:36 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__0ef5eaca_d109_4dd9_beb6_58e61bcd55e8__1 (::1) 1.35ms
+2025-12-21 13:22:36 - tornado.application            - ERROR    - Uncaught exception GET / (::1)
+HTTPServerRequest(protocol='http', host='localhost:8888', method='GET', uri='/', version='HTTP/1.1', remote_ip='::1')
+Traceback (most recent call last):
+  File "C:\data\Tornado_bbs\.venv\Lib\site-packages\tornado\web.py", line 1859, in _execute
+    result = await result
+             ^^^^^^^^^^^^
+  File "C:\data\Tornado_bbs\handlers\index.py", line 15, in get
+    posts_result = await PostService.get_posts_with_pagination(page=page, page_size=10)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\data\Tornado_bbs\services\post_service.py", line 15, in get_posts_with_pagination
+    posts_data = await db.query.get_posts(page=page, page_size=page_size)
+                       ^^^^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'get_posts'
+2025-12-21 13:22:36 - tornado.access                 - ERROR    - 500 GET / (::1) 4.26ms
+2025-12-21 13:22:37 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__8f46b564_55f6_4085_bcff_641ec3e3f0c1__0 (::1) 1.08ms
+2025-12-21 13:22:37 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__5eeafbff_60d1_4fae_88a9_407353435ff0__1 (::1) 1.71ms
+2025-12-21 13:22:42 - tornado_bbs.app                - INFO     - 正在关闭数据库连接...
+2025-12-21 13:22:42 - tornado_bbs.database.core      - INFO     - PASS: 数据库连接已关闭
+2025-12-21 13:22:42 - tornado_bbs.app                - INFO     - 数据库连接已关闭
+2025-12-21 13:22:44 - tornado_bbs.app                - INFO     - 跳过数据库初始化，直接连接...
+2025-12-21 13:22:44 - tornado_bbs.database.core      - INFO     - ✅ 数据库已存在，成功连接到: localhost:3306/tornado_bbs
+2025-12-21 13:22:44 - tornado_bbs.app                - INFO     - 正在测试数据库...
+2025-12-21 13:22:45 - tornado.access                 - INFO     - 200 GET / (::1) 24.82ms
+2025-12-21 13:22:46 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__d6a21757_279c_4695_b3d2_2fa522e878a1__0 (::1) 1.99ms
+2025-12-21 13:22:46 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__eec19e79_a6af_445f_9d39_d172a9b73c19__1 (::1) 1.03ms
+2025-12-21 13:22:47 - tornado.access                 - INFO     - 304 GET /user (::1) 13.62ms
+2025-12-21 13:22:47 - tornado.access                 - WARNING  - 404 GET /static/avatars/admin.png (::1) 2.09ms
+2025-12-21 13:22:47 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__3b2d71a8_1a53_46e0_9449_16a1dde515ee__0 (::1) 0.84ms
+2025-12-21 13:22:47 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__7c8be276_e9ea_4c1b_9f9a_3ec0cd033d6d__1 (::1) 0.90ms
+2025-12-21 13:22:48 - tornado.access                 - INFO     - 304 GET / (::1) 17.06ms
+2025-12-21 13:22:48 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__c76e54cc_0eeb_42fd_a529_ea57c3026b22__0 (::1) 1.81ms
+2025-12-21 13:22:48 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__07d35018_26c6_4e09_936e_c23cd8828c30__1 (::1) 0.54ms
+2025-12-21 13:22:49 - tornado.application            - ERROR    - Uncaught exception GET /ranking (::1)
+HTTPServerRequest(protocol='http', host='localhost:8888', method='GET', uri='/ranking', version='HTTP/1.1', remote_ip='::1')
+Traceback (most recent call last):
+  File "C:\data\Tornado_bbs\.venv\Lib\site-packages\tornado\web.py", line 1859, in _execute
+    result = await result
+             ^^^^^^^^^^^^
+  File "C:\data\Tornado_bbs\handlers\ranking.py", line 9, in get
+    rank_data = await RankingService.get_ranking_data()
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\data\Tornado_bbs\services\ranking_service.py", line 127, in get_ranking_data
+    hot_authors = await RankingService.get_hot_authors()
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\data\Tornado_bbs\services\ranking_service.py", line 81, in get_hot_authors
+    user_ranking = await db.query.get_user_ranking(limit=limit)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\data\Tornado_bbs\database\queries.py", line 453, in get_user_ranking
+    return await self.db.fetchall(sql, (limit,))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\data\Tornado_bbs\database\__init__.py", line 150, in fetchall
+    await cursor.execute(sql, args or ())
+  File "C:\data\Tornado_bbs\.venv\Lib\site-packages\aiomysql\cursors.py", line 239, in execute
+    await self._query(query)
+  File "C:\data\Tornado_bbs\.venv\Lib\site-packages\aiomysql\cursors.py", line 457, in _query
+    await conn.query(q)
+  File "C:\data\Tornado_bbs\.venv\Lib\site-packages\aiomysql\connection.py", line 469, in query
+    await self._read_query_result(unbuffered=unbuffered)
+  File "C:\data\Tornado_bbs\.venv\Lib\site-packages\aiomysql\connection.py", line 683, in _read_query_result
+    await result.read()
+  File "C:\data\Tornado_bbs\.venv\Lib\site-packages\aiomysql\connection.py", line 1164, in read
+    first_packet = await self.connection._read_packet()
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\data\Tornado_bbs\.venv\Lib\site-packages\aiomysql\connection.py", line 652, in _read_packet
+    packet.raise_for_error()
+    ~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\data\Tornado_bbs\.venv\Lib\site-packages\pymysql\protocol.py", line 219, in raise_for_error
+    err.raise_mysql_exception(self._data)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "C:\data\Tornado_bbs\.venv\Lib\site-packages\pymysql\err.py", line 150, in raise_mysql_exception
+    raise errorclass(errno, errval)
+pymysql.err.OperationalError: (1054, "Unknown column 'u.last_login_ip' in 'field list'")
+2025-12-21 13:22:49 - tornado.access                 - ERROR    - 500 GET /ranking (::1) 30.72ms
+2025-12-21 13:22:49 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__f8dc13e8_a952_4ebd_a5b9_95276e40f257__0 (::1) 0.63ms
+2025-12-21 13:22:49 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__b1c05d1c_9a0a_472c_bf9e_2dc61efc9c4b__1 (::1) 0.50ms
+2025-12-21 13:22:51 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__eff0ce0d_ebf6_424d_b968_9dfa6b57d5e6__0 (::1) 1.32ms
+2025-12-21 13:22:51 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__58996a81_6734_4bf6_919f_0a6c6435a7cd__1 (::1) 1.32ms
+2025-12-21 13:22:51 - tornado.application            - ERROR    - Uncaught exception GET /ranking (::1)
+HTTPServerRequest(protocol='http', host='localhost:8888', method='GET', uri='/ranking', version='HTTP/1.1', remote_ip='::1')
+Traceback (most recent call last):
+  File "C:\data\Tornado_bbs\.venv\Lib\site-packages\tornado\web.py", line 1859, in _execute
+    result = await result
+             ^^^^^^^^^^^^
+  File "C:\data\Tornado_bbs\handlers\ranking.py", line 9, in get
+    rank_data = await RankingService.get_ranking_data()
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\data\Tornado_bbs\services\ranking_service.py", line 127, in get_ranking_data
+    hot_authors = await RankingService.get_hot_authors()
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\data\Tornado_bbs\services\ranking_service.py", line 81, in get_hot_authors
+    user_ranking = await db.query.get_user_ranking(limit=limit)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\data\Tornado_bbs\database\queries.py", line 453, in get_user_ranking
+    return await self.db.fetchall(sql, (limit,))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\data\Tornado_bbs\database\__init__.py", line 150, in fetchall
+    await cursor.execute(sql, args or ())
+  File "C:\data\Tornado_bbs\.venv\Lib\site-packages\aiomysql\cursors.py", line 239, in execute
+    await self._query(query)
+  File "C:\data\Tornado_bbs\.venv\Lib\site-packages\aiomysql\cursors.py", line 457, in _query
+    await conn.query(q)
+  File "C:\data\Tornado_bbs\.venv\Lib\site-packages\aiomysql\connection.py", line 469, in query
+    await self._read_query_result(unbuffered=unbuffered)
+  File "C:\data\Tornado_bbs\.venv\Lib\site-packages\aiomysql\connection.py", line 683, in _read_query_result
+    await result.read()
+  File "C:\data\Tornado_bbs\.venv\Lib\site-packages\aiomysql\connection.py", line 1164, in read
+    first_packet = await self.connection._read_packet()
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\data\Tornado_bbs\.venv\Lib\site-packages\aiomysql\connection.py", line 652, in _read_packet
+    packet.raise_for_error()
+    ~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\data\Tornado_bbs\.venv\Lib\site-packages\pymysql\protocol.py", line 219, in raise_for_error
+    err.raise_mysql_exception(self._data)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "C:\data\Tornado_bbs\.venv\Lib\site-packages\pymysql\err.py", line 150, in raise_mysql_exception
+    raise errorclass(errno, errval)
+pymysql.err.OperationalError: (1054, "Unknown column 'u.last_login_ip' in 'field list'")
+2025-12-21 13:22:51 - tornado.access                 - ERROR    - 500 GET /ranking (::1) 5.06ms
+2025-12-21 13:22:51 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__a4fe23b7_17c8_4a7b_a37e_c8337b811bac__0 (::1) 0.62ms
+2025-12-21 13:22:51 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__eab3f630_3090_4302_8034_457aec25dfeb__1 (::1) 0.45ms
+2025-12-21 13:22:53 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__1bcef235_31a0_4693_a3dc_406768643069__0 (::1) 1.54ms
+2025-12-21 13:22:53 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__f6a2e8b5_a965_4556_8e7f_b2605a1cbf73__1 (::1) 0.98ms
+2025-12-21 13:23:06 - tornado.general                - INFO     - C:\data\Tornado_bbs\database\queries.py modified; restarting server
+2025-12-21 13:23:24 - tornado_bbs.app                - INFO     - 跳过数据库初始化，直接连接...
+2025-12-21 13:23:24 - tornado_bbs.database.core      - INFO     - ✅ 数据库已存在，成功连接到: localhost:3306/tornado_bbs
+2025-12-21 13:23:24 - tornado_bbs.app                - INFO     - 正在测试数据库...
+2025-12-21 13:23:26 - tornado.access                 - INFO     - 304 GET / (::1) 17.53ms
+2025-12-21 13:23:26 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__e94731e1_3a20_47fa_a560_e6fd7721f400__0 (::1) 2.74ms
+2025-12-21 13:23:26 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__b64e0357_92e8_4ce5_bdb2_20907aec16e2__1 (::1) 1.60ms
+2025-12-21 13:23:27 - tornado.access                 - INFO     - 304 GET /user (::1) 13.70ms
+2025-12-21 13:23:27 - tornado.access                 - WARNING  - 404 GET /static/avatars/admin.png (::1) 2.73ms
+2025-12-21 13:23:27 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__2838e4da_7fd6_4292_9263_8dfb6785c190__0 (::1) 0.73ms
+2025-12-21 13:23:27 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__053c47a9_0756_4411_878b_2710c9146795__1 (::1) 1.42ms
+2025-12-21 13:23:28 - tornado.access                 - INFO     - 304 GET / (::1) 17.28ms
+2025-12-21 13:23:28 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__114a6230_4628_4d7b_bce0_3295bd6f1ffd__0 (::1) 2.70ms
+2025-12-21 13:23:28 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__9318a381_fbd4_40aa_90b2_fc11ce70ee58__1 (::1) 0.54ms
+2025-12-21 13:23:32 - tornado.application            - ERROR    - Uncaught exception GET /ranking (::1)
+HTTPServerRequest(protocol='http', host='localhost:8888', method='GET', uri='/ranking', version='HTTP/1.1', remote_ip='::1')
+Traceback (most recent call last):
+  File "C:\python 3.13.2\Lib\site-packages\tornado\web.py", line 1790, in _execute
+    result = await result
+             ^^^^^^^^^^^^
+  File "C:\data\Tornado_bbs\handlers\ranking.py", line 9, in get
+    rank_data = await RankingService.get_ranking_data()
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\data\Tornado_bbs\services\ranking_service.py", line 127, in get_ranking_data
+    hot_authors = await RankingService.get_hot_authors()
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\data\Tornado_bbs\services\ranking_service.py", line 81, in get_hot_authors
+    user_ranking = await db.query.get_user_ranking(limit=limit)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\data\Tornado_bbs\database\queries.py", line 561, in get_user_ranking
+    return await self.db.fetchall(sql, (limit,))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\data\Tornado_bbs\database\__init__.py", line 147, in fetchall
+    await cursor.execute(sql, args or ())
+  File "C:\python 3.13.2\Lib\site-packages\aiomysql\cursors.py", line 239, in execute
+    await self._query(query)
+  File "C:\python 3.13.2\Lib\site-packages\aiomysql\cursors.py", line 457, in _query
+    await conn.query(q)
+  File "C:\python 3.13.2\Lib\site-packages\aiomysql\connection.py", line 469, in query
+    await self._read_query_result(unbuffered=unbuffered)
+  File "C:\python 3.13.2\Lib\site-packages\aiomysql\connection.py", line 683, in _read_query_result
+    await result.read()
+  File "C:\python 3.13.2\Lib\site-packages\aiomysql\connection.py", line 1164, in read
+    first_packet = await self.connection._read_packet()
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\python 3.13.2\Lib\site-packages\aiomysql\connection.py", line 652, in _read_packet
+    packet.raise_for_error()
+    ~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\python 3.13.2\Lib\site-packages\pymysql\protocol.py", line 219, in raise_for_error
+    err.raise_mysql_exception(self._data)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "C:\python 3.13.2\Lib\site-packages\pymysql\err.py", line 150, in raise_mysql_exception
+    raise errorclass(errno, errval)
+pymysql.err.OperationalError: (1054, "Unknown column 'u.last_login_ip' in 'field list'")
+2025-12-21 13:23:32 - tornado.access                 - ERROR    - 500 GET /ranking (::1) 41.84ms
+2025-12-21 13:23:32 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__2f72edf3_af2f_42eb_8cfb_ab223e80db5c__0 (::1) 0.65ms
+2025-12-21 13:23:32 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__67edcd0a_2993_47b8_86dd_f79cdcebf72d__1 (::1) 0.55ms
+2025-12-21 13:29:55 - tornado.general                - INFO     - C:\data\Tornado_bbs\database\__init__.py modified; restarting server
+2025-12-21 13:29:55 - tornado_bbs.app                - INFO     - 跳过数据库初始化，直接连接...
+2025-12-21 13:29:55 - tornado_bbs.database.core      - INFO     - ✅ 数据库已存在，成功连接到: localhost:3306/tornado_bbs
+2025-12-21 13:29:55 - tornado_bbs.app                - INFO     - 正在测试数据库...
+2025-12-21 13:30:08 - tornado.general                - INFO     - C:\data\Tornado_bbs\database\__init__.py modified; restarting server
+2025-12-21 13:30:08 - tornado_bbs.app                - INFO     - 跳过数据库初始化，直接连接...
+2025-12-21 13:30:08 - tornado_bbs.database.core      - INFO     - ✅ 数据库已存在，成功连接到: localhost:3306/tornado_bbs
+2025-12-21 13:30:08 - tornado_bbs.app                - INFO     - 正在测试数据库...
+2025-12-21 13:30:31 - tornado.general                - INFO     - C:\data\Tornado_bbs\database\__init__.py modified; restarting server
+2025-12-21 13:30:32 - tornado_bbs.app                - INFO     - 跳过数据库初始化，直接连接...
+2025-12-21 13:30:32 - tornado_bbs.database.core      - INFO     - ✅ 数据库已存在，成功连接到: localhost:3306/tornado_bbs
+2025-12-21 13:30:32 - tornado_bbs.app                - INFO     - 正在测试数据库...
+2025-12-21 13:30:32 - tornado_bbs.app                - ERROR    - 应用初始化失败: 'Database' object has no attribute 'health_check'
+2025-12-21 13:30:32 - tornado_bbs.app                - INFO     - 正在关闭数据库连接...
+2025-12-21 13:30:32 - tornado_bbs.database.core      - INFO     - PASS: 数据库连接已关闭
+2025-12-21 13:30:32 - tornado_bbs.app                - INFO     - 数据库连接已关闭
+2025-12-21 14:10:30 - tornado_bbs.app                - INFO     - 跳过数据库初始化，直接连接...
+2025-12-21 14:10:30 - tornado_bbs.database.core      - INFO     - ✅ 数据库已存在，成功连接到: localhost:3306/tornado_bbs
+2025-12-21 14:10:30 - tornado_bbs.database.core      - ERROR    - FAIL: 数据库连接失败: cannot import name 'DeleteService' from 'database.deletion' (C:\data\Tornado_bbs\database\deletion.py)
+2025-12-21 14:10:30 - tornado_bbs.app                - INFO     - 正在测试数据库...
+2025-12-21 14:10:30 - tornado_bbs.app                - ERROR    - 应用初始化失败: 'Database' object has no attribute 'maintenance'
+2025-12-21 14:10:30 - tornado_bbs.app                - INFO     - 正在关闭数据库连接...
+2025-12-21 14:10:30 - tornado_bbs.database.core      - INFO     - PASS: 数据库连接已关闭
+2025-12-21 14:10:30 - tornado_bbs.app                - INFO     - 数据库连接已关闭
+2025-12-21 14:12:21 - tornado_bbs.app                - INFO     - 跳过数据库初始化，直接连接...
+2025-12-21 14:12:21 - tornado_bbs.database.core      - INFO     - ✅ 数据库已存在，成功连接到: localhost:3306/tornado_bbs
+2025-12-21 14:12:21 - tornado_bbs.database.core      - ERROR    - FAIL: 数据库连接失败: cannot import name 'DeleteService' from 'database.deletion' (C:\data\Tornado_bbs\database\deletion.py)
+2025-12-21 14:12:21 - tornado_bbs.app                - INFO     - 正在测试数据库...
+2025-12-21 14:12:21 - tornado_bbs.app                - ERROR    - 应用初始化失败: 'NoneType' object has no attribute 'health_check'
+2025-12-21 14:12:21 - tornado_bbs.app                - INFO     - 正在关闭数据库连接...
+2025-12-21 14:12:21 - tornado_bbs.database.core      - INFO     - PASS: 数据库连接已关闭
+2025-12-21 14:12:21 - tornado_bbs.app                - INFO     - 数据库连接已关闭
+2025-12-21 14:12:34 - tornado_bbs.app                - INFO     - 跳过数据库初始化，直接连接...
+2025-12-21 14:12:34 - tornado_bbs.database.core      - INFO     - ✅ 数据库已存在，成功连接到: localhost:3306/tornado_bbs
+2025-12-21 14:12:34 - tornado_bbs.database.core      - ERROR    - FAIL: 数据库连接失败: cannot import name 'DeleteService' from 'database.deletion' (C:\data\Tornado_bbs\database\deletion.py)
+2025-12-21 14:12:34 - tornado_bbs.app                - INFO     - 正在测试数据库...
+2025-12-21 14:12:34 - tornado_bbs.app                - ERROR    - 应用初始化失败: 'NoneType' object has no attribute 'health_check'
+2025-12-21 14:12:34 - tornado_bbs.app                - INFO     - 正在关闭数据库连接...
+2025-12-21 14:12:34 - tornado_bbs.database.core      - INFO     - PASS: 数据库连接已关闭
+2025-12-21 14:12:34 - tornado_bbs.app                - INFO     - 数据库连接已关闭
+2025-12-21 14:13:50 - tornado_bbs.app                - INFO     - 跳过数据库初始化，直接连接...
+2025-12-21 14:13:50 - tornado_bbs.database.core      - INFO     - ✅ 数据库已存在，成功连接到: localhost:3306/tornado_bbs
+2025-12-21 14:13:50 - tornado_bbs.database.core      - ERROR    - FAIL: 数据库连接失败: cannot import name 'DeleteService' from 'database.deletion' (C:\data\Tornado_bbs\database\deletion.py)
+2025-12-21 14:13:50 - tornado_bbs.app                - INFO     - 正在测试数据库...
+2025-12-21 14:13:51 - tornado.application            - ERROR    - Uncaught exception GET / (::1)
+HTTPServerRequest(protocol='http', host='localhost:8888', method='GET', uri='/', version='HTTP/1.1', remote_ip='::1')
+Traceback (most recent call last):
+  File "C:\python 3.13.2\Lib\site-packages\tornado\web.py", line 1790, in _execute
+    result = await result
+             ^^^^^^^^^^^^
+  File "C:\data\Tornado_bbs\handlers\index.py", line 15, in get
+    posts_result = await PostService.get_posts_with_pagination(page=page, page_size=10)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\data\Tornado_bbs\services\post_service.py", line 15, in get_posts_with_pagination
+    posts_data = await db.query.get_posts(page=page, page_size=page_size)
+                       ^^^^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'get_posts'
+2025-12-21 14:13:51 - tornado.access                 - ERROR    - 500 GET / (::1) 38.97ms
+2025-12-21 14:13:51 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__91f79b2c_c2ec_410e_a3b5_56d3ef1ec97e__0 (::1) 1.16ms
+2025-12-21 14:13:51 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__d6259c73_4eb3_4da7_837d_6ae83a3ba5cb__1 (::1) 0.61ms
+2025-12-21 14:14:07 - tornado.application            - ERROR    - Uncaught exception GET / (::1)
+HTTPServerRequest(protocol='http', host='localhost:8888', method='GET', uri='/', version='HTTP/1.1', remote_ip='::1')
+Traceback (most recent call last):
+  File "C:\python 3.13.2\Lib\site-packages\tornado\web.py", line 1790, in _execute
+    result = await result
+             ^^^^^^^^^^^^
+  File "C:\data\Tornado_bbs\handlers\index.py", line 15, in get
+    posts_result = await PostService.get_posts_with_pagination(page=page, page_size=10)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\data\Tornado_bbs\services\post_service.py", line 15, in get_posts_with_pagination
+    posts_data = await db.query.get_posts(page=page, page_size=page_size)
+                       ^^^^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'get_posts'
+2025-12-21 14:14:07 - tornado.access                 - ERROR    - 500 GET / (::1) 3.48ms
+2025-12-21 14:14:07 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__0c1e26ed_c5dc_418a_9c7d_b60656d286f1__0 (::1) 0.72ms
+2025-12-21 14:14:07 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__082608b4_a0b2_4410_94cb_e6d1cb52c254__1 (::1) 0.90ms
+2025-12-21 14:14:55 - tornado_bbs.app                - INFO     - 正在关闭数据库连接...
+2025-12-21 14:14:55 - tornado_bbs.database.core      - INFO     - PASS: 数据库连接已关闭
+2025-12-21 14:14:55 - tornado_bbs.app                - INFO     - 数据库连接已关闭
+2025-12-21 14:16:30 - tornado_bbs.app                - INFO     - 跳过数据库初始化，直接连接...
+2025-12-21 14:16:30 - tornado_bbs.database.core      - INFO     - ✅ 数据库已存在，成功连接到: localhost:3306/tornado_bbs
+2025-12-21 14:16:30 - tornado_bbs.database.core      - ERROR    - FAIL: 数据库连接失败: cannot import name 'DeleteService' from 'database.deletion' (C:\data\Tornado_bbs\database\deletion.py)
+2025-12-21 14:16:30 - tornado_bbs.app                - INFO     - 正在测试数据库...
+2025-12-21 14:16:30 - tornado_bbs.database.core      - INFO     - ✅ 数据库已存在，成功连接到: localhost:3306/tornado_bbs
+2025-12-21 14:16:30 - tornado_bbs.database.core      - ERROR    - FAIL: 数据库连接失败: cannot import name 'DeleteService' from 'database.deletion' (C:\data\Tornado_bbs\database\deletion.py)
+2025-12-21 14:16:30 - tornado.application            - ERROR    - Uncaught exception GET / (::1)
+HTTPServerRequest(protocol='http', host='localhost:8888', method='GET', uri='/', version='HTTP/1.1', remote_ip='::1')
+Traceback (most recent call last):
+  File "C:\data\Tornado_bbs\.venv\Lib\site-packages\tornado\web.py", line 1859, in _execute
+    result = await result
+             ^^^^^^^^^^^^
+  File "C:\data\Tornado_bbs\handlers\index.py", line 15, in get
+    posts_result = await PostService.get_posts_with_pagination(page=page, page_size=10)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\data\Tornado_bbs\services\post_service.py", line 19, in get_posts_with_pagination
+    posts_data = await db.query.get_posts(page=page, page_size=page_size)
+                       ^^^^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'get_posts'
+2025-12-21 14:16:30 - tornado.access                 - ERROR    - 500 GET / (::1) 21.33ms
+2025-12-21 14:16:30 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__394ecbc9_3694_4e08_a0c6_247f5cd7b98f__0 (::1) 0.82ms
+2025-12-21 14:16:30 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__7b05347f_08d8_4e18_a916_b82647e61ad5__1 (::1) 0.65ms
+2025-12-21 14:16:33 - tornado_bbs.database.core      - INFO     - ✅ 数据库已存在，成功连接到: localhost:3306/tornado_bbs
+2025-12-21 14:16:33 - tornado_bbs.database.core      - ERROR    - FAIL: 数据库连接失败: cannot import name 'DeleteService' from 'database.deletion' (C:\data\Tornado_bbs\database\deletion.py)
+2025-12-21 14:16:33 - tornado.application            - ERROR    - Uncaught exception GET / (::1)
+HTTPServerRequest(protocol='http', host='localhost:8888', method='GET', uri='/', version='HTTP/1.1', remote_ip='::1')
+Traceback (most recent call last):
+  File "C:\data\Tornado_bbs\.venv\Lib\site-packages\tornado\web.py", line 1859, in _execute
+    result = await result
+             ^^^^^^^^^^^^
+  File "C:\data\Tornado_bbs\handlers\index.py", line 15, in get
+    posts_result = await PostService.get_posts_with_pagination(page=page, page_size=10)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\data\Tornado_bbs\services\post_service.py", line 19, in get_posts_with_pagination
+    posts_data = await db.query.get_posts(page=page, page_size=page_size)
+                       ^^^^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'get_posts'
+2025-12-21 14:16:33 - tornado.access                 - ERROR    - 500 GET / (::1) 12.39ms
+2025-12-21 14:16:34 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__f242fb93_5306_4cd0_8f9b_4119ee687aa7__0 (::1) 1.22ms
+2025-12-21 14:16:34 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__b61c7e2d_ff1f_4d97_85a8_a36e0bebc5ce__1 (::1) 1.28ms
+2025-12-21 14:16:37 - tornado.general                - INFO     - C:\data\Tornado_bbs\services\post_service.py modified; restarting server
+2025-12-21 14:16:37 - tornado_bbs.app                - INFO     - 跳过数据库初始化，直接连接...
+2025-12-21 14:16:37 - tornado_bbs.database.core      - INFO     - ✅ 数据库已存在，成功连接到: localhost:3306/tornado_bbs
+2025-12-21 14:16:37 - tornado_bbs.database.core      - ERROR    - FAIL: 数据库连接失败: cannot import name 'DeleteService' from 'database.deletion' (C:\data\Tornado_bbs\database\deletion.py)
+2025-12-21 14:16:37 - tornado_bbs.app                - INFO     - 正在测试数据库...
+2025-12-21 14:16:46 - tornado_bbs.database.core      - INFO     - ✅ 数据库已存在，成功连接到: localhost:3306/tornado_bbs
+2025-12-21 14:16:46 - tornado_bbs.database.core      - ERROR    - FAIL: 数据库连接失败: cannot import name 'DeleteService' from 'database.deletion' (C:\data\Tornado_bbs\database\deletion.py)
+2025-12-21 14:16:46 - tornado.application            - ERROR    - Uncaught exception GET / (::1)
+HTTPServerRequest(protocol='http', host='localhost:8888', method='GET', uri='/', version='HTTP/1.1', remote_ip='::1')
+Traceback (most recent call last):
+  File "C:\data\Tornado_bbs\.venv\Lib\site-packages\tornado\web.py", line 1859, in _execute
+    result = await result
+             ^^^^^^^^^^^^
+  File "C:\data\Tornado_bbs\handlers\index.py", line 15, in get
+    posts_result = await PostService.get_posts_with_pagination(page=page, page_size=10)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\data\Tornado_bbs\services\post_service.py", line 19, in get_posts_with_pagination
+    posts_data = await db.query.get_posts(page=page, page_size=page_size)
+                       ^^^^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'get_posts'
+2025-12-21 14:16:46 - tornado.access                 - ERROR    - 500 GET / (::1) 13.83ms
+2025-12-21 14:16:46 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__746187e6_68ba_409c_a31b_6d91edf0ac94__0 (::1) 0.75ms
+2025-12-21 14:16:46 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__52e8e4d4_9d2d_4816_9b63_9c7bcd52a3ea__1 (::1) 0.44ms
+2025-12-21 14:16:46 - tornado_bbs.database.core      - INFO     - ✅ 数据库已存在，成功连接到: localhost:3306/tornado_bbs
+2025-12-21 14:16:46 - tornado_bbs.database.core      - ERROR    - FAIL: 数据库连接失败: cannot import name 'DeleteService' from 'database.deletion' (C:\data\Tornado_bbs\database\deletion.py)
+2025-12-21 14:16:46 - tornado.application            - ERROR    - Uncaught exception GET / (::1)
+HTTPServerRequest(protocol='http', host='localhost:8888', method='GET', uri='/', version='HTTP/1.1', remote_ip='::1')
+Traceback (most recent call last):
+  File "C:\data\Tornado_bbs\.venv\Lib\site-packages\tornado\web.py", line 1859, in _execute
+    result = await result
+             ^^^^^^^^^^^^
+  File "C:\data\Tornado_bbs\handlers\index.py", line 15, in get
+    posts_result = await PostService.get_posts_with_pagination(page=page, page_size=10)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\data\Tornado_bbs\services\post_service.py", line 19, in get_posts_with_pagination
+    posts_data = await db.query.get_posts(page=page, page_size=page_size)
+                       ^^^^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'get_posts'
+2025-12-21 14:16:46 - tornado.access                 - ERROR    - 500 GET / (::1) 7.97ms
+2025-12-21 14:16:46 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__ca0e3b50_ada1_4ba9_b6eb_a6ed588c7ec3__0 (::1) 0.59ms
+2025-12-21 14:16:46 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__902eb39e_850b_4e32_93be_f0e61c82c066__1 (::1) 0.97ms
+2025-12-21 14:16:47 - tornado_bbs.database.core      - INFO     - ✅ 数据库已存在，成功连接到: localhost:3306/tornado_bbs
+2025-12-21 14:16:47 - tornado_bbs.database.core      - ERROR    - FAIL: 数据库连接失败: cannot import name 'DeleteService' from 'database.deletion' (C:\data\Tornado_bbs\database\deletion.py)
+2025-12-21 14:16:47 - tornado.application            - ERROR    - Uncaught exception GET / (::1)
+HTTPServerRequest(protocol='http', host='localhost:8888', method='GET', uri='/', version='HTTP/1.1', remote_ip='::1')
+Traceback (most recent call last):
+  File "C:\data\Tornado_bbs\.venv\Lib\site-packages\tornado\web.py", line 1859, in _execute
+    result = await result
+             ^^^^^^^^^^^^
+  File "C:\data\Tornado_bbs\handlers\index.py", line 15, in get
+    posts_result = await PostService.get_posts_with_pagination(page=page, page_size=10)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\data\Tornado_bbs\services\post_service.py", line 19, in get_posts_with_pagination
+    posts_data = await db.query.get_posts(page=page, page_size=page_size)
+                       ^^^^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'get_posts'
+2025-12-21 14:16:47 - tornado.access                 - ERROR    - 500 GET / (::1) 7.63ms
+2025-12-21 14:16:47 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__be7eed39_04e8_4d67_b305_395d9c258794__0 (::1) 1.12ms
+2025-12-21 14:16:47 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__2344b19b_d34e_4d6b_a920_303fde2fa827__1 (::1) 0.75ms
+2025-12-21 14:16:47 - tornado_bbs.database.core      - INFO     - ✅ 数据库已存在，成功连接到: localhost:3306/tornado_bbs
+2025-12-21 14:16:47 - tornado_bbs.database.core      - ERROR    - FAIL: 数据库连接失败: cannot import name 'DeleteService' from 'database.deletion' (C:\data\Tornado_bbs\database\deletion.py)
+2025-12-21 14:16:47 - tornado.application            - ERROR    - Uncaught exception GET / (::1)
+HTTPServerRequest(protocol='http', host='localhost:8888', method='GET', uri='/', version='HTTP/1.1', remote_ip='::1')
+Traceback (most recent call last):
+  File "C:\data\Tornado_bbs\.venv\Lib\site-packages\tornado\web.py", line 1859, in _execute
+    result = await result
+             ^^^^^^^^^^^^
+  File "C:\data\Tornado_bbs\handlers\index.py", line 15, in get
+    posts_result = await PostService.get_posts_with_pagination(page=page, page_size=10)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\data\Tornado_bbs\services\post_service.py", line 19, in get_posts_with_pagination
+    posts_data = await db.query.get_posts(page=page, page_size=page_size)
+                       ^^^^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'get_posts'
+2025-12-21 14:16:47 - tornado.access                 - ERROR    - 500 GET / (::1) 6.42ms
+2025-12-21 14:16:47 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__95b5d17a_cabd_48ba_9bc0_deb74bb69512__0 (::1) 0.54ms
+2025-12-21 14:16:47 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__ac93a494_a16f_4311_b161_6859fd51dbc0__1 (::1) 0.46ms
+2025-12-21 14:16:47 - tornado_bbs.database.core      - INFO     - ✅ 数据库已存在，成功连接到: localhost:3306/tornado_bbs
+2025-12-21 14:16:47 - tornado_bbs.database.core      - ERROR    - FAIL: 数据库连接失败: cannot import name 'DeleteService' from 'database.deletion' (C:\data\Tornado_bbs\database\deletion.py)
+2025-12-21 14:16:47 - tornado.application            - ERROR    - Uncaught exception GET / (::1)
+HTTPServerRequest(protocol='http', host='localhost:8888', method='GET', uri='/', version='HTTP/1.1', remote_ip='::1')
+Traceback (most recent call last):
+  File "C:\data\Tornado_bbs\.venv\Lib\site-packages\tornado\web.py", line 1859, in _execute
+    result = await result
+             ^^^^^^^^^^^^
+  File "C:\data\Tornado_bbs\handlers\index.py", line 15, in get
+    posts_result = await PostService.get_posts_with_pagination(page=page, page_size=10)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\data\Tornado_bbs\services\post_service.py", line 19, in get_posts_with_pagination
+    posts_data = await db.query.get_posts(page=page, page_size=page_size)
+                       ^^^^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'get_posts'
+2025-12-21 14:16:47 - tornado.access                 - ERROR    - 500 GET / (::1) 7.69ms
+2025-12-21 14:16:47 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__b6c0f840_340f_48bf_ae57_622ee37c3e5b__0 (::1) 0.54ms
+2025-12-21 14:16:47 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__93f5d244_cd7f_4771_a992_ab332e846177__1 (::1) 0.63ms
+2025-12-21 14:16:49 - tornado.general                - INFO     - C:\data\Tornado_bbs\services\post_service.py modified; restarting server
+2025-12-21 14:16:49 - tornado_bbs.app                - INFO     - 跳过数据库初始化，直接连接...
+2025-12-21 14:16:49 - tornado_bbs.database.core      - INFO     - ✅ 数据库已存在，成功连接到: localhost:3306/tornado_bbs
+2025-12-21 14:16:49 - tornado_bbs.database.core      - ERROR    - FAIL: 数据库连接失败: cannot import name 'DeleteService' from 'database.deletion' (C:\data\Tornado_bbs\database\deletion.py)
+2025-12-21 14:16:49 - tornado_bbs.app                - INFO     - 正在测试数据库...
+2025-12-21 14:16:51 - tornado_bbs.database.core      - INFO     - ✅ 数据库已存在，成功连接到: localhost:3306/tornado_bbs
+2025-12-21 14:16:51 - tornado_bbs.database.core      - ERROR    - FAIL: 数据库连接失败: cannot import name 'DeleteService' from 'database.deletion' (C:\data\Tornado_bbs\database\deletion.py)
+2025-12-21 14:16:51 - tornado.application            - ERROR    - Uncaught exception GET / (::1)
+HTTPServerRequest(protocol='http', host='localhost:8888', method='GET', uri='/', version='HTTP/1.1', remote_ip='::1')
+Traceback (most recent call last):
+  File "C:\data\Tornado_bbs\.venv\Lib\site-packages\tornado\web.py", line 1859, in _execute
+    result = await result
+             ^^^^^^^^^^^^
+  File "C:\data\Tornado_bbs\handlers\index.py", line 15, in get
+    posts_result = await PostService.get_posts_with_pagination(page=page, page_size=10)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\data\Tornado_bbs\services\post_service.py", line 19, in get_posts_with_pagination
+    posts_data = await db.query.get_posts(page=page, page_size=page_size)
+                       ^^^^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'get_posts'
+2025-12-21 14:16:51 - tornado.access                 - ERROR    - 500 GET / (::1) 9.91ms
+2025-12-21 14:16:51 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__498899e0_5351_4d60_b271_56bda7f9d0e0__0 (::1) 1.13ms
+2025-12-21 14:16:51 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__6ed7219d_2966_4330_804f_303945eb84de__1 (::1) 0.56ms
+2025-12-21 14:16:58 - tornado.general                - INFO     - C:\data\Tornado_bbs\services\post_service.py modified; restarting server
+2025-12-21 14:16:58 - tornado_bbs.app                - INFO     - 跳过数据库初始化，直接连接...
+2025-12-21 14:16:58 - tornado_bbs.database.core      - INFO     - ✅ 数据库已存在，成功连接到: localhost:3306/tornado_bbs
+2025-12-21 14:16:58 - tornado_bbs.database.core      - ERROR    - FAIL: 数据库连接失败: cannot import name 'DeleteService' from 'database.deletion' (C:\data\Tornado_bbs\database\deletion.py)
+2025-12-21 14:16:58 - tornado_bbs.app                - INFO     - 正在测试数据库...
+2025-12-21 14:17:08 - tornado.general                - INFO     - C:\data\Tornado_bbs\services\post_service.py modified; restarting server
+2025-12-21 14:17:09 - tornado_bbs.app                - INFO     - 跳过数据库初始化，直接连接...
+2025-12-21 14:17:09 - tornado_bbs.database.core      - INFO     - ✅ 数据库已存在，成功连接到: localhost:3306/tornado_bbs
+2025-12-21 14:17:09 - tornado_bbs.database.core      - ERROR    - FAIL: 数据库连接失败: cannot import name 'DeleteService' from 'database.deletion' (C:\data\Tornado_bbs\database\deletion.py)
+2025-12-21 14:17:09 - tornado_bbs.app                - INFO     - 正在测试数据库...
+2025-12-21 14:17:12 - tornado_bbs.database.core      - INFO     - ✅ 数据库已存在，成功连接到: localhost:3306/tornado_bbs
+2025-12-21 14:17:12 - tornado_bbs.database.core      - ERROR    - FAIL: 数据库连接失败: cannot import name 'DeleteService' from 'database.deletion' (C:\data\Tornado_bbs\database\deletion.py)
+2025-12-21 14:17:12 - tornado.application            - ERROR    - Uncaught exception GET / (::1)
+HTTPServerRequest(protocol='http', host='localhost:8888', method='GET', uri='/', version='HTTP/1.1', remote_ip='::1')
+Traceback (most recent call last):
+  File "C:\data\Tornado_bbs\.venv\Lib\site-packages\tornado\web.py", line 1859, in _execute
+    result = await result
+             ^^^^^^^^^^^^
+  File "C:\data\Tornado_bbs\handlers\index.py", line 15, in get
+    posts_result = await PostService.get_posts_with_pagination(page=page, page_size=10)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\data\Tornado_bbs\services\post_service.py", line 19, in get_posts_with_pagination
+    posts_data = await db.query.get_posts(page=page, page_size=page_size)
+                       ^^^^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'get_posts'
+2025-12-21 14:17:12 - tornado.access                 - ERROR    - 500 GET / (::1) 8.47ms
+2025-12-21 14:17:12 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__16008e36_fd72_4629_abb8_572959176c08__0 (::1) 1.24ms
+2025-12-21 14:17:12 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__428636f9_53bb_4c02_810d_d1cc04103e3d__1 (::1) 0.55ms
+2025-12-21 14:17:12 - tornado_bbs.app                - INFO     - 跳过数据库初始化，直接连接...
+2025-12-21 14:17:12 - tornado_bbs.database.core      - INFO     - ✅ 数据库已存在，成功连接到: localhost:3306/tornado_bbs
+2025-12-21 14:17:12 - tornado_bbs.database.core      - ERROR    - FAIL: 数据库连接失败: cannot import name 'DeleteService' from 'database.deletion' (C:\data\Tornado_bbs\database\deletion.py)
+2025-12-21 14:17:12 - tornado_bbs.app                - INFO     - 正在测试数据库...
+2025-12-21 14:17:12 - tornado_bbs.app                - ERROR    - 应用初始化失败: [WinError 10048] 通常每个套接字地址(协议/网络地址/端口)只允许使用一次。
+2025-12-21 14:17:12 - tornado_bbs.app                - INFO     - 正在关闭数据库连接...
+2025-12-21 14:17:12 - tornado_bbs.database.core      - INFO     - PASS: 数据库连接已关闭
+2025-12-21 14:17:12 - tornado_bbs.app                - INFO     - 数据库连接已关闭
+2025-12-21 14:17:12 - tornado_bbs.database.core      - INFO     - ✅ 数据库已存在，成功连接到: localhost:3306/tornado_bbs
+2025-12-21 14:17:12 - tornado_bbs.database.core      - ERROR    - FAIL: 数据库连接失败: cannot import name 'DeleteService' from 'database.deletion' (C:\data\Tornado_bbs\database\deletion.py)
+2025-12-21 14:17:12 - tornado.application            - ERROR    - Uncaught exception GET / (::1)
+HTTPServerRequest(protocol='http', host='localhost:8888', method='GET', uri='/', version='HTTP/1.1', remote_ip='::1')
+Traceback (most recent call last):
+  File "C:\data\Tornado_bbs\.venv\Lib\site-packages\tornado\web.py", line 1859, in _execute
+    result = await result
+             ^^^^^^^^^^^^
+  File "C:\data\Tornado_bbs\handlers\index.py", line 15, in get
+    posts_result = await PostService.get_posts_with_pagination(page=page, page_size=10)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\data\Tornado_bbs\services\post_service.py", line 19, in get_posts_with_pagination
+    posts_data = await db.query.get_posts(page=page, page_size=page_size)
+                       ^^^^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'get_posts'
+2025-12-21 14:17:12 - tornado.access                 - ERROR    - 500 GET / (::1) 7.16ms
+2025-12-21 14:17:12 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__b7ac8b63_844a_44bc_802e_ca9dd9a566e9__0 (::1) 0.68ms
+2025-12-21 14:17:12 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__1e85d9cc_31bf_4ce1_be83_9b731ef67b72__1 (::1) 0.52ms
+2025-12-21 14:17:13 - tornado_bbs.database.core      - INFO     - ✅ 数据库已存在，成功连接到: localhost:3306/tornado_bbs
+2025-12-21 14:17:13 - tornado_bbs.database.core      - ERROR    - FAIL: 数据库连接失败: cannot import name 'DeleteService' from 'database.deletion' (C:\data\Tornado_bbs\database\deletion.py)
+2025-12-21 14:17:13 - tornado.application            - ERROR    - Uncaught exception GET / (::1)
+HTTPServerRequest(protocol='http', host='localhost:8888', method='GET', uri='/', version='HTTP/1.1', remote_ip='::1')
+Traceback (most recent call last):
+  File "C:\data\Tornado_bbs\.venv\Lib\site-packages\tornado\web.py", line 1859, in _execute
+    result = await result
+             ^^^^^^^^^^^^
+  File "C:\data\Tornado_bbs\handlers\index.py", line 15, in get
+    posts_result = await PostService.get_posts_with_pagination(page=page, page_size=10)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\data\Tornado_bbs\services\post_service.py", line 19, in get_posts_with_pagination
+    posts_data = await db.query.get_posts(page=page, page_size=page_size)
+                       ^^^^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'get_posts'
+2025-12-21 14:17:13 - tornado.access                 - ERROR    - 500 GET / (::1) 6.68ms
+2025-12-21 14:17:13 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__14687b35_3271_4e51_b0f7_cda7344fcf5e__0 (::1) 0.67ms
+2025-12-21 14:17:13 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__2fe1ab61_98bc_4ee9_b8a1_162a5b2741d3__1 (::1) 0.52ms
+2025-12-21 14:17:13 - tornado_bbs.database.core      - INFO     - ✅ 数据库已存在，成功连接到: localhost:3306/tornado_bbs
+2025-12-21 14:17:13 - tornado_bbs.database.core      - ERROR    - FAIL: 数据库连接失败: cannot import name 'DeleteService' from 'database.deletion' (C:\data\Tornado_bbs\database\deletion.py)
+2025-12-21 14:17:13 - tornado.application            - ERROR    - Uncaught exception GET / (::1)
+HTTPServerRequest(protocol='http', host='localhost:8888', method='GET', uri='/', version='HTTP/1.1', remote_ip='::1')
+Traceback (most recent call last):
+  File "C:\data\Tornado_bbs\.venv\Lib\site-packages\tornado\web.py", line 1859, in _execute
+    result = await result
+             ^^^^^^^^^^^^
+  File "C:\data\Tornado_bbs\handlers\index.py", line 15, in get
+    posts_result = await PostService.get_posts_with_pagination(page=page, page_size=10)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\data\Tornado_bbs\services\post_service.py", line 19, in get_posts_with_pagination
+    posts_data = await db.query.get_posts(page=page, page_size=page_size)
+                       ^^^^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'get_posts'
+2025-12-21 14:17:13 - tornado.access                 - ERROR    - 500 GET / (::1) 22.24ms
+2025-12-21 14:17:13 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__320a92d7_d29e_49ff_8dad_7ee7b06eb1a7__0 (::1) 0.61ms
+2025-12-21 14:17:13 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__003fd052_a17f_4d60_b52c_82acda8fb0df__1 (::1) 0.63ms
+2025-12-21 14:17:13 - tornado_bbs.database.core      - INFO     - ✅ 数据库已存在，成功连接到: localhost:3306/tornado_bbs
+2025-12-21 14:17:13 - tornado_bbs.database.core      - ERROR    - FAIL: 数据库连接失败: cannot import name 'DeleteService' from 'database.deletion' (C:\data\Tornado_bbs\database\deletion.py)
+2025-12-21 14:17:13 - tornado.application            - ERROR    - Uncaught exception GET / (::1)
+HTTPServerRequest(protocol='http', host='localhost:8888', method='GET', uri='/', version='HTTP/1.1', remote_ip='::1')
+Traceback (most recent call last):
+  File "C:\data\Tornado_bbs\.venv\Lib\site-packages\tornado\web.py", line 1859, in _execute
+    result = await result
+             ^^^^^^^^^^^^
+  File "C:\data\Tornado_bbs\handlers\index.py", line 15, in get
+    posts_result = await PostService.get_posts_with_pagination(page=page, page_size=10)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\data\Tornado_bbs\services\post_service.py", line 19, in get_posts_with_pagination
+    posts_data = await db.query.get_posts(page=page, page_size=page_size)
+                       ^^^^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'get_posts'
+2025-12-21 14:17:13 - tornado.access                 - ERROR    - 500 GET / (::1) 6.74ms
+2025-12-21 14:17:13 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__8528ecb0_b90a_40ef_9a89_9454bb55e353__0 (::1) 0.54ms
+2025-12-21 14:17:13 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__16cea480_4cbc_43b0_bdc7_b9f2f051e8c3__1 (::1) 0.49ms
+2025-12-21 14:17:14 - tornado_bbs.database.core      - INFO     - ✅ 数据库已存在，成功连接到: localhost:3306/tornado_bbs
+2025-12-21 14:17:14 - tornado_bbs.database.core      - ERROR    - FAIL: 数据库连接失败: cannot import name 'DeleteService' from 'database.deletion' (C:\data\Tornado_bbs\database\deletion.py)
+2025-12-21 14:17:14 - tornado.application            - ERROR    - Uncaught exception GET / (::1)
+HTTPServerRequest(protocol='http', host='localhost:8888', method='GET', uri='/', version='HTTP/1.1', remote_ip='::1')
+Traceback (most recent call last):
+  File "C:\data\Tornado_bbs\.venv\Lib\site-packages\tornado\web.py", line 1859, in _execute
+    result = await result
+             ^^^^^^^^^^^^
+  File "C:\data\Tornado_bbs\handlers\index.py", line 15, in get
+    posts_result = await PostService.get_posts_with_pagination(page=page, page_size=10)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\data\Tornado_bbs\services\post_service.py", line 19, in get_posts_with_pagination
+    posts_data = await db.query.get_posts(page=page, page_size=page_size)
+                       ^^^^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'get_posts'
+2025-12-21 14:17:14 - tornado.access                 - ERROR    - 500 GET / (::1) 7.43ms
+2025-12-21 14:17:14 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__c6138a74_49a0_4aab_a6d1_affb029cee37__0 (::1) 0.93ms
+2025-12-21 14:17:14 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__4a33c97d_54af_42df_a46b_94fcd4b8b6f1__1 (::1) 0.94ms
+2025-12-21 14:17:14 - tornado_bbs.database.core      - INFO     - ✅ 数据库已存在，成功连接到: localhost:3306/tornado_bbs
+2025-12-21 14:17:14 - tornado_bbs.database.core      - ERROR    - FAIL: 数据库连接失败: cannot import name 'DeleteService' from 'database.deletion' (C:\data\Tornado_bbs\database\deletion.py)
+2025-12-21 14:17:14 - tornado.application            - ERROR    - Uncaught exception GET / (::1)
+HTTPServerRequest(protocol='http', host='localhost:8888', method='GET', uri='/', version='HTTP/1.1', remote_ip='::1')
+Traceback (most recent call last):
+  File "C:\data\Tornado_bbs\.venv\Lib\site-packages\tornado\web.py", line 1859, in _execute
+    result = await result
+             ^^^^^^^^^^^^
+  File "C:\data\Tornado_bbs\handlers\index.py", line 15, in get
+    posts_result = await PostService.get_posts_with_pagination(page=page, page_size=10)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\data\Tornado_bbs\services\post_service.py", line 19, in get_posts_with_pagination
+    posts_data = await db.query.get_posts(page=page, page_size=page_size)
+                       ^^^^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'get_posts'
+2025-12-21 14:17:14 - tornado.access                 - ERROR    - 500 GET / (::1) 6.89ms
+2025-12-21 14:17:14 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__1d1fe769_4fdb_4f74_b8e9_53262df9c130__0 (::1) 0.54ms
+2025-12-21 14:17:14 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__1c33153d_f3dd_48a1_8797_8f6d838816c5__1 (::1) 0.41ms
+2025-12-21 14:17:14 - tornado_bbs.database.core      - INFO     - ✅ 数据库已存在，成功连接到: localhost:3306/tornado_bbs
+2025-12-21 14:17:14 - tornado_bbs.database.core      - ERROR    - FAIL: 数据库连接失败: cannot import name 'DeleteService' from 'database.deletion' (C:\data\Tornado_bbs\database\deletion.py)
+2025-12-21 14:17:14 - tornado.application            - ERROR    - Uncaught exception GET / (::1)
+HTTPServerRequest(protocol='http', host='localhost:8888', method='GET', uri='/', version='HTTP/1.1', remote_ip='::1')
+Traceback (most recent call last):
+  File "C:\data\Tornado_bbs\.venv\Lib\site-packages\tornado\web.py", line 1859, in _execute
+    result = await result
+             ^^^^^^^^^^^^
+  File "C:\data\Tornado_bbs\handlers\index.py", line 15, in get
+    posts_result = await PostService.get_posts_with_pagination(page=page, page_size=10)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\data\Tornado_bbs\services\post_service.py", line 19, in get_posts_with_pagination
+    posts_data = await db.query.get_posts(page=page, page_size=page_size)
+                       ^^^^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'get_posts'
+2025-12-21 14:17:14 - tornado.access                 - ERROR    - 500 GET / (::1) 6.41ms
+2025-12-21 14:17:14 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__d51031a7_4cc7_48f1_808f_9b35e244f785__0 (::1) 0.55ms
+2025-12-21 14:17:14 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__52ae6865_3a8a_426b_8b36_56bf300d9f89__1 (::1) 0.41ms
+2025-12-21 14:17:14 - tornado_bbs.database.core      - INFO     - ✅ 数据库已存在，成功连接到: localhost:3306/tornado_bbs
+2025-12-21 14:17:14 - tornado_bbs.database.core      - ERROR    - FAIL: 数据库连接失败: cannot import name 'DeleteService' from 'database.deletion' (C:\data\Tornado_bbs\database\deletion.py)
+2025-12-21 14:17:14 - tornado.application            - ERROR    - Uncaught exception GET / (::1)
+HTTPServerRequest(protocol='http', host='localhost:8888', method='GET', uri='/', version='HTTP/1.1', remote_ip='::1')
+Traceback (most recent call last):
+  File "C:\data\Tornado_bbs\.venv\Lib\site-packages\tornado\web.py", line 1859, in _execute
+    result = await result
+             ^^^^^^^^^^^^
+  File "C:\data\Tornado_bbs\handlers\index.py", line 15, in get
+    posts_result = await PostService.get_posts_with_pagination(page=page, page_size=10)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\data\Tornado_bbs\services\post_service.py", line 19, in get_posts_with_pagination
+    posts_data = await db.query.get_posts(page=page, page_size=page_size)
+                       ^^^^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'get_posts'
+2025-12-21 14:17:14 - tornado.access                 - ERROR    - 500 GET / (::1) 6.63ms
+2025-12-21 14:17:15 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__7f89e60b_97aa_4168_a04f_ab4b6c9b5b01__0 (::1) 0.55ms
+2025-12-21 14:17:15 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__197ceb6e_684a_4f5e_90be_bbc22e93b1d7__1 (::1) 0.48ms
+2025-12-21 14:17:15 - tornado_bbs.database.core      - INFO     - ✅ 数据库已存在，成功连接到: localhost:3306/tornado_bbs
+2025-12-21 14:17:15 - tornado_bbs.database.core      - ERROR    - FAIL: 数据库连接失败: cannot import name 'DeleteService' from 'database.deletion' (C:\data\Tornado_bbs\database\deletion.py)
+2025-12-21 14:17:15 - tornado.application            - ERROR    - Uncaught exception GET / (::1)
+HTTPServerRequest(protocol='http', host='localhost:8888', method='GET', uri='/', version='HTTP/1.1', remote_ip='::1')
+Traceback (most recent call last):
+  File "C:\data\Tornado_bbs\.venv\Lib\site-packages\tornado\web.py", line 1859, in _execute
+    result = await result
+             ^^^^^^^^^^^^
+  File "C:\data\Tornado_bbs\handlers\index.py", line 15, in get
+    posts_result = await PostService.get_posts_with_pagination(page=page, page_size=10)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\data\Tornado_bbs\services\post_service.py", line 19, in get_posts_with_pagination
+    posts_data = await db.query.get_posts(page=page, page_size=page_size)
+                       ^^^^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'get_posts'
+2025-12-21 14:17:15 - tornado.access                 - ERROR    - 500 GET / (::1) 12.67ms
+2025-12-21 14:17:15 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__0ef1aec1_7313_4e7d_9899_af45376a0697__0 (::1) 1.04ms
+2025-12-21 14:17:15 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__1935291e_eb7f_4eb1_9abf_919e5abd2103__1 (::1) 0.62ms
+2025-12-21 14:17:28 - tornado_bbs.app                - INFO     - 跳过数据库初始化，直接连接...
+2025-12-21 14:17:28 - tornado_bbs.database.core      - INFO     - ✅ 数据库已存在，成功连接到: localhost:3306/tornado_bbs
+2025-12-21 14:17:28 - tornado_bbs.database.core      - ERROR    - FAIL: 数据库连接失败: cannot import name 'DeleteService' from 'database.deletion' (C:\data\Tornado_bbs\database\deletion.py)
+2025-12-21 14:17:28 - tornado_bbs.app                - INFO     - 正在测试数据库...
+2025-12-21 14:17:29 - tornado_bbs.database.core      - INFO     - ✅ 数据库已存在，成功连接到: localhost:3306/tornado_bbs
+2025-12-21 14:17:29 - tornado_bbs.database.core      - ERROR    - FAIL: 数据库连接失败: cannot import name 'DeleteService' from 'database.deletion' (C:\data\Tornado_bbs\database\deletion.py)
+2025-12-21 14:17:29 - tornado.application            - ERROR    - Uncaught exception GET / (::1)
+HTTPServerRequest(protocol='http', host='localhost:8888', method='GET', uri='/', version='HTTP/1.1', remote_ip='::1')
+Traceback (most recent call last):
+  File "C:\python 3.13.2\Lib\site-packages\tornado\web.py", line 1790, in _execute
+    result = await result
+             ^^^^^^^^^^^^
+  File "C:\data\Tornado_bbs\handlers\index.py", line 15, in get
+    posts_result = await PostService.get_posts_with_pagination(page=page, page_size=10)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\data\Tornado_bbs\services\post_service.py", line 19, in get_posts_with_pagination
+    posts_data = await db.query.get_posts(page=page, page_size=page_size)
+                       ^^^^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'get_posts'
+2025-12-21 14:17:29 - tornado.access                 - ERROR    - 500 GET / (::1) 18.42ms
+2025-12-21 14:17:29 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__632eaaea_7746_4449_be0c_602a64e5536e__0 (::1) 0.72ms
+2025-12-21 14:17:29 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__deacc432_ec49_4ebd_9417_38a9d9b99b78__1 (::1) 0.46ms
+2025-12-21 14:17:31 - tornado_bbs.database.core      - INFO     - ✅ 数据库已存在，成功连接到: localhost:3306/tornado_bbs
+2025-12-21 14:17:31 - tornado_bbs.database.core      - ERROR    - FAIL: 数据库连接失败: cannot import name 'DeleteService' from 'database.deletion' (C:\data\Tornado_bbs\database\deletion.py)
+2025-12-21 14:17:31 - tornado.application            - ERROR    - Uncaught exception GET / (::1)
+HTTPServerRequest(protocol='http', host='localhost:8888', method='GET', uri='/', version='HTTP/1.1', remote_ip='::1')
+Traceback (most recent call last):
+  File "C:\python 3.13.2\Lib\site-packages\tornado\web.py", line 1790, in _execute
+    result = await result
+             ^^^^^^^^^^^^
+  File "C:\data\Tornado_bbs\handlers\index.py", line 15, in get
+    posts_result = await PostService.get_posts_with_pagination(page=page, page_size=10)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\data\Tornado_bbs\services\post_service.py", line 19, in get_posts_with_pagination
+    posts_data = await db.query.get_posts(page=page, page_size=page_size)
+                       ^^^^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'get_posts'
+2025-12-21 14:17:31 - tornado.access                 - ERROR    - 500 GET / (::1) 8.08ms
+2025-12-21 14:17:31 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__011586fa_5c46_4bd8_97ef_c3f6ed617873__0 (::1) 0.56ms
+2025-12-21 14:17:31 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__bf26ade6_f76c_4ebe_8627_b0df2eb42c92__1 (::1) 0.51ms
+2025-12-21 14:17:31 - tornado_bbs.database.core      - INFO     - ✅ 数据库已存在，成功连接到: localhost:3306/tornado_bbs
+2025-12-21 14:17:31 - tornado_bbs.database.core      - ERROR    - FAIL: 数据库连接失败: cannot import name 'DeleteService' from 'database.deletion' (C:\data\Tornado_bbs\database\deletion.py)
+2025-12-21 14:17:31 - tornado.application            - ERROR    - Uncaught exception GET / (::1)
+HTTPServerRequest(protocol='http', host='localhost:8888', method='GET', uri='/', version='HTTP/1.1', remote_ip='::1')
+Traceback (most recent call last):
+  File "C:\python 3.13.2\Lib\site-packages\tornado\web.py", line 1790, in _execute
+    result = await result
+             ^^^^^^^^^^^^
+  File "C:\data\Tornado_bbs\handlers\index.py", line 15, in get
+    posts_result = await PostService.get_posts_with_pagination(page=page, page_size=10)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\data\Tornado_bbs\services\post_service.py", line 19, in get_posts_with_pagination
+    posts_data = await db.query.get_posts(page=page, page_size=page_size)
+                       ^^^^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'get_posts'
+2025-12-21 14:17:31 - tornado.access                 - ERROR    - 500 GET / (::1) 7.73ms
+2025-12-21 14:17:31 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__ef86d8bf_20cf_4fc1_b95d_2556823d422b__0 (::1) 0.57ms
+2025-12-21 14:17:31 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__361f790e_8f77_43ce_88e1_cebbbfabd60b__1 (::1) 0.44ms
+2025-12-21 14:18:03 - tornado.general                - INFO     - C:\data\Tornado_bbs\database\__init__.py modified; restarting server
+2025-12-21 14:18:13 - tornado_bbs.app                - INFO     - 跳过数据库初始化，直接连接...
+2025-12-21 14:18:13 - tornado_bbs.database.core      - INFO     - ✅ 数据库已存在，成功连接到: localhost:3306/tornado_bbs
+2025-12-21 14:18:13 - tornado_bbs.app                - INFO     - 正在测试数据库...
+2025-12-21 14:18:13 - tornado.application            - ERROR    - Uncaught exception GET / (127.0.0.1)
+HTTPServerRequest(protocol='http', host='localhost:8888', method='GET', uri='/', version='HTTP/1.1', remote_ip='127.0.0.1')
+Traceback (most recent call last):
+  File "C:\python 3.13.2\Lib\site-packages\tornado\web.py", line 1790, in _execute
+    result = await result
+             ^^^^^^^^^^^^
+  File "C:\data\Tornado_bbs\handlers\index.py", line 15, in get
+    posts_result = await PostService.get_posts_with_pagination(page=page, page_size=10)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\data\Tornado_bbs\services\post_service.py", line 19, in get_posts_with_pagination
+    posts_data = await db.query.get_posts(page=page, page_size=page_size)
+                       ^^^^^^^^^^^^^^^^^^
+AttributeError: 'DatabaseQuery' object has no attribute 'get_posts'. Did you mean: 'get_hot_posts'?
+2025-12-21 14:18:13 - tornado.access                 - ERROR    - 500 GET / (127.0.0.1) 2.87ms
+2025-12-21 14:18:13 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__ac5e2e53_5f98_42c2_a0d5_a21b9718c19c__0 (127.0.0.1) 0.76ms
+2025-12-21 14:18:13 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__2bb17e1f_d711_416e_8574_40e53e797f6f__1 (127.0.0.1) 0.52ms
+2025-12-21 14:18:15 - tornado.application            - ERROR    - Uncaught exception GET / (127.0.0.1)
+HTTPServerRequest(protocol='http', host='localhost:8888', method='GET', uri='/', version='HTTP/1.1', remote_ip='127.0.0.1')
+Traceback (most recent call last):
+  File "C:\python 3.13.2\Lib\site-packages\tornado\web.py", line 1790, in _execute
+    result = await result
+             ^^^^^^^^^^^^
+  File "C:\data\Tornado_bbs\handlers\index.py", line 15, in get
+    posts_result = await PostService.get_posts_with_pagination(page=page, page_size=10)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\data\Tornado_bbs\services\post_service.py", line 19, in get_posts_with_pagination
+    posts_data = await db.query.get_posts(page=page, page_size=page_size)
+                       ^^^^^^^^^^^^^^^^^^
+AttributeError: 'DatabaseQuery' object has no attribute 'get_posts'. Did you mean: 'get_hot_posts'?
+2025-12-21 14:18:15 - tornado.access                 - ERROR    - 500 GET / (127.0.0.1) 2.58ms
+2025-12-21 14:18:15 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__1f5f282c_fb92_46f5_b24f_d0957b49e1b1__0 (127.0.0.1) 0.72ms
+2025-12-21 14:18:15 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__f5b897a6_3a7f_47ab_adcf_4aa62e6f78f8__1 (127.0.0.1) 0.73ms
+2025-12-21 14:18:15 - tornado.application            - ERROR    - Uncaught exception GET / (127.0.0.1)
+HTTPServerRequest(protocol='http', host='localhost:8888', method='GET', uri='/', version='HTTP/1.1', remote_ip='127.0.0.1')
+Traceback (most recent call last):
+  File "C:\python 3.13.2\Lib\site-packages\tornado\web.py", line 1790, in _execute
+    result = await result
+             ^^^^^^^^^^^^
+  File "C:\data\Tornado_bbs\handlers\index.py", line 15, in get
+    posts_result = await PostService.get_posts_with_pagination(page=page, page_size=10)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\data\Tornado_bbs\services\post_service.py", line 19, in get_posts_with_pagination
+    posts_data = await db.query.get_posts(page=page, page_size=page_size)
+                       ^^^^^^^^^^^^^^^^^^
+AttributeError: 'DatabaseQuery' object has no attribute 'get_posts'. Did you mean: 'get_hot_posts'?
+2025-12-21 14:18:15 - tornado.access                 - ERROR    - 500 GET / (127.0.0.1) 3.62ms
+2025-12-21 14:18:16 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__64e1ecd7_df73_400e_b38e_257a3e70143d__0 (127.0.0.1) 0.58ms
+2025-12-21 14:18:16 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__53c4198b_ad92_4c5b_8d8b_f4c993ad125b__1 (127.0.0.1) 0.44ms
+2025-12-21 14:18:24 - tornado.application            - ERROR    - Uncaught exception GET / (127.0.0.1)
+HTTPServerRequest(protocol='http', host='localhost:8888', method='GET', uri='/', version='HTTP/1.1', remote_ip='127.0.0.1')
+Traceback (most recent call last):
+  File "C:\python 3.13.2\Lib\site-packages\tornado\web.py", line 1790, in _execute
+    result = await result
+             ^^^^^^^^^^^^
+  File "C:\data\Tornado_bbs\handlers\index.py", line 15, in get
+    posts_result = await PostService.get_posts_with_pagination(page=page, page_size=10)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\data\Tornado_bbs\services\post_service.py", line 19, in get_posts_with_pagination
+    posts_data = await db.query.get_posts(page=page, page_size=page_size)
+                       ^^^^^^^^^^^^^^^^^^
+AttributeError: 'DatabaseQuery' object has no attribute 'get_posts'. Did you mean: 'get_hot_posts'?
+2025-12-21 14:18:24 - tornado.access                 - ERROR    - 500 GET / (127.0.0.1) 2.83ms
+2025-12-21 14:18:24 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__140c9dd9_6a01_4ac9_92d3_a5ed93384b5a__0 (127.0.0.1) 0.57ms
+2025-12-21 14:18:24 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__d55e69fe_d35d_4c49_bbc6_caa7185e957e__1 (127.0.0.1) 0.44ms
+2025-12-21 14:19:14 - tornado.general                - INFO     - C:\data\Tornado_bbs\services\post_service.py modified; restarting server
+2025-12-21 14:20:26 - tornado_bbs.app                - INFO     - 跳过数据库初始化，直接连接...
+2025-12-21 14:20:26 - tornado_bbs.database.core      - INFO     - ✅ 数据库已存在，成功连接到: localhost:3306/tornado_bbs
+2025-12-21 14:20:26 - tornado_bbs.app                - INFO     - 正在测试数据库...
+2025-12-21 14:20:40 - tornado.general                - INFO     - C:\data\Tornado_bbs\database\queries.py modified; restarting server
+2025-12-21 14:21:02 - tornado_bbs.app                - INFO     - 跳过数据库初始化，直接连接...
+2025-12-21 14:21:02 - tornado_bbs.database.core      - INFO     - ✅ 数据库已存在，成功连接到: localhost:3306/tornado_bbs
+2025-12-21 14:21:02 - tornado_bbs.app                - INFO     - 正在测试数据库...
+2025-12-21 14:21:03 - tornado.access                 - INFO     - 200 GET / (::1) 84.93ms
+2025-12-21 14:21:03 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__f37bc985_d122_4edf_81c5_4c1a281138ac__0 (::1) 1.31ms
+2025-12-21 14:21:03 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__9eecaddb_4006_4016_8b97_d69c517c8c20__1 (::1) 0.48ms
+2025-12-21 14:21:05 - tornado.access                 - INFO     - 304 GET /user (::1) 47.04ms
+2025-12-21 14:21:05 - tornado.access                 - WARNING  - 404 GET /static/avatars/admin.png (::1) 1.35ms
+2025-12-21 14:21:05 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__6a079fd3_49d7_4f3d_b6c4_9b1c1d33cb82__0 (::1) 0.62ms
+2025-12-21 14:21:05 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__5d54fdc8_c65b_406c_8ce6_27b4650b9da3__1 (::1) 1.05ms
+2025-12-21 14:21:06 - tornado.application            - ERROR    - Uncaught exception GET /ranking (::1)
+HTTPServerRequest(protocol='http', host='localhost:8888', method='GET', uri='/ranking', version='HTTP/1.1', remote_ip='::1')
+Traceback (most recent call last):
+  File "C:\data\Tornado_bbs\.venv\Lib\site-packages\tornado\web.py", line 1859, in _execute
+    result = await result
+             ^^^^^^^^^^^^
+  File "C:\data\Tornado_bbs\handlers\ranking.py", line 9, in get
+    rank_data = await RankingService.get_ranking_data()
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\data\Tornado_bbs\services\ranking_service.py", line 127, in get_ranking_data
+    hot_authors = await RankingService.get_hot_authors()
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\data\Tornado_bbs\services\ranking_service.py", line 81, in get_hot_authors
+    user_ranking = await db.query.get_user_ranking(limit=limit)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\data\Tornado_bbs\database\queries.py", line 661, in get_user_ranking
+    return await self.statistics.get_user_ranking(limit)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\data\Tornado_bbs\database\queries.py", line 563, in get_user_ranking
+    return await self.db.fetchall(sql, (limit,))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\data\Tornado_bbs\database\__init__.py", line 157, in fetchall
+    await cursor.execute(sql, args or ())
+  File "C:\data\Tornado_bbs\.venv\Lib\site-packages\aiomysql\cursors.py", line 239, in execute
+    await self._query(query)
+  File "C:\data\Tornado_bbs\.venv\Lib\site-packages\aiomysql\cursors.py", line 457, in _query
+    await conn.query(q)
+  File "C:\data\Tornado_bbs\.venv\Lib\site-packages\aiomysql\connection.py", line 469, in query
+    await self._read_query_result(unbuffered=unbuffered)
+  File "C:\data\Tornado_bbs\.venv\Lib\site-packages\aiomysql\connection.py", line 683, in _read_query_result
+    await result.read()
+  File "C:\data\Tornado_bbs\.venv\Lib\site-packages\aiomysql\connection.py", line 1164, in read
+    first_packet = await self.connection._read_packet()
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\data\Tornado_bbs\.venv\Lib\site-packages\aiomysql\connection.py", line 652, in _read_packet
+    packet.raise_for_error()
+    ~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\data\Tornado_bbs\.venv\Lib\site-packages\pymysql\protocol.py", line 219, in raise_for_error
+    err.raise_mysql_exception(self._data)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "C:\data\Tornado_bbs\.venv\Lib\site-packages\pymysql\err.py", line 150, in raise_mysql_exception
+    raise errorclass(errno, errval)
+pymysql.err.OperationalError: (1054, "Unknown column 'u.last_login_ip' in 'field list'")
+2025-12-21 14:21:06 - tornado.access                 - ERROR    - 500 GET /ranking (::1) 48.21ms
+2025-12-21 14:21:06 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__5250e5f7_24a3_471c_80f7_e978d6c098fc__0 (::1) 0.96ms
+2025-12-21 14:21:06 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__d4df6199_be3e_4c32_81de_a82b759ec840__1 (::1) 0.81ms
+2025-12-21 14:21:08 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__7332c804_f6d5_433f_aba0_b96dacc3e336__0 (::1) 0.69ms
+2025-12-21 14:21:08 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__aa762c72_5107_4c80_b143_6ce5d75298e1__1 (::1) 0.66ms
+2025-12-21 14:21:09 - tornado.access                 - INFO     - 304 GET /about (::1) 29.61ms
+2025-12-21 14:21:09 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__c4b2d6d3_6ea7_4c40_a0af_1d3f30e44185__0 (::1) 1.91ms
+2025-12-21 14:21:09 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__5a1aa229_da8d_4b9b_8653_d713a2b1a7e8__1 (::1) 0.62ms
+2025-12-21 14:21:11 - tornado.access                 - INFO     - 200 GET /contact (::1) 22.05ms
+2025-12-21 14:21:11 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__df11e755_4e6b_4841_9e36_e5073defed83__0 (::1) 2.28ms
+2025-12-21 14:21:11 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__1d5e4955_960e_4409_83b8_92b8f22d2b16__1 (::1) 0.99ms
+2025-12-21 14:21:11 - tornado.access                 - INFO     - 304 GET /user (::1) 21.65ms
+2025-12-21 14:21:11 - tornado.access                 - WARNING  - 404 GET /static/avatars/admin.png (::1) 1.85ms
+2025-12-21 14:21:11 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__f3d3d27e_3655_4575_9446_b6010cfdf200__0 (::1) 1.41ms
+2025-12-21 14:21:11 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__0c6980dd_fee0_42d1_ba64_5aa1b8edd8fb__1 (::1) 0.87ms
+2025-12-21 14:21:14 - tornado.access                 - INFO     - 302 GET /post/delete/1 (::1) 7.52ms
+2025-12-21 14:21:14 - tornado.access                 - INFO     - 200 GET /user (::1) 22.34ms
+2025-12-21 14:21:14 - tornado.access                 - WARNING  - 404 GET /static/avatars/admin.png (::1) 2.69ms
+2025-12-21 14:21:14 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__0aea2886_e1ec_4930_b7ec_b0ee2cb6c554__0 (::1) 1.39ms
+2025-12-21 14:21:14 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__2022fe67_3ff5_47f1_b66a_727371d2f8b4__1 (::1) 0.91ms
+2025-12-21 14:21:15 - tornado.access                 - INFO     - 200 GET /post/edit/3 (::1) 35.91ms
+2025-12-21 14:21:15 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__ecc1f396_0fb2_4a0c_b637_c3d1c93481dc__0 (::1) 4.23ms
+2025-12-21 14:21:15 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__51b714a1_a078_4dac_96e3_420bffe6ed88__1 (::1) 1.47ms
+2025-12-21 14:21:19 - tornado.access                 - INFO     - 302 POST /post/edit/3 (::1) 21.90ms
+2025-12-21 14:21:19 - tornado.access                 - INFO     - 200 GET /user (::1) 22.39ms
+2025-12-21 14:21:19 - tornado.access                 - WARNING  - 404 GET /static/avatars/admin.png (::1) 3.48ms
+2025-12-21 14:21:19 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__e3a5ae09_e386_401c_86fd_4864395b0a6d__0 (::1) 1.67ms
+2025-12-21 14:21:19 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__d0d2b6bf_d834_4f54_88f4_f30071116c67__1 (::1) 1.47ms
+2025-12-21 14:21:21 - tornado.access                 - INFO     - 200 GET / (::1) 21.16ms
+2025-12-21 14:21:21 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__ab46827e_8bdd_4734_be83_5e3d3cc68d39__0 (::1) 1.76ms
+2025-12-21 14:21:21 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__a0d8bdaa_f948_46bc_b821_a50c2ceb8ecc__1 (::1) 0.70ms
+2025-12-21 14:21:23 - tornado.access                 - INFO     - 304 GET / (::1) 20.73ms
+2025-12-21 14:21:23 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__b292d862_4ab8_4165_8b06_7b3362498830__0 (::1) 3.25ms
+2025-12-21 14:21:23 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__c0685135_8bca_4247_9eff_4857bd1f5d9e__1 (::1) 1.00ms
+2025-12-21 14:21:26 - tornado.access                 - INFO     - 304 GET /user (::1) 21.74ms
+2025-12-21 14:21:26 - tornado.access                 - WARNING  - 404 GET /static/avatars/admin.png (::1) 2.07ms
+2025-12-21 14:21:26 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__934708ee_b8c6_49e5_901b_5ff81801b268__0 (::1) 0.85ms
+2025-12-21 14:21:26 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__6a9a9c64_d6da_46e5_8046_d88ec0a5a2fd__1 (::1) 1.45ms
+2025-12-21 14:21:28 - tornado.access                 - INFO     - 200 GET /post/create (::1) 35.03ms
+2025-12-21 14:21:28 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__447b3b63_6252_4c33_9b6d_499f69fe6ce5__0 (::1) 2.80ms
+2025-12-21 14:21:28 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__7024f2cf_1b54_4259_ab1d_b9a8de12353f__1 (::1) 1.91ms
+2025-12-21 14:21:32 - tornado.access                 - INFO     - 302 POST /post/create (::1) 13.50ms
+2025-12-21 14:21:32 - tornado.access                 - INFO     - 200 GET /user (::1) 24.64ms
+2025-12-21 14:21:32 - tornado.access                 - WARNING  - 404 GET /static/avatars/admin.png (::1) 3.37ms
+2025-12-21 14:21:32 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__1de36651_e9d5_47a9_8c6a_3e79840efba3__0 (::1) 2.64ms
+2025-12-21 14:21:32 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__6c92d76c_a049_46ab_a403_1b9b0abfae36__1 (::1) 1.41ms
+2025-12-21 14:21:33 - tornado.access                 - INFO     - 200 GET / (::1) 29.99ms
+2025-12-21 14:21:33 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__b918fa44_98a5_40bd_82e4_980fda6fe7c4__0 (::1) 2.48ms
+2025-12-21 14:21:33 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__fcce4e71_d899_45d8_9fcd_ad20107a1402__1 (::1) 1.36ms
+2025-12-21 14:21:35 - tornado.access                 - INFO     - 304 GET /user (::1) 22.09ms
+2025-12-21 14:21:35 - tornado.access                 - WARNING  - 404 GET /static/avatars/admin.png (::1) 3.79ms
+2025-12-21 14:21:35 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__1a41a386_da1a_49f5_bf83_403015197364__0 (::1) 1.16ms
+2025-12-21 14:21:35 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__6b04165e_fd72_435a_be79_bc2d3191cd31__1 (::1) 1.01ms
+2025-12-21 14:21:36 - tornado.access                 - INFO     - 304 GET /user/profile (::1) 19.62ms
+2025-12-21 14:21:36 - tornado.access                 - WARNING  - 404 GET /static/avatars/admin.png (::1) 2.53ms
+2025-12-21 14:21:36 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__25910f20_4fcb_49f0_b0b5_36329de8a7b8__0 (::1) 1.20ms
+2025-12-21 14:21:36 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__1a9125fd_e2f9_483c_abd3_e5d877261b11__1 (::1) 2.48ms
+2025-12-21 14:21:37 - tornado.access                 - INFO     - 304 GET /user (::1) 23.03ms
+2025-12-21 14:21:37 - tornado.access                 - WARNING  - 404 GET /static/avatars/admin.png (::1) 3.55ms
+2025-12-21 14:21:37 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__61e80121_14b1_4387_9d85_6d20ee7b2ee0__0 (::1) 1.47ms
+2025-12-21 14:21:37 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__376a875c_45ad_476d_be78_ef68ce440263__1 (::1) 0.81ms
+2025-12-21 14:21:44 - tornado.application            - ERROR    - Uncaught exception GET /ranking (::1)
+HTTPServerRequest(protocol='http', host='localhost:8888', method='GET', uri='/ranking', version='HTTP/1.1', remote_ip='::1')
+Traceback (most recent call last):
+  File "C:\data\Tornado_bbs\.venv\Lib\site-packages\tornado\web.py", line 1859, in _execute
+    result = await result
+             ^^^^^^^^^^^^
+  File "C:\data\Tornado_bbs\handlers\ranking.py", line 9, in get
+    rank_data = await RankingService.get_ranking_data()
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\data\Tornado_bbs\services\ranking_service.py", line 127, in get_ranking_data
+    hot_authors = await RankingService.get_hot_authors()
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\data\Tornado_bbs\services\ranking_service.py", line 81, in get_hot_authors
+    user_ranking = await db.query.get_user_ranking(limit=limit)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\data\Tornado_bbs\database\queries.py", line 661, in get_user_ranking
+    return await self.statistics.get_user_ranking(limit)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\data\Tornado_bbs\database\queries.py", line 563, in get_user_ranking
+    return await self.db.fetchall(sql, (limit,))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\data\Tornado_bbs\database\__init__.py", line 157, in fetchall
+    await cursor.execute(sql, args or ())
+  File "C:\data\Tornado_bbs\.venv\Lib\site-packages\aiomysql\cursors.py", line 239, in execute
+    await self._query(query)
+  File "C:\data\Tornado_bbs\.venv\Lib\site-packages\aiomysql\cursors.py", line 457, in _query
+    await conn.query(q)
+  File "C:\data\Tornado_bbs\.venv\Lib\site-packages\aiomysql\connection.py", line 469, in query
+    await self._read_query_result(unbuffered=unbuffered)
+  File "C:\data\Tornado_bbs\.venv\Lib\site-packages\aiomysql\connection.py", line 683, in _read_query_result
+    await result.read()
+  File "C:\data\Tornado_bbs\.venv\Lib\site-packages\aiomysql\connection.py", line 1164, in read
+    first_packet = await self.connection._read_packet()
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\data\Tornado_bbs\.venv\Lib\site-packages\aiomysql\connection.py", line 652, in _read_packet
+    packet.raise_for_error()
+    ~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\data\Tornado_bbs\.venv\Lib\site-packages\pymysql\protocol.py", line 219, in raise_for_error
+    err.raise_mysql_exception(self._data)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "C:\data\Tornado_bbs\.venv\Lib\site-packages\pymysql\err.py", line 150, in raise_mysql_exception
+    raise errorclass(errno, errval)
+pymysql.err.OperationalError: (1054, "Unknown column 'u.last_login_ip' in 'field list'")
+2025-12-21 14:21:44 - tornado.access                 - ERROR    - 500 GET /ranking (::1) 11.44ms
+2025-12-21 14:21:44 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__84b02c67_dbbe_44fa_84e5_115bf7ca788e__0 (::1) 0.83ms
+2025-12-21 14:21:44 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__0f6936e7_ab14_4546_8381_71d2153977b2__1 (::1) 0.74ms
+2025-12-21 14:21:53 - tornado_bbs.app                - INFO     - 正在关闭数据库连接...
+2025-12-21 14:21:53 - tornado_bbs.database.core      - INFO     - PASS: 数据库连接已关闭
+2025-12-21 14:21:53 - tornado_bbs.app                - INFO     - 数据库连接已关闭
+2025-12-21 14:22:54 - tornado_bbs.app                - INFO     - 跳过数据库初始化，直接连接...
+2025-12-21 14:22:54 - tornado_bbs.database.core      - INFO     - ✅ 数据库已存在，成功连接到: localhost:3306/tornado_bbs
+2025-12-21 14:22:54 - tornado_bbs.app                - INFO     - 正在测试数据库...
+2025-12-21 14:24:30 - tornado.general                - INFO     - C:\data\Tornado_bbs\database\queries.py modified; restarting server
+2025-12-21 14:24:35 - tornado_bbs.app                - INFO     - 跳过数据库初始化，直接连接...
+2025-12-21 14:24:35 - tornado_bbs.database.core      - INFO     - ✅ 数据库已存在，成功连接到: localhost:3306/tornado_bbs
+2025-12-21 14:24:35 - tornado_bbs.app                - INFO     - 正在测试数据库...
+2025-12-21 14:24:35 - tornado.access                 - INFO     - 200 GET /ranking (::1) 11.54ms
+2025-12-21 14:24:35 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__a4265245_d003_4f1e_9da1_f0eadb275027__0 (::1) 2.19ms
+2025-12-21 14:24:35 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__61e6c09b_6141_41a4_889a_282e14aa1e81__1 (::1) 0.63ms
+2025-12-21 14:24:37 - tornado.access                 - INFO     - 304 GET /ranking (::1) 6.69ms
+2025-12-21 14:24:37 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__69067590_5a49_4dd9_b23d_e6b76d865d82__0 (::1) 2.84ms
+2025-12-21 14:24:37 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__248a2ee4_a346_4f13_97c4_a679c4a1f89a__1 (::1) 1.80ms
+2025-12-21 14:24:37 - tornado.access                 - INFO     - 304 GET / (::1) 16.53ms
+2025-12-21 14:24:38 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__7614e841_14b1_40e1_98c5_45fa49f88657__0 (::1) 1.29ms
+2025-12-21 14:24:38 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__5d49ffc8_1d01_4bd6_b31b_b59c9b360392__1 (::1) 1.88ms
+2025-12-21 14:24:39 - tornado.access                 - INFO     - 304 GET /user (::1) 12.02ms
+2025-12-21 14:24:39 - tornado.access                 - WARNING  - 404 GET /static/avatars/admin.png (::1) 1.42ms
+2025-12-21 14:24:39 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__9a069766_c006_4594_9077_3bdd27a3f471__0 (::1) 0.60ms
+2025-12-21 14:24:39 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__03801f26_96fa_42d7_9d74_33438d2c1421__1 (::1) 0.96ms
+2025-12-21 14:27:18 - tornado.general                - INFO     - C:\data\Tornado_bbs\database\__init__.py modified; restarting server
+2025-12-21 14:27:18 - tornado_bbs.app                - INFO     - 跳过数据库初始化，直接连接...
+2025-12-21 14:27:18 - tornado_bbs.database.core      - INFO     - ✅ 数据库已存在，成功连接到: localhost:3306/tornado_bbs
+2025-12-21 14:27:18 - tornado_bbs.app                - INFO     - 正在测试数据库...
+2025-12-21 14:27:29 - tornado_bbs.app                - INFO     - 跳过数据库初始化，直接连接...
+2025-12-21 14:27:29 - tornado_bbs.database.core      - INFO     - ✅ 数据库已存在，成功连接到: localhost:3306/tornado_bbs
+2025-12-21 14:27:29 - tornado_bbs.app                - INFO     - 正在测试数据库...
+2025-12-21 14:27:29 - tornado_bbs.app                - ERROR    - 应用初始化失败: [WinError 10048] 通常每个套接字地址(协议/网络地址/端口)只允许使用一次。
+2025-12-21 14:27:29 - tornado_bbs.app                - INFO     - 正在关闭数据库连接...
+2025-12-21 14:27:29 - tornado_bbs.database.core      - INFO     - PASS: 数据库连接已关闭
+2025-12-21 14:27:29 - tornado_bbs.app                - INFO     - 数据库连接已关闭
+2025-12-21 14:27:43 - tornado_bbs.app                - INFO     - 跳过数据库初始化，直接连接...
+2025-12-21 14:27:43 - tornado_bbs.database.core      - INFO     - ✅ 数据库已存在，成功连接到: localhost:3306/tornado_bbs
+2025-12-21 14:27:43 - tornado_bbs.app                - INFO     - 正在测试数据库...
+2025-12-21 14:27:43 - tornado_bbs.app                - ERROR    - 应用初始化失败: [WinError 10048] 通常每个套接字地址(协议/网络地址/端口)只允许使用一次。
+2025-12-21 14:27:43 - tornado_bbs.app                - INFO     - 正在关闭数据库连接...
+2025-12-21 14:27:43 - tornado_bbs.database.core      - INFO     - PASS: 数据库连接已关闭
+2025-12-21 14:27:43 - tornado_bbs.app                - INFO     - 数据库连接已关闭
+2025-12-21 14:28:03 - tornado_bbs.app                - INFO     - 跳过数据库初始化，直接连接...
+2025-12-21 14:28:03 - tornado_bbs.database.core      - INFO     - ✅ 数据库已存在，成功连接到: localhost:3306/tornado_bbs
+2025-12-21 14:28:03 - tornado_bbs.app                - INFO     - 正在测试数据库...
+2025-12-21 14:28:56 - tornado_bbs.app                - INFO     - 正在关闭数据库连接...
+2025-12-21 14:28:56 - tornado_bbs.database.core      - INFO     - PASS: 数据库连接已关闭
+2025-12-21 14:28:56 - tornado_bbs.app                - INFO     - 数据库连接已关闭
+2025-12-21 15:11:16 - tornado_bbs.app                - INFO     - 跳过数据库初始化，直接连接...
+2025-12-21 15:11:16 - tornado_bbs.database.core      - INFO     - ✅ 数据库已存在，成功连接到: localhost:3306/tornado_bbs
+2025-12-21 15:11:16 - tornado_bbs.app                - INFO     - 正在测试数据库...
+2025-12-21 15:11:16 - tornado_bbs.database.maintenance - ERROR    - ❌ 数据库健康检查失败: 'Database' object has no attribute 'fetchone'
+2025-12-21 15:11:16 - tornado_bbs.database.maintenance - ERROR    - 检查表存在失败: 'Database' object has no attribute 'fetchone'
+2025-12-21 15:11:16 - tornado_bbs.database.maintenance - ERROR    - 检查表存在失败: 'Database' object has no attribute 'fetchone'
+2025-12-21 15:11:16 - tornado_bbs.database.maintenance - ERROR    - 检查表存在失败: 'Database' object has no attribute 'fetchone'
+2025-12-21 15:11:16 - tornado_bbs.database.maintenance - ERROR    - 检查表存在失败: 'Database' object has no attribute 'fetchone'
+2025-12-21 15:11:16 - tornado_bbs.database.maintenance - ERROR    - 检查表存在失败: 'Database' object has no attribute 'fetchone'
+2025-12-21 15:11:16 - tornado_bbs.database.maintenance - ERROR    - 检查表存在失败: 'Database' object has no attribute 'fetchone'
+2025-12-21 15:11:16 - tornado_bbs.database.maintenance - ERROR    - 检查表存在失败: 'Database' object has no attribute 'fetchone'
+2025-12-21 15:11:16 - tornado_bbs.database.maintenance - ERROR    - 获取数据库信息失败: 'Database' object has no attribute 'fetchone'
+2025-12-21 15:11:17 - tornado.application            - ERROR    - Uncaught exception GET / (::1)
+HTTPServerRequest(protocol='http', host='localhost:8888', method='GET', uri='/', version='HTTP/1.1', remote_ip='::1')
+Traceback (most recent call last):
+  File "C:\data\Tornado_bbs\.venv\Lib\site-packages\tornado\web.py", line 1859, in _execute
+    result = await result
+             ^^^^^^^^^^^^
+  File "C:\data\Tornado_bbs\handlers\index.py", line 15, in get
+    posts_result = await PostService.get_posts_with_pagination(page=page, page_size=10)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\data\Tornado_bbs\services\post_service.py", line 19, in get_posts_with_pagination
+    posts_data = await db.query.get_posts(page=page, page_size=page_size)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\data\Tornado_bbs\database\queries.py", line 675, in get_posts
+    return await self.post.get_posts(page=page, page_size=page_size)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\data\Tornado_bbs\database\queries.py", line 115, in get_posts
+    posts = await self.db.fetchall(sql, (status, is_passed, page_size, offset))
+                  ^^^^^^^^^^^^^^^^
+AttributeError: 'Database' object has no attribute 'fetchall'
+2025-12-21 15:11:17 - tornado.access                 - ERROR    - 500 GET / (::1) 3.36ms
+2025-12-21 15:11:17 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__0f3715d6_1401_4831_852c_9d4038152f00__0 (::1) 1.11ms
+2025-12-21 15:11:17 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__30638c37_1e54_404c_8344_64aa13f9e0ae__1 (::1) 0.53ms
+2025-12-21 15:11:36 - tornado.general                - INFO     - C:\data\Tornado_bbs\database\__init__.py modified; restarting server
+2025-12-21 15:11:36 - tornado_bbs.app                - INFO     - 跳过数据库初始化，直接连接...
+2025-12-21 15:11:36 - tornado_bbs.database.core      - INFO     - ✅ 数据库已存在，成功连接到: localhost:3306/tornado_bbs
+2025-12-21 15:11:36 - tornado_bbs.app                - INFO     - 正在测试数据库...
+2025-12-21 15:11:37 - tornado.access                 - INFO     - 200 GET / (::1) 11.28ms
+2025-12-21 15:11:37 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__28cac6e1_878e_4b63_9ab2_b36054eea8b5__0 (::1) 3.09ms
+2025-12-21 15:11:37 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__f7bd647d_2e27_4289_a8f7_71f47bf41982__1 (::1) 2.60ms
+2025-12-21 15:11:58 - tornado.access                 - INFO     - 200 GET /post/create (::1) 5.28ms
+2025-12-21 15:11:58 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__3422ee6d_5d56_406c_b386_7a2b23d1f7e6__0 (::1) 1.85ms
+2025-12-21 15:11:58 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__b5e88c16_c503_4dee_b09f_1b89f7f3d084__1 (::1) 0.49ms
+2025-12-21 15:12:00 - tornado.access                 - INFO     - 304 GET / (::1) 34.44ms
+2025-12-21 15:12:00 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__6b308cbb_27d4_4eeb_afb2_23d6fd780698__0 (::1) 3.27ms
+2025-12-21 15:12:00 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__03bfd1d5_5ddb_4ed5_82df_c9721df818bf__1 (::1) 1.89ms
+2025-12-21 15:12:29 - tornado.access                 - INFO     - 304 GET / (::1) 12.92ms
+2025-12-21 15:12:29 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__05bd164f_3997_422a_bc07_f33187d5147f__0 (::1) 3.66ms
+2025-12-21 15:12:29 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__2a9a452a_0f98_4caa_bd32_6ff27b12992d__1 (::1) 0.93ms
+2025-12-21 15:12:35 - tornado_bbs.app                - INFO     - 跳过数据库初始化，直接连接...
+2025-12-21 15:12:35 - tornado_bbs.database.core      - INFO     - ✅ 数据库已存在，成功连接到: localhost:3306/tornado_bbs
+2025-12-21 15:12:35 - tornado_bbs.app                - INFO     - 正在测试数据库...
+2025-12-21 15:12:35 - tornado_bbs.app                - ERROR    - 应用初始化失败: [WinError 10048] 通常每个套接字地址(协议/网络地址/端口)只允许使用一次。
+2025-12-21 15:12:35 - tornado_bbs.app                - INFO     - 正在关闭数据库连接...
+2025-12-21 15:12:35 - tornado_bbs.database.core      - INFO     - PASS: 数据库连接已关闭
+2025-12-21 15:12:35 - tornado_bbs.app                - INFO     - 数据库连接已关闭
+2025-12-21 15:12:39 - tornado_bbs.app                - INFO     - 跳过数据库初始化，直接连接...
+2025-12-21 15:12:39 - tornado_bbs.database.core      - INFO     - ✅ 数据库已存在，成功连接到: localhost:3306/tornado_bbs
+2025-12-21 15:12:39 - tornado_bbs.app                - INFO     - 正在测试数据库...
+2025-12-21 15:12:41 - tornado.access                 - INFO     - 304 GET / (::1) 18.81ms
+2025-12-21 15:12:41 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__6bb815dd_2344_4a94_a625_628518a3414a__0 (::1) 2.69ms
+2025-12-21 15:12:41 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__e791366b_40bc_41dd_aa9e_558ca90fb5fe__1 (::1) 1.99ms
+2025-12-21 15:12:51 - tornado.general                - INFO     - C:\data\Tornado_bbs\database\__init__.py modified; restarting server
+2025-12-21 15:12:51 - tornado_bbs.app                - INFO     - 跳过数据库初始化，直接连接...
+2025-12-21 15:12:51 - tornado_bbs.database.core      - INFO     - ✅ 数据库已存在，成功连接到: localhost:3306/tornado_bbs
+2025-12-21 15:12:51 - tornado_bbs.app                - INFO     - 正在测试数据库...
+2025-12-21 15:12:51 - tornado_bbs.database.maintenance - ERROR    - 获取数据库信息失败: 'Database' object has no attribute 'fetchall'
+2025-12-21 15:12:51 - tornado.application            - ERROR    - Uncaught exception GET / (::1)
+HTTPServerRequest(protocol='http', host='localhost:8888', method='GET', uri='/', version='HTTP/1.1', remote_ip='::1')
+Traceback (most recent call last):
+  File "C:\data\Tornado_bbs\.venv\Lib\site-packages\tornado\web.py", line 1859, in _execute
+    result = await result
+             ^^^^^^^^^^^^
+  File "C:\data\Tornado_bbs\handlers\index.py", line 15, in get
+    posts_result = await PostService.get_posts_with_pagination(page=page, page_size=10)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\data\Tornado_bbs\services\post_service.py", line 19, in get_posts_with_pagination
+    posts_data = await db.query.get_posts(page=page, page_size=page_size)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\data\Tornado_bbs\database\queries.py", line 675, in get_posts
+    return await self.post.get_posts(page=page, page_size=page_size)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\data\Tornado_bbs\database\queries.py", line 115, in get_posts
+    posts = await self.db.fetchall(sql, (status, is_passed, page_size, offset))
+                  ^^^^^^^^^^^^^^^^
+AttributeError: 'Database' object has no attribute 'fetchall'. Did you mean: 'fetchone'?
+2025-12-21 15:12:51 - tornado.access                 - ERROR    - 500 GET / (::1) 8.90ms
+2025-12-21 15:12:51 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__6f20cc8e_1517_445e_aafe_0b92aa0a37d6__0 (::1) 1.04ms
+2025-12-21 15:12:51 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__aa459ef6_e186_4b87_a1fd_b87ad5cd21a8__1 (::1) 0.68ms
+2025-12-21 15:13:06 - tornado.general                - INFO     - C:\data\Tornado_bbs\database\__init__.py modified; restarting server
+2025-12-21 15:13:06 - tornado_bbs.app                - INFO     - 跳过数据库初始化，直接连接...
+2025-12-21 15:13:06 - tornado_bbs.database.core      - INFO     - ✅ 数据库已存在，成功连接到: localhost:3306/tornado_bbs
+2025-12-21 15:13:06 - tornado_bbs.app                - INFO     - 正在测试数据库...
+2025-12-21 15:15:23 - tornado.general                - INFO     - C:\data\Tornado_bbs\database\maintenance.py modified; restarting server
+2025-12-21 15:15:23 - tornado_bbs.app                - INFO     - 跳过数据库初始化，直接连接...
+2025-12-21 15:15:23 - tornado_bbs.database.core      - INFO     - ✅ 数据库已存在，成功连接到: localhost:3306/tornado_bbs
+2025-12-21 15:15:23 - tornado_bbs.app                - INFO     - 正在测试数据库...
+2025-12-21 15:15:23 - tornado_bbs.database.maintenance - ERROR    - ❌ 数据库健康检查失败: 'Database' object has no attribute 'fetchone'
+2025-12-21 15:15:23 - tornado_bbs.database.maintenance - ERROR    - 检查表存在失败: 'Database' object has no attribute 'fetchone'
+2025-12-21 15:15:23 - tornado_bbs.database.maintenance - ERROR    - 检查表存在失败: 'Database' object has no attribute 'fetchone'
+2025-12-21 15:15:23 - tornado_bbs.database.maintenance - ERROR    - 检查表存在失败: 'Database' object has no attribute 'fetchone'
+2025-12-21 15:15:23 - tornado_bbs.database.maintenance - ERROR    - 检查表存在失败: 'Database' object has no attribute 'fetchone'
+2025-12-21 15:15:23 - tornado_bbs.database.maintenance - ERROR    - 检查表存在失败: 'Database' object has no attribute 'fetchone'
+2025-12-21 15:15:23 - tornado_bbs.database.maintenance - ERROR    - 检查表存在失败: 'Database' object has no attribute 'fetchone'
+2025-12-21 15:15:23 - tornado_bbs.database.maintenance - ERROR    - 检查表存在失败: 'Database' object has no attribute 'fetchone'
+2025-12-21 15:15:23 - tornado_bbs.database.maintenance - ERROR    - 获取数据库信息失败: 'Database' object has no attribute 'fetchone'
+2025-12-21 15:15:24 - tornado.application            - ERROR    - Uncaught exception GET / (::1)
+HTTPServerRequest(protocol='http', host='localhost:8888', method='GET', uri='/', version='HTTP/1.1', remote_ip='::1')
+Traceback (most recent call last):
+  File "C:\data\Tornado_bbs\.venv\Lib\site-packages\tornado\web.py", line 1859, in _execute
+    result = await result
+             ^^^^^^^^^^^^
+  File "C:\data\Tornado_bbs\handlers\index.py", line 15, in get
+    posts_result = await PostService.get_posts_with_pagination(page=page, page_size=10)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\data\Tornado_bbs\services\post_service.py", line 19, in get_posts_with_pagination
+    posts_data = await db.query.get_posts(page=page, page_size=page_size)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\data\Tornado_bbs\database\queries.py", line 675, in get_posts
+    return await self.post.get_posts(page=page, page_size=page_size)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\data\Tornado_bbs\database\queries.py", line 115, in get_posts
+    posts = await self.db.fetchall(sql, (status, is_passed, page_size, offset))
+                  ^^^^^^^^^^^^^^^^
+AttributeError: 'Database' object has no attribute 'fetchall'
+2025-12-21 15:15:24 - tornado.access                 - ERROR    - 500 GET / (::1) 4.88ms
+2025-12-21 15:15:24 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__e301a405_5c94_4a51_8a38_3e11354eb104__0 (::1) 0.78ms
+2025-12-21 15:15:24 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__bcd7149d_f15d_43b4_a013_3a4ad474a117__1 (::1) 0.59ms
+2025-12-21 15:15:25 - tornado.application            - ERROR    - Uncaught exception GET / (::1)
+HTTPServerRequest(protocol='http', host='localhost:8888', method='GET', uri='/', version='HTTP/1.1', remote_ip='::1')
+Traceback (most recent call last):
+  File "C:\data\Tornado_bbs\.venv\Lib\site-packages\tornado\web.py", line 1859, in _execute
+    result = await result
+             ^^^^^^^^^^^^
+  File "C:\data\Tornado_bbs\handlers\index.py", line 15, in get
+    posts_result = await PostService.get_posts_with_pagination(page=page, page_size=10)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\data\Tornado_bbs\services\post_service.py", line 19, in get_posts_with_pagination
+    posts_data = await db.query.get_posts(page=page, page_size=page_size)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\data\Tornado_bbs\database\queries.py", line 675, in get_posts
+    return await self.post.get_posts(page=page, page_size=page_size)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\data\Tornado_bbs\database\queries.py", line 115, in get_posts
+    posts = await self.db.fetchall(sql, (status, is_passed, page_size, offset))
+                  ^^^^^^^^^^^^^^^^
+AttributeError: 'Database' object has no attribute 'fetchall'
+2025-12-21 15:15:25 - tornado.access                 - ERROR    - 500 GET / (::1) 2.83ms
+2025-12-21 15:15:25 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__c2c4e321_4a65_4cc8_af1d_916ce89b2d04__0 (::1) 0.87ms
+2025-12-21 15:15:25 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__bdc0c461_d929_4620_ba32_43918a8d0eb3__1 (::1) 0.61ms
+2025-12-21 15:15:25 - tornado.application            - ERROR    - Uncaught exception GET / (::1)
+HTTPServerRequest(protocol='http', host='localhost:8888', method='GET', uri='/', version='HTTP/1.1', remote_ip='::1')
+Traceback (most recent call last):
+  File "C:\data\Tornado_bbs\.venv\Lib\site-packages\tornado\web.py", line 1859, in _execute
+    result = await result
+             ^^^^^^^^^^^^
+  File "C:\data\Tornado_bbs\handlers\index.py", line 15, in get
+    posts_result = await PostService.get_posts_with_pagination(page=page, page_size=10)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\data\Tornado_bbs\services\post_service.py", line 19, in get_posts_with_pagination
+    posts_data = await db.query.get_posts(page=page, page_size=page_size)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\data\Tornado_bbs\database\queries.py", line 675, in get_posts
+    return await self.post.get_posts(page=page, page_size=page_size)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\data\Tornado_bbs\database\queries.py", line 115, in get_posts
+    posts = await self.db.fetchall(sql, (status, is_passed, page_size, offset))
+                  ^^^^^^^^^^^^^^^^
+AttributeError: 'Database' object has no attribute 'fetchall'
+2025-12-21 15:15:25 - tornado.access                 - ERROR    - 500 GET / (::1) 2.07ms
+2025-12-21 15:15:25 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__7383e5e1_c6ec_4ed8_8337_21d477d74b9b__0 (::1) 0.56ms
+2025-12-21 15:15:25 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__ea545389_c384_41fd_a31c_cf437c973188__1 (::1) 0.49ms
+2025-12-21 15:15:25 - tornado.application            - ERROR    - Uncaught exception GET / (::1)
+HTTPServerRequest(protocol='http', host='localhost:8888', method='GET', uri='/', version='HTTP/1.1', remote_ip='::1')
+Traceback (most recent call last):
+  File "C:\data\Tornado_bbs\.venv\Lib\site-packages\tornado\web.py", line 1859, in _execute
+    result = await result
+             ^^^^^^^^^^^^
+  File "C:\data\Tornado_bbs\handlers\index.py", line 15, in get
+    posts_result = await PostService.get_posts_with_pagination(page=page, page_size=10)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\data\Tornado_bbs\services\post_service.py", line 19, in get_posts_with_pagination
+    posts_data = await db.query.get_posts(page=page, page_size=page_size)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\data\Tornado_bbs\database\queries.py", line 675, in get_posts
+    return await self.post.get_posts(page=page, page_size=page_size)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\data\Tornado_bbs\database\queries.py", line 115, in get_posts
+    posts = await self.db.fetchall(sql, (status, is_passed, page_size, offset))
+                  ^^^^^^^^^^^^^^^^
+AttributeError: 'Database' object has no attribute 'fetchall'
+2025-12-21 15:15:25 - tornado.access                 - ERROR    - 500 GET / (::1) 2.25ms
+2025-12-21 15:15:25 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__d76c9811_6b85_4efe_9d13_2d46a923ade1__0 (::1) 1.54ms
+2025-12-21 15:15:25 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__5f1ef71c_701c_4422_8d0a_54c5d49d7cec__1 (::1) 1.23ms
+2025-12-21 15:15:42 - tornado.application            - ERROR    - Uncaught exception GET / (::1)
+HTTPServerRequest(protocol='http', host='localhost:8888', method='GET', uri='/', version='HTTP/1.1', remote_ip='::1')
+Traceback (most recent call last):
+  File "C:\data\Tornado_bbs\.venv\Lib\site-packages\tornado\web.py", line 1859, in _execute
+    result = await result
+             ^^^^^^^^^^^^
+  File "C:\data\Tornado_bbs\handlers\index.py", line 15, in get
+    posts_result = await PostService.get_posts_with_pagination(page=page, page_size=10)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\data\Tornado_bbs\services\post_service.py", line 19, in get_posts_with_pagination
+    posts_data = await db.query.get_posts(page=page, page_size=page_size)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\data\Tornado_bbs\database\queries.py", line 675, in get_posts
+    return await self.post.get_posts(page=page, page_size=page_size)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\data\Tornado_bbs\database\queries.py", line 115, in get_posts
+    posts = await self.db.fetchall(sql, (status, is_passed, page_size, offset))
+                  ^^^^^^^^^^^^^^^^
+AttributeError: 'Database' object has no attribute 'fetchall'
+2025-12-21 15:15:42 - tornado.access                 - ERROR    - 500 GET / (::1) 2.71ms
+2025-12-21 15:15:42 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__25c142a3_9307_4222_835e_a9ee7b9c5428__0 (::1) 1.47ms
+2025-12-21 15:15:42 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__e267a759_506c_4c10_a831_f311d27ea0d5__1 (::1) 0.48ms
+2025-12-21 15:15:43 - tornado.application            - ERROR    - Uncaught exception GET / (::1)
+HTTPServerRequest(protocol='http', host='localhost:8888', method='GET', uri='/', version='HTTP/1.1', remote_ip='::1')
+Traceback (most recent call last):
+  File "C:\data\Tornado_bbs\.venv\Lib\site-packages\tornado\web.py", line 1859, in _execute
+    result = await result
+             ^^^^^^^^^^^^
+  File "C:\data\Tornado_bbs\handlers\index.py", line 15, in get
+    posts_result = await PostService.get_posts_with_pagination(page=page, page_size=10)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\data\Tornado_bbs\services\post_service.py", line 19, in get_posts_with_pagination
+    posts_data = await db.query.get_posts(page=page, page_size=page_size)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\data\Tornado_bbs\database\queries.py", line 675, in get_posts
+    return await self.post.get_posts(page=page, page_size=page_size)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\data\Tornado_bbs\database\queries.py", line 115, in get_posts
+    posts = await self.db.fetchall(sql, (status, is_passed, page_size, offset))
+                  ^^^^^^^^^^^^^^^^
+AttributeError: 'Database' object has no attribute 'fetchall'
+2025-12-21 15:15:43 - tornado.access                 - ERROR    - 500 GET / (::1) 3.26ms
+2025-12-21 15:15:43 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__8d19950c_7735_48e9_8e73_3faa30a6d070__0 (::1) 0.54ms
+2025-12-21 15:15:43 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__1420cc9b_a34f_4d51_a187_31af4bb11bd4__1 (::1) 0.63ms
+2025-12-21 15:15:43 - tornado.application            - ERROR    - Uncaught exception GET / (::1)
+HTTPServerRequest(protocol='http', host='localhost:8888', method='GET', uri='/', version='HTTP/1.1', remote_ip='::1')
+Traceback (most recent call last):
+  File "C:\data\Tornado_bbs\.venv\Lib\site-packages\tornado\web.py", line 1859, in _execute
+    result = await result
+             ^^^^^^^^^^^^
+  File "C:\data\Tornado_bbs\handlers\index.py", line 15, in get
+    posts_result = await PostService.get_posts_with_pagination(page=page, page_size=10)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\data\Tornado_bbs\services\post_service.py", line 19, in get_posts_with_pagination
+    posts_data = await db.query.get_posts(page=page, page_size=page_size)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\data\Tornado_bbs\database\queries.py", line 675, in get_posts
+    return await self.post.get_posts(page=page, page_size=page_size)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\data\Tornado_bbs\database\queries.py", line 115, in get_posts
+    posts = await self.db.fetchall(sql, (status, is_passed, page_size, offset))
+                  ^^^^^^^^^^^^^^^^
+AttributeError: 'Database' object has no attribute 'fetchall'
+2025-12-21 15:15:43 - tornado.access                 - ERROR    - 500 GET / (::1) 4.07ms
+2025-12-21 15:15:43 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__1834b06a_3c36_45f4_ae38_99e942189f88__0 (::1) 0.55ms
+2025-12-21 15:15:43 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__cc4aa582_33a2_4a43_b5e6_a14dabd0727b__1 (::1) 0.43ms
+2025-12-21 15:15:44 - tornado.application            - ERROR    - Uncaught exception GET / (::1)
+HTTPServerRequest(protocol='http', host='localhost:8888', method='GET', uri='/', version='HTTP/1.1', remote_ip='::1')
+Traceback (most recent call last):
+  File "C:\data\Tornado_bbs\.venv\Lib\site-packages\tornado\web.py", line 1859, in _execute
+    result = await result
+             ^^^^^^^^^^^^
+  File "C:\data\Tornado_bbs\handlers\index.py", line 15, in get
+    posts_result = await PostService.get_posts_with_pagination(page=page, page_size=10)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\data\Tornado_bbs\services\post_service.py", line 19, in get_posts_with_pagination
+    posts_data = await db.query.get_posts(page=page, page_size=page_size)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\data\Tornado_bbs\database\queries.py", line 675, in get_posts
+    return await self.post.get_posts(page=page, page_size=page_size)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\data\Tornado_bbs\database\queries.py", line 115, in get_posts
+    posts = await self.db.fetchall(sql, (status, is_passed, page_size, offset))
+                  ^^^^^^^^^^^^^^^^
+AttributeError: 'Database' object has no attribute 'fetchall'
+2025-12-21 15:15:44 - tornado.access                 - ERROR    - 500 GET / (::1) 2.63ms
+2025-12-21 15:15:44 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__5227b370_f9b3_42f8_860e_6fcc7d9fd353__0 (::1) 0.54ms
+2025-12-21 15:15:44 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__e902c136_94cb_4d66_99e4_119e930a9702__1 (::1) 0.41ms
+2025-12-21 15:16:08 - tornado.general                - INFO     - C:\data\Tornado_bbs\database\maintenance.py modified; restarting server
+2025-12-21 15:16:08 - tornado_bbs.app                - INFO     - 跳过数据库初始化，直接连接...
+2025-12-21 15:16:08 - tornado_bbs.database.core      - INFO     - ✅ 数据库已存在，成功连接到: localhost:3306/tornado_bbs
+2025-12-21 15:16:08 - tornado_bbs.app                - INFO     - 正在测试数据库...
+2025-12-21 15:16:08 - tornado.access                 - INFO     - 200 GET / (::1) 10.87ms
+2025-12-21 15:16:09 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__6050e429_e8a8_4076_97a5_4200d4255a2e__0 (::1) 1.81ms
+2025-12-21 15:16:09 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__ba747d37_2ab7_4383_b073_d3eedac5e9ae__1 (::1) 0.84ms
+2025-12-21 15:26:28 - tornado.general                - INFO     - C:\data\Tornado_bbs\database\migration.py modified; restarting server
+2025-12-21 19:00:51 - tornado_bbs.app                - INFO     - 跳过数据库初始化，直接连接...
+2025-12-21 19:00:51 - tornado_bbs.database.core      - INFO     - ✅ 数据库已存在，成功连接到: localhost:3306/tornado_bbs
+2025-12-21 19:00:51 - tornado_bbs.database.migration - INFO     - ✅ 迁移文件生成成功: c:\data\Tornado_bbs\database\migrations\001_initial.py
+2025-12-21 19:00:51 - tornado_bbs.app                - INFO     - 正在测试数据库...
+2025-12-21 19:01:05 - tornado_bbs.app                - INFO     - 正在关闭数据库连接...
+2025-12-21 19:01:05 - tornado_bbs.database.core      - INFO     - PASS: 数据库连接已关闭
+2025-12-21 19:01:05 - tornado_bbs.app                - INFO     - 数据库连接已关闭
+2025-12-21 19:03:41 - tornado_bbs.app                - INFO     - 正在初始化数据库...
+2025-12-21 19:03:41 - tornado_bbs.database.core      - INFO     - ✅ 数据库已存在，成功连接到: localhost:3306/tornado_bbs
+2025-12-21 19:03:41 - tornado_bbs.database.migration - INFO     - ✅ 迁移文件生成成功: C:\data\Tornado_bbs\database\migrations\001_initial.py
+2025-12-21 19:03:41 - database.delete                - WARNING  - ⚠️  正在删除所有表...
+2025-12-21 19:03:41 - database.delete                - INFO     - 🗑️  删除表: favorites
+2025-12-21 19:03:41 - database.delete                - INFO     - 🗑️  删除表: scores
+2025-12-21 19:03:41 - database.delete                - INFO     - 🗑️  删除表: comments
+2025-12-21 19:03:41 - database.delete                - INFO     - 🗑️  删除表: post_tags
+2025-12-21 19:03:41 - database.delete                - INFO     - 🗑️  删除表: posts
+2025-12-21 19:03:41 - database.delete                - INFO     - 🗑️  删除表: tags
+2025-12-21 19:03:41 - database.delete                - INFO     - 🗑️  删除表: users
+2025-12-21 19:03:41 - database.create                - INFO     - 📦 开始创建数据库表...
+2025-12-21 19:03:41 - database.create                - INFO     - ✅ 表创建成功: users
+2025-12-21 19:03:42 - database.create                - INFO     - ✅ 表创建成功: posts
+2025-12-21 19:03:42 - database.create                - INFO     - ✅ 表创建成功: tags
+2025-12-21 19:03:42 - database.create                - INFO     - ✅ 表创建成功: post_tags
+2025-12-21 19:03:42 - database.create                - INFO     - ✅ 表创建成功: comments
+2025-12-21 19:03:42 - database.create                - INFO     - ✅ 表创建成功: scores
+2025-12-21 19:03:42 - database.create                - INFO     - ✅ 表创建成功: favorites
+2025-12-21 19:03:42 - database.create                - INFO     - 表创建完成: 成功 7个, 失败 0个
+2025-12-21 19:03:42 - database.update                - INFO     - 🔄 数据库表已重置
+2025-12-21 19:03:42 - database.create                - INFO     - 开始初始化默认数据...
+2025-12-21 19:03:42 - database.create                - INFO     - ✅ 用户数据初始化完成
+2025-12-21 19:03:42 - database.create                - INFO     - ✅ 初始化 10 个常用标签
+2025-12-21 19:03:42 - database.create                - INFO     - ✅ 示例帖子初始化完成
+2025-12-21 19:03:42 - tornado_bbs.app                - INFO     - ✅ 数据库初始化完成
+2025-12-21 19:03:42 - tornado_bbs.app                - INFO     - 正在应用数据库迁移...
+2025-12-21 19:03:42 - tornado_bbs.app                - ERROR    - 应用初始化失败: 'Database' object has no attribute 'database_migration'
+2025-12-21 19:03:42 - tornado_bbs.app                - INFO     - 正在关闭数据库连接...
+2025-12-21 19:03:42 - tornado_bbs.database.core      - INFO     - PASS: 数据库连接已关闭
+2025-12-21 19:03:42 - tornado_bbs.app                - INFO     - 数据库连接已关闭
+2025-12-21 19:06:57 - tornado_bbs.app                - INFO     - 正在初始化数据库...
+2025-12-21 19:06:57 - tornado_bbs.database.core      - INFO     - ✅ 数据库已存在，成功连接到: localhost:3306/tornado_bbs
+2025-12-21 19:06:57 - tornado_bbs.database.migration - INFO     - ✅ 迁移文件生成成功: C:\data\Tornado_bbs\database\migrations\001_initial.py
+2025-12-21 19:06:57 - database.delete                - WARNING  - ⚠️  正在删除所有表...
+2025-12-21 19:06:57 - database.delete                - INFO     - 🗑️  删除表: favorites
+2025-12-21 19:06:57 - database.delete                - INFO     - 🗑️  删除表: scores
+2025-12-21 19:06:57 - database.delete                - INFO     - 🗑️  删除表: comments
+2025-12-21 19:06:57 - database.delete                - INFO     - 🗑️  删除表: post_tags
+2025-12-21 19:06:57 - database.delete                - INFO     - 🗑️  删除表: posts
+2025-12-21 19:06:57 - database.delete                - INFO     - 🗑️  删除表: tags
+2025-12-21 19:06:57 - database.delete                - INFO     - 🗑️  删除表: users
+2025-12-21 19:06:57 - database.create                - INFO     - 📦 开始创建数据库表...
+2025-12-21 19:06:58 - database.create                - INFO     - ✅ 表创建成功: users
+2025-12-21 19:06:58 - database.create                - INFO     - ✅ 表创建成功: posts
+2025-12-21 19:06:58 - database.create                - INFO     - ✅ 表创建成功: tags
+2025-12-21 19:06:58 - database.create                - INFO     - ✅ 表创建成功: post_tags
+2025-12-21 19:06:58 - database.create                - INFO     - ✅ 表创建成功: comments
+2025-12-21 19:06:58 - database.create                - INFO     - ✅ 表创建成功: scores
+2025-12-21 19:06:58 - database.create                - INFO     - ✅ 表创建成功: favorites
+2025-12-21 19:06:58 - database.create                - INFO     - 表创建完成: 成功 7个, 失败 0个
+2025-12-21 19:06:58 - database.update                - INFO     - 🔄 数据库表已重置
+2025-12-21 19:06:58 - database.create                - INFO     - 开始初始化默认数据...
+2025-12-21 19:06:58 - database.create                - INFO     - ✅ 用户数据初始化完成
+2025-12-21 19:06:58 - database.create                - INFO     - ✅ 初始化 10 个常用标签
+2025-12-21 19:06:58 - database.create                - INFO     - ✅ 示例帖子初始化完成
+2025-12-21 19:06:58 - tornado_bbs.app                - INFO     - ✅ 数据库初始化完成
+2025-12-21 19:06:58 - tornado_bbs.app                - INFO     - 正在应用数据库迁移...
+2025-12-21 19:06:58 - tornado_bbs.database.migration - INFO     - ✅ 迁移文件生成成功: C:\data\Tornado_bbs\database\migrations\001_initial.py
+2025-12-21 19:06:58 - tornado_bbs.database.migration - INFO     - 🔄 开始应用迁移: 001_initial - 创建初始表结构
+2025-12-21 19:06:58 - tornado_bbs.database.migration - INFO     - ✅ 创建表成功: users
+2025-12-21 19:06:58 - tornado_bbs.database.migration - INFO     - ✅ 创建表成功: posts
+2025-12-21 19:06:58 - tornado_bbs.database.migration - INFO     - ✅ 创建表成功: tags
+2025-12-21 19:06:58 - tornado_bbs.database.migration - INFO     - ✅ 创建表成功: post_tags
+2025-12-21 19:06:58 - tornado_bbs.database.migration - INFO     - ✅ 创建表成功: comments
+2025-12-21 19:06:58 - tornado_bbs.database.migration - INFO     - ✅ 创建表成功: scores
+2025-12-21 19:06:58 - tornado_bbs.database.migration - INFO     - ✅ 创建表成功: favorites
+2025-12-21 19:06:58 - tornado_bbs.database.migration - INFO     - ✅ 迁移应用成功: 001_initial - 创建初始表结构
+2025-12-21 19:06:58 - tornado_bbs.app                - INFO     - ✅ 数据库迁移应用成功
+2025-12-21 19:06:58 - tornado_bbs.app                - INFO     - 正在检查数据库迁移状态...
+2025-12-21 19:06:58 - tornado_bbs.database.migration - INFO     - ✅ 迁移文件生成成功: C:\data\Tornado_bbs\database\migrations\001_initial.py
+2025-12-21 19:06:58 - tornado_bbs.database.migration - INFO     - 📋 迁移状态:
+2025-12-21 19:06:58 - tornado_bbs.database.migration - INFO     -   001_initial - 创建初始表结构 ✅ 已应用
+2025-12-21 19:06:58 - tornado_bbs.app                - INFO     - 正在测试数据库...
+2025-12-21 19:07:01 - tornado_bbs.app                - INFO     - 正在关闭数据库连接...
+2025-12-21 19:07:01 - tornado_bbs.database.core      - INFO     - PASS: 数据库连接已关闭
+2025-12-21 19:07:01 - tornado_bbs.app                - INFO     - 数据库连接已关闭
+2025-12-21 19:07:05 - tornado_bbs.app                - INFO     - 正在初始化数据库...
+2025-12-21 19:07:05 - tornado_bbs.database.core      - INFO     - ✅ 数据库已存在，成功连接到: localhost:3306/tornado_bbs
+2025-12-21 19:07:05 - tornado_bbs.database.migration - INFO     - ✅ 迁移文件生成成功: C:\data\Tornado_bbs\database\migrations\001_initial.py
+2025-12-21 19:07:05 - database.delete                - WARNING  - ⚠️  正在删除所有表...
+2025-12-21 19:07:05 - database.delete                - INFO     - 🗑️  删除表: favorites
+2025-12-21 19:07:05 - database.delete                - INFO     - 🗑️  删除表: scores
+2025-12-21 19:07:05 - database.delete                - INFO     - 🗑️  删除表: comments
+2025-12-21 19:07:06 - database.delete                - INFO     - 🗑️  删除表: post_tags
+2025-12-21 19:07:06 - database.delete                - INFO     - 🗑️  删除表: posts
+2025-12-21 19:07:06 - database.delete                - INFO     - 🗑️  删除表: tags
+2025-12-21 19:07:06 - database.delete                - INFO     - 🗑️  删除表: users
+2025-12-21 19:07:06 - database.create                - INFO     - 📦 开始创建数据库表...
+2025-12-21 19:07:06 - database.create                - INFO     - ✅ 表创建成功: users
+2025-12-21 19:07:06 - database.create                - INFO     - ✅ 表创建成功: posts
+2025-12-21 19:07:06 - database.create                - INFO     - ✅ 表创建成功: tags
+2025-12-21 19:07:06 - database.create                - INFO     - ✅ 表创建成功: post_tags
+2025-12-21 19:07:06 - database.create                - INFO     - ✅ 表创建成功: comments
+2025-12-21 19:07:06 - database.create                - INFO     - ✅ 表创建成功: scores
+2025-12-21 19:07:06 - database.create                - INFO     - ✅ 表创建成功: favorites
+2025-12-21 19:07:06 - database.create                - INFO     - 表创建完成: 成功 7个, 失败 0个
+2025-12-21 19:07:06 - database.update                - INFO     - 🔄 数据库表已重置
+2025-12-21 19:07:06 - database.create                - INFO     - 开始初始化默认数据...
+2025-12-21 19:07:06 - database.create                - INFO     - ✅ 用户数据初始化完成
+2025-12-21 19:07:06 - database.create                - INFO     - ✅ 初始化 10 个常用标签
+2025-12-21 19:07:06 - database.create                - INFO     - ✅ 示例帖子初始化完成
+2025-12-21 19:07:06 - tornado_bbs.app                - INFO     - ✅ 数据库初始化完成
+2025-12-21 19:07:06 - tornado_bbs.app                - INFO     - 正在应用数据库迁移...
+2025-12-21 19:07:06 - tornado_bbs.database.migration - INFO     - ✅ 迁移文件生成成功: C:\data\Tornado_bbs\database\migrations\001_initial.py
+2025-12-21 19:07:06 - tornado_bbs.app                - INFO     - ✅ 数据库迁移应用成功
+2025-12-21 19:07:06 - tornado_bbs.app                - INFO     - 正在检查数据库迁移状态...
+2025-12-21 19:07:06 - tornado_bbs.database.migration - INFO     - ✅ 迁移文件生成成功: C:\data\Tornado_bbs\database\migrations\001_initial.py
+2025-12-21 19:07:06 - tornado_bbs.database.migration - INFO     - 📋 迁移状态:
+2025-12-21 19:07:06 - tornado_bbs.database.migration - INFO     -   001_initial - 创建初始表结构 ✅ 已应用
+2025-12-21 19:07:06 - tornado_bbs.app                - INFO     - 正在测试数据库...
+2025-12-21 19:07:10 - tornado_bbs.app                - INFO     - 正在关闭数据库连接...
+2025-12-21 19:07:10 - tornado_bbs.database.core      - INFO     - PASS: 数据库连接已关闭
+2025-12-21 19:07:10 - tornado_bbs.app                - INFO     - 数据库连接已关闭

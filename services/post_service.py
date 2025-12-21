@@ -11,6 +11,10 @@ class PostService:
     # 首页帖子列表
     @staticmethod
     async def get_posts_with_pagination(page: int = 1, page_size: int = 10) -> Dict[str, Any]:
+        # 确保数据库查询服务已初始化
+        if db.query is None:
+            await db.connect()
+        
         # 从数据库获取帖子列表
         posts_data = await db.query.get_posts(page=page, page_size=page_size)
         articles = posts_data['posts']
@@ -32,12 +36,21 @@ class PostService:
     @staticmethod
     async def get_hot_posts(days: int = 7, limit: int = 5) -> List[Dict]:
         """获取热门帖子"""
+
+        # 确保数据库查询服务已初始化
+        if db.query is None:
+            await db.connect()
+        
         hot_posts = await db.query.get_hot_posts(days=days, limit=limit)
         return PostService._format_posts(hot_posts)
 
     # 帖子总数统计信息
     @staticmethod
     async def get_site_statistics() -> Dict[str, int]:
+        # 确保数据库查询服务已初始化
+        if db.query is None:
+            await db.connect()
+        
         stats_data = await db.query.get_statistics()
         return {
             # 帖子总数
@@ -48,12 +61,20 @@ class PostService:
     # 热门标签列表
     @staticmethod
     async def get_hot_tags(limit: int = 10) -> List[Dict]:
+        # 确保数据库查询服务已初始化
+        if db.query is None:
+            await db.connect()
+        
         tags = await db.query.get_all_tags()
         return tags[:limit]  # 取前10个热门标签
 
     # 根据标签获取帖子列表
     @staticmethod
     async def get_posts_by_tag(tag_id: int, page: int = 1, page_size: int = 10) -> Dict[str, Any]:
+        # 确保数据库查询服务已初始化
+        if db.query is None:
+            await db.connect()
+        
         # 从数据库获取帖子列表
         posts_data = await db.query.get_posts_by_tag(tag_id=tag_id, page=page, page_size=page_size)
         articles = posts_data['posts']
@@ -74,6 +95,10 @@ class PostService:
     # 根据标签ID获取标签信息
     @staticmethod
     async def get_tag_by_id(tag_id: int) -> Optional[Dict]:
+        # 确保数据库查询服务已初始化
+        if db.query is None:
+            await db.connect()
+        
         # 从数据库获取所有标签
         tags = await db.query.get_all_tags()
         # 查找指定ID的标签
@@ -85,6 +110,10 @@ class PostService:
     # 根据帖子ID获取单个帖子
     @staticmethod
     async def get_post_by_id(post_id: int) -> Optional[Dict]:
+        # 确保数据库查询服务已初始化
+        if db.query is None:
+            await db.connect()
+        
         post = await db.query.get_post_by_id(post_id)
         if post:
             return PostService._format_posts([post])[0]  # 使用现有的格式化方法
@@ -257,5 +286,3 @@ class PostService:
         except Exception as e:
             logger.error(f"删除帖子失败: {e}")
             return False
-
-

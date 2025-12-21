@@ -4,8 +4,7 @@ import asyncio
 import os
 from urls import URLPatterns
 from config import APP_Config, MYSQL_Config
-from database import init_database, close_database, test_database
-from database.core import db
+from database import init_database, close_database, test_database, db
 # 配置日志系统
 import logging.handlers
 
@@ -64,17 +63,44 @@ def make_app():
 import argparse
 
 # 应用初始化函数(包括数据库初始化、应用创建、路由打印、IOLoop启动等)
-async def initialize_app(no_init_db: bool = False):
+async def initialize_app(no_init_db: bool = False, apply_migration: bool = False,
+                         apply_Status: bool = False,apply_rollback: bool = False):
     try:
         # 初始化数据库（包括连接、创建表、初始化数据）
-        if not no_init_db:
+        if no_init_db:
             app_logger.info("正在初始化数据库...")
             await init_database()
             app_logger.info("✅ 数据库初始化完成")
         else:
             app_logger.info("跳过数据库初始化，直接连接...")
             await db.connect()
-        
+        # 应用数据库迁移
+        if apply_migration:
+            # 应用数据库迁移
+            app_logger.info("正在应用数据库迁移...")
+            from database import database_migrate
+            success = await database_migrate()
+            if success:
+                app_logger.info("✅ 数据库迁移应用成功")
+            else:
+                app_logger.error("❌ 数据库迁移应用失败")
+        # 检查数据库迁移状态
+        if apply_Status:
+            # 检查数据库迁移状态
+            app_logger.info("正在检查数据库迁移状态...")
+            from database import database_migration_status
+            await database_migration_status()
+        # 回滚数据库迁移
+        if apply_rollback:
+
+            # 回滚数据库迁移
+            app_logger.info("正在回滚数据库迁移...")
+            from database import database_rollback
+            success = await database_rollback()
+            if success:
+                app_logger.info("✅ 数据库迁移回滚成功")
+            else:
+                app_logger.error("❌ 数据库迁移回滚失败")
         # 测试数据库连接和功能
         app_logger.info("正在测试数据库...")
         await test_database()
@@ -112,4 +138,5 @@ async def initialize_app(no_init_db: bool = False):
 
 if __name__ == "__main__":
     # 解析命令行参数
-    asyncio.run(initialize_app(no_init_db=False))
+    asyncio.run(initialize_app(no_init_db=True, apply_migration=True,
+    apply_Status=True,apply_rollback=False))

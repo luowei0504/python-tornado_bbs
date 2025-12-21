@@ -6,7 +6,7 @@ from .models import UserStatus, PostStatus, CommentStatus
 logger = logging.getLogger(__name__)
 
 #软删除
-class DeleteService:
+class DatabaseSoftDelete:
     def __init__(self, db):
         self.db = db
 
