@@ -4,33 +4,41 @@
 <!-- 我的关注 -->
 <article class="content-card">
     <header class="card-header">
-        <h2 class="card-title">关注的人</h2>
+        <h2 class="card-title">TA关注的人</h2>
+        <div class="card-subtitle">共关注 {{ len(following) }} 人</div>
     </header>
     <div class="card-body">
         {% if following %}
-            <ul class="following-list">
+            <div class="following-list">
                 {% for i, follow in enumerate(following) %}
-                    <li class="following-item fade-in" style="animation-delay: {{ i * 0.1 }}s;">
-                        <div class="following-avatar">
-                            {% if follow['avatar'] %}
-                                <img src="{{ follow['avatar'] }}" alt="{{ follow['username'] }}">
-                            {% else %}
-                                {{ follow['username'][0] }}
-                            {% end %}
-                        </div>
-                        <div class="following-info">
-                            <div class="following-username">{{ follow['username'] }}</div>
-                            <div class="following-level">等级 {{ follow['level'] }}</div>
-                        </div>
-                    </li>
+                    <div class="following-item fade-in" style="animation-delay: {{ i * 0.1 }}s;">
+                        <a href="/user/{{ follow['id'] }}" class="following-link" title="查看 {{ follow['username'] }} 的个人主页">
+                            <div class="following-avatar">
+                                {% if follow['avatar'] %}
+                                    <img src="{{ follow['avatar'] }}" alt="{{ follow['username'] }}">
+                                {% else %}
+                                    <div class="avatar-placeholder">{{ follow['username'][0] }}</div>
+                                {% end %}
+                            </div>
+                            <div class="following-info">
+                                <div class="following-username">{{ follow['username'] }}</div>
+                            </div>
+                            <div class="following-action">
+                                <button class="btn btn-sm btn-outline following-btn" data-user-id="{{ follow['id'] }}">已关注</button>
+                            </div>
+                        </a>
+                    </div>
                 {% end %}
-            </ul>
+            </div>
         {% else %}
             <div class="empty-state empty-following">
-                <p>还没有关注任何人</p>
+                <div class="empty-icon">👥</div>
+                <h3>还没有关注任何人</h3>
+                <p>关注感兴趣的用户，获取他们的最新动态</p>
                 <a href="/post" class="btn btn-primary">浏览文章</a>
             </div>
         {% end %}
+        <div class="list-footer">-到底了-</div>
     </div>
 </article>
 {% end %}

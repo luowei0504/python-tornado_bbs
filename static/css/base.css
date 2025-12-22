@@ -66,6 +66,7 @@ button:hover {
     transition: all 0.3s ease;
     cursor: pointer;
     font-size: 0.95rem;
+    border: none;
 }
 
 .btn-primary {
@@ -123,6 +124,27 @@ button:hover {
 
 .btn-success:hover {
     background: linear-gradient(135deg, var(--primary-hover) 0%, #68429a 100%);
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+}
+
+/* 小型按钮样式 */
+.btn-small {
+    padding: 6px 12px;
+    font-size: 0.85rem;
+    border-radius: 16px;
+}
+
+/* 次要按钮样式 */
+.btn-secondary {
+    background: var(--light-color);
+    color: var(--dark-color);
+    border: 1px solid #dee2e6;
+    box-shadow: var(--shadow-sm);
+}
+
+.btn-secondary:hover {
+    background: #e9ecef;
     box-shadow: var(--shadow-md);
     transform: translateY(-2px);
 }
@@ -497,52 +519,7 @@ button:hover {
 /*    color: white;*/
 /*}*/
 
-/* ===== 搜索区域样式 ===== */
-.search-section {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    flex: 1;
-    max-width: 400px;
-}
 
-/* ===== 搜索栏样式 ===== */
-.search-bar {
-    width: 100%;
-    height: 46px;
-    background: rgba(255, 255, 255, 0.12);
-    border-radius: 25px;
-    overflow: hidden;
-    backdrop-filter: blur(12px);
-    transition: all 0.3s ease;
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
-}
-
-.search-bar:hover,
-.search-bar:focus-within {
-    background: rgba(255, 255, 255, 0.18);
-    border-color: rgba(255, 255, 255, 0.4);
-    box-shadow: 0 4px 20px rgba(102, 126, 234, 0.25);
-    transform: translateY(-2px);
-}
-
-.search-bar input {
-    width: 100%;
-    height: 100%;
-    border: none;
-    outline: none;
-    background: transparent;
-    color: #fff;
-    padding: 0 24px;
-    font-size: 0.95rem;
-    font-weight: 400;
-}
-
-.search-bar input::placeholder {
-    color: rgba(255, 255, 255, 0.8);
-    opacity: 1;
-}
 
 /* ===== 模态框样式 ===== */
 .modal {
@@ -650,27 +627,7 @@ body.modal-open {
     overflow: hidden;
 }
 
-/* ===== 搜索按钮样式 ===== */
-.search-btn {
-    margin-left: 10px;
-    padding: 0 24px;
-    height: 42px;
-    background: linear-gradient(135deg, rgba(255, 255, 255, 0.25), rgba(255, 255, 255, 0.15));
-    color: #fff;
-    border: none;
-    cursor: pointer;
-    font-weight: 600;
-    border-radius: 25px;
-    transition: all 0.3s ease;
-    writing-mode: horizontal-tb;
-    text-orientation: mixed;
-}
 
-.search-btn:hover {
-    background: linear-gradient(135deg, rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0.25));
-    transform: translateY(-2px) scale(1.03);
-    box-shadow: 0 4px 20px rgba(102, 126, 234, 0.25);
-}
 
 /* ===== 响应式设计 ===== */
 /* 中等屏幕 (平板, 768px 以下) */
@@ -705,21 +662,7 @@ body.modal-open {
         margin: 0 auto;
     }
     
-    /* 搜索区域 */
-    .search-section {
-        max-width: 100%;
-        order: 3;
-        margin-top: 5px;
-    }
-    
-    /* 搜索按钮纵向显示 */
-    .search-btn {
-        writing-mode: vertical-rl;
-        text-orientation: mixed;
-        padding: 8px 8px;
-        height: auto;
-        width: 42px;
-    }
+
     
     /* 下拉菜单 */
     .dropdown-content {
@@ -774,10 +717,7 @@ body.modal-open {
         font-size: 0.95rem;
     }
     
-    /* 搜索栏 */
-    .search-bar {
-        height: 40px;
-    }
+
     
     /* 页脚 */
     .footer {

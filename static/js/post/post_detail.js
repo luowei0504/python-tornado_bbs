@@ -114,18 +114,120 @@ document.addEventListener('DOMContentLoaded', function() {
     // 关注按钮事件
     const followBtn = document.querySelector('.btn-follow');
     if (followBtn) {
-        followBtn.addEventListener('click', function() {
-            // 这里可以添加关注功能的AJAX请求
-            if (followBtn.textContent.includes('关注')) {
-                followBtn.textContent = '已关注';
-                followBtn.style.background = '#f0f0f0';
-                followBtn.style.color = '#666';
-            } else {
-                followBtn.textContent = '➕ 关注';
-                followBtn.style.background = 'linear-gradient(135deg, #6a11cb, #2575fc)';
-                followBtn.style.color = '#fff';
+        followBtn.addEventListener('click', async function() {
+            const userId = this.getAttribute('data-user-id');
+            const username = this.getAttribute('data-username');
+            
+            if (!userId) return;
+            
+            // 判断当前是关注还是取消关注
+            const isFollowing = this.textContent.includes('已关注');
+            const action = isFollowing ? 'unfollow' : 'follow';
+            
+            try {
+                const response = await fetch('/api/user/follow', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                    },
+                    body: `target_user_id=${userId}&action=${action}`
+                });
+                
+                if (response.ok) {
+                    const data = await response.json();
+                    if (data.success) {
+                        // 更新按钮样式和文本
+                        if (action === 'follow') {
+                            this.textContent = '✅ 已关注';
+                            this.style.background = '#f0f0f0';
+                            this.style.color = '#666';
+                            
+                            // 更新粉丝数显示
+                            updateFollowerCount(1);
+                        } else {
+                            this.textContent = '➕ 关注';
+                            this.style.background = '';
+                            this.style.color = '';
+                            
+                            // 更新粉丝数显示
+                            updateFollowerCount(-1);
+                        }
+                        
+                        // 显示成功消息
+                        showNotification(data.message, 'success');
+                    } else {
+                        showNotification('操作失败: ' + (data.message || '未知错误'), 'error');
+                    }
+                } else {
+                    showNotification('请求失败，请稍后重试', 'error');
+                }
+            } catch (error) {
+                console.error('关注请求失败:', error);
+                showNotification('网络错误，请稍后重试', 'error');
             }
         });
+    }
+    
+    // 更新粉丝数显示
+    function updateFollowerCount(change) {
+        const authorStats = document.querySelector('.author-stats');
+        if (authorStats) {
+            const followerSpan = Array.from(authorStats.children).find(span => 
+                span.textContent.includes('粉丝数')
+            );
+            if (followerSpan) {
+                const currentCount = parseInt(followerSpan.textContent.match(/粉丝数: (\d+)/)[1]);
+                const newCount = Math.max(0, currentCount + change);
+                followerSpan.textContent = `粉丝数: ${newCount}`;
+            }
+        }
+    }
+    
+    // 显示通知消息
+    function showNotification(message, type = 'info') {
+        // 创建通知元素
+        const notification = document.createElement('div');
+        notification.className = `notification notification-${type}`;
+        notification.textContent = message;
+        
+        // 设置样式
+        notification.style.position = 'fixed';
+        notification.style.top = '20px';
+        notification.style.right = '20px';
+        notification.style.padding = '10px 20px';
+        notification.style.borderRadius = '4px';
+        notification.style.color = '#fff';
+        notification.style.zIndex = '1000';
+        notification.style.opacity = '0';
+        notification.style.transition = 'opacity 0.3s ease';
+        
+        // 根据类型设置背景色
+        switch (type) {
+            case 'success':
+                notification.style.backgroundColor = '#4caf50';
+                break;
+            case 'error':
+                notification.style.backgroundColor = '#f44336';
+                break;
+            default:
+                notification.style.backgroundColor = '#2196f3';
+        }
+        
+        // 添加到页面
+        document.body.appendChild(notification);
+        
+        // 显示动画
+        setTimeout(() => {
+            notification.style.opacity = '1';
+        }, 10);
+        
+        // 3秒后自动消失
+        setTimeout(() => {
+            notification.style.opacity = '0';
+            setTimeout(() => {
+                document.body.removeChild(notification);
+            }, 300);
+        }, 3000);
     }
 
     // 提交评论按钮事件

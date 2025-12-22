@@ -1,4 +1,4 @@
-﻿from enum import Enum
+from enum import Enum
 import logging
 
 # 创建日志记录器
@@ -37,6 +37,7 @@ class TableManager:
             ScoresTable,
             FavoritesTable,
             LikesTable,
+            FollowsTable,
         ]
 
     # 生成所有表的创建SQL
@@ -57,6 +58,7 @@ class DatabaseSchemaGenerator:
         tables = [
             'likes',
             'favorites',
+            'follows',
             'scores',
             'comments',
             'post_tags',
@@ -330,4 +332,35 @@ class LikesTable(BaseTable):
                 ON DELETE CASCADE
                 ON UPDATE CASCADE
         ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='点赞表';
+        """
+
+# 关注表 (follows)
+class FollowsTable(BaseTable):
+    @classmethod
+    def generate_create_sql(cls):
+        return """
+        CREATE TABLE IF NOT EXISTS `follows` (
+            `id` INT UNSIGNED NOT NULL AUTO_INCREMENT COMMENT '关注ID',
+            `user_id` INT UNSIGNED NOT NULL COMMENT '关注者ID',
+            `followed_user_id` INT UNSIGNED NOT NULL COMMENT '被关注者ID',
+            `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+
+            PRIMARY KEY (`id`),
+            UNIQUE KEY `uk_user_followed` (`user_id`, `followed_user_id`),
+            INDEX `idx_user_id` (`user_id`),
+            INDEX `idx_followed_user_id` (`followed_user_id`),
+            INDEX `idx_user_followed_created` (`user_id`, `followed_user_id`, `created_at`),
+
+            CONSTRAINT `fk_follows_user_id`
+                FOREIGN KEY (`user_id`)
+                REFERENCES `users` (`id`)
+                ON DELETE CASCADE
+                ON UPDATE CASCADE,
+
+            CONSTRAINT `fk_follows_followed_user_id`
+                FOREIGN KEY (`followed_user_id`)
+                REFERENCES `users` (`id`)
+                ON DELETE CASCADE
+                ON UPDATE CASCADE
+        ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='关注表';
         """

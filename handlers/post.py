@@ -39,19 +39,26 @@ class PostDetailHandler(BaseHandler):
         
         # 获取当前用户是否已点赞该帖子
         is_liked = False
+        is_following = False
         user_id = self.get_current_user()
         if user_id:
             try:
                 is_liked = await PostService.is_post_liked(int(user_id), post_id)
+                
+                # 检查是否关注了帖子作者
+                from services.user_service import UserService
+                is_following = await UserService.is_following(int(user_id), article['user_id'])
             except:
                 is_liked = False
+                is_following = False
         
         # 获取帖子的评论列表
         comments_data = await PostService.get_post_comments(post_id)
         comments = comments_data.get('comments', [])
         
         # 渲染文章详情页
-        self.render("post/post_detail.html", article=article, referer=referer, is_liked=is_liked, comments=comments)
+        self.render("post/post_detail.html", article=article, referer=referer, 
+                   is_liked=is_liked, is_following=is_following, comments=comments)
 
 
 # 创建帖子
@@ -120,8 +127,10 @@ class PostCreateHandler(BaseHandler):
         else:
             # 创建失败
             tags = await PostService.get_hot_tags(limit=20)
+            # 获取来源URL，用于取消按钮的返回
+            referer = self.request.headers.get('Referer', '/user')
             errors.append("创建帖子失败，请重试")
-            self.render("post/post_create.html", tags=tags, errors=errors, title=title, content=content)
+            self.render("post/post_create.html", tags=tags, errors=errors, title=title, content=content, referer=referer)
 
 
 # 编辑帖子
@@ -214,8 +223,10 @@ class PostEditHandler(BaseHandler):
             # 更新失败
             post = await PostService.get_post_for_edit(post_id)
             tags = await PostService.get_hot_tags(limit=20)
+            # 获取来源URL，用于取消按钮的返回
+            referer = self.request.headers.get('Referer', '/user')
             errors.append("更新帖子失败，请重试")
-            self.render("post/post_edit.html", post=post, tags=tags, errors=errors, title=title, content=content)
+            self.render("post/post_edit.html", post=post, tags=tags, errors=errors, title=title, content=content, referer=referer)
 
 
 # 删除帖子
@@ -337,5 +348,53 @@ class PostCommentHandler(BaseHandler):
             import logging
             import traceback
             logging.error(f"PostCommentHandler创建评论异常: {e}")
+            logging.error(f"异常堆栈信息: {traceback.format_exc()}")
+            self.write({"success": False, "message": "服务器错误"})
+
+
+# 删除评论
+class CommentDeleteHandler(BaseHandler):
+    async def post(self, comment_id=None):
+        # 检查用户是否登录
+        user_id = self.get_current_user()
+        if not user_id:
+            self.write({"success": False, "message": "用户未登录"})
+            return
+
+        try:
+            user_id = int(user_id)
+            if not comment_id:
+                # 尝试从JSON请求体获取参数
+                data = None
+                if self.request.body:
+                    try:
+                        data = escape.json_decode(self.request.body)
+                    except:
+                        pass
+                if data and "comment_id" in data:
+                    comment_id = int(data["comment_id"])
+                else:
+                    self.write({"success": False, "message": "参数错误"})
+                    return
+            else:
+                comment_id = int(comment_id)
+        except (ValueError, TypeError) as e:
+            self.write({"success": False, "message": "参数错误"})
+            return
+        except Exception as e:
+            self.write({"success": False, "message": "服务器错误"})
+            return
+
+        # 调用服务层删除评论
+        try:
+            success = await PostService.delete_comment(comment_id, user_id)
+            if success:
+                self.write({"success": True, "message": "评论删除成功"})
+            else:
+                self.write({"success": False, "message": "评论删除失败"})
+        except Exception as e:
+            import logging
+            import traceback
+            logging.error(f"CommentDeleteHandler删除评论异常: {e}")
             logging.error(f"异常堆栈信息: {traceback.format_exc()}")
             self.write({"success": False, "message": "服务器错误"})

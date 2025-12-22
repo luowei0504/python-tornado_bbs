@@ -8,11 +8,7 @@
 
 {% block content %}
 <div class="header">
-    {% if welcome_msg %}
-        <h1>{{ escape(welcome_msg) }}</h1>
-    {% else %}
-        <h1>欢迎来到MC</h1>
-    {% end %}
+    <h1>欢迎来到MC</h1>
     <p>探索你的MC{% if current_user_info %}, {{ escape(current_user_info['username']) }}{% end %}！</p>
 </div>
 

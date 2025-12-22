@@ -289,23 +289,31 @@ class MigrationVersion:
 class SimpleMigrationManager:
     def __init__(self, db):
         self.db = db
+        # 迁移版本列表
         self.migrations = []
+
+        # 迁移目录是否存在
+        # 确保迁移目录存在
         self.migration_dir = self.ensure_migration_directory()
+        # 已应用迁移文件存储路径
         self.applied_migrations_file = os.path.join(self.migration_dir, "applied_migrations.json")
-        
-        # 加载迁移
+
+        #迁移初始化
+        # 生成迁移文件
         self.load_initial_migrations()
+        # 从文件加载后续迁移
         self.load_migrations_from_files()
         
         # 按版本号排序迁移
         self.migrations.sort(key=lambda m: m.version_id)
 
+    # 确保迁移目录存在
     def ensure_migration_directory(self) -> str:
         migration_dir = os.path.join(os.path.dirname(__file__), "migrations")
         if not os.path.exists(migration_dir):
             os.makedirs(migration_dir)
         return migration_dir
-
+    # 加载初始迁移（如果不存在）
     def load_initial_migrations(self):
         try:
             # 首先从models.py加载表定义生成初始迁移
@@ -325,9 +333,8 @@ class SimpleMigrationManager:
                 self._generate_migration_file("001_initial", "创建初始表结构", operations)
         except Exception as e:
             logger.error(f"❌ 加载初始迁移失败: {e}")
-    
+    # 生成迁移文件
     def _generate_migration_file(self, version_id: str, name: str, operations: List[MigrationOperation]):
-        """生成迁移文件"""
         try:
             file_path = os.path.join(self.migration_dir, f"{version_id}.py")
             
@@ -360,8 +367,8 @@ def get_operations() -> List[MigrationOperation]:
         except Exception as e:
             logger.error(f"❌ 生成迁移文件失败: {e}")
     
+    # 从database/migrations目录下加载迁移文件
     def load_migrations_from_files(self):
-        """从database/migrations目录下加载迁移文件"""
         try:
             import importlib
             import glob
@@ -391,7 +398,8 @@ def get_operations() -> List[MigrationOperation]:
                             logger.info(f"✅ 加载迁移文件成功: {migration_file}")
         except Exception as e:
             logger.error(f"❌ 从文件加载迁移失败: {e}")
-
+    
+    # 获取已应用迁移版本列表
     async def get_applied_versions(self) -> List[str]:
         if not os.path.exists(self.applied_migrations_file):
             return []
@@ -402,7 +410,7 @@ def get_operations() -> List[MigrationOperation]:
         except Exception as e:
             logger.error(f"❌ 读取应用的迁移记录失败: {e}")
             return []
-
+    # 记录已应用迁移
     async def record_migration(self, version: str, name: str):
         try:
             applied = []
@@ -425,7 +433,7 @@ def get_operations() -> List[MigrationOperation]:
                 json.dump(applied, f, ensure_ascii=False, indent=2)
         except Exception as e:
             logger.error(f"❌ 记录迁移失败: {e}")
-
+    # 删除已应用迁移记录
     async def remove_migration_record(self, version: str):
         try:
             if not os.path.exists(self.applied_migrations_file):
@@ -440,7 +448,7 @@ def get_operations() -> List[MigrationOperation]:
                 json.dump(applied, f, ensure_ascii=False, indent=2)
         except Exception as e:
             logger.error(f"❌ 删除迁移记录失败: {e}")
-
+    # 执行迁移（参数：目标版本号）
     async def migrate(self, target_version: str = None) -> Tuple[int, int]:
         applied_versions = await self.get_applied_versions()
         applied_count = 0
@@ -459,7 +467,7 @@ def get_operations() -> List[MigrationOperation]:
                 break
 
         return applied_count, failed_count
-
+    # 回滚迁移
     async def rollback(self, steps: int = 1) -> Tuple[int, int]:
         applied_versions = await self.get_applied_versions()
         rollback_count = 0
@@ -477,7 +485,7 @@ def get_operations() -> List[MigrationOperation]:
                     break
 
         return rollback_count, failed_count
-
+    # 获取迁移状态
     async def status(self):
         applied_versions = await self.get_applied_versions()
         logger.info("📋 迁移状态:")
@@ -490,14 +498,16 @@ def get_operations() -> List[MigrationOperation]:
 class DatabaseMigration:
     def __init__(self, db):
         self.db = db
+        # 初始化迁移管理器
         self.migration_manager = SimpleMigrationManager(db)
-
+    # 运行迁移（参数：目标版本号）
     async def run_migrations(self, target_version: str = None) -> Tuple[int, int]:
         return await self.migration_manager.migrate(target_version)
-
+    # 回滚迁移(参数：回滚次数)
     async def rollback_migrations(self, steps: int = 1) -> Tuple[int, int]:
         return await self.migration_manager.rollback(steps)
 
+    # 获取迁移状态
     async def get_migration_status(self):
         await self.migration_manager.status()
 
@@ -521,9 +531,6 @@ async def show_migration_status(db):
     await migration.get_migration_status()
 
 
-
-
-
 if __name__ == "__main__":
     import asyncio
     import sys
@@ -532,7 +539,6 @@ if __name__ == "__main__":
     if project_root not in sys.path:
         sys.path.insert(0, project_root)
     from database import db
-
     # 显示迁移状态
     #asyncio.run(show_migration_status(db))
 

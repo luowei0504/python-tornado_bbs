@@ -1,12 +1,11 @@
-﻿import tornado
+import tornado
 
 
 class BaseHandler(tornado.web.RequestHandler):
     def get_current_user(self):
-        # 从 cookie 或 session 中获取当前用户
-        return self.get_secure_cookie("user_id")
-
-    def initialize(self, **kwargs):
-        print(f"BaseHandler.initialize 被调用，参数: {kwargs}")
-        # 调用父类的initialize，虽然父类（RequestHandler）的initialize不接受任何参数，但我们不能传递kwargs
-        super().initialize()
+        # 从cookie中获取当前用户ID
+        user_id = self.get_secure_cookie("user_id")
+        # 如果存在，将字节转换为字符串
+        if user_id:
+            return user_id.decode('utf-8')
+        return None

@@ -9,43 +9,149 @@
 <div class="rank-container fade-in">
     <!-- 页面标题 -->
     <div class="rank-header">
-        <h1>积分榜</h1>
-        <p>查看用户积分排名</p>
+        <h1>🏆 积分排行榜</h1>
+        <p>查看用户积分排名，了解社区最活跃的用户</p>
         <div class="header-actions">
+            <a href="#score-rules-section" class="btn btn-info btn-sm rule-link">查看积分规则</a>
             <span class="last-update">最后更新：{{ current_time }}</span>
         </div>
     </div>
 
-    <!-- 积分榜主体 -->
+
+
+    <!-- 排行榜主体 -->
     <div class="rank-main">
         <!-- 积分排行榜 -->
         <div class="rank-section">
             <div class="section-header">
-                <h2>🏆 用户积分排行榜</h2>
+                <h2>用户积分排行榜</h2>
                 <span class="period">按积分排序</span>
             </div>
             <ul class="author-rank-list">
-                {% for i, author in enumerate(hot_authors) %}
-                <li class="author-rank-item fade-in" style="animation-delay: {{ i * 0.1 }}s;">
-                    <div class="rank-number {% if i < 3 %}top-{{ i+1 }}{% end %}">
-                        {{ i+1 }}
-                    </div>
-                    <div class="author-avatar">
-                        {{ escape(author['username'][0]) }}
-                    </div>
-                    <div class="author-info">
-                        <div class="author-name">{{ escape(author['username']) }}</div>
-                        <div class="author-stats">
-                            <span>积分：{{ author['score'] }}</span>
-                            <span>文章数：{{ author['article_count'] }}</span>
-                            <span>总浏览：{{ author['total_views'] }}</span>
+                {% if hot_authors %}
+                    {% for i, author in enumerate(hot_authors) %}
+                    <li class="author-rank-item fade-in" style="animation-delay: {{ i * 0.1 }}s;">
+                        <div class="rank-number {% if i < 3 %}top-{{ i+1 }}{% end %}">
+                            {% if i < 3 %}
+                                {% if i == 0 %}🥇{% elif i == 1 %}🥈{% else %}🥉{% end %}
+                            {% else %}
+                                {{ i+1 }}
+                            {% end %}
                         </div>
-                    </div>
-                </li>
+                        <div class="author-avatar">
+                            <img src="{{ static_url(author['avatar']) if author['avatar'] else static_url('img/avatar/default.png') }}" alt="用户头像">
+                        </div>
+                        <div class="author-info">
+                            <div class="author-name">{{ escape(author['username']) }}</div>
+                            <div class="author-stats">
+                                <span class="score-stat">积分：{{ author['score'] }}</span>
+                                <span class="article-stat">文章数：{{ author['article_count'] }}</span>
+                                <span class="views-stat">总浏览：{{ author['total_views'] }}</span>
+                            </div>
+                        </div>
+                        <div class="author-score">
+                            <span class="score-value">{{ author['score'] }}</span>
+                            <span class="score-icon">⭐</span>
+                        </div>
+                    </li>
+                    {% end %}
+                {% else %}
+                    <li class="empty-message">
+                        暂无排行榜数据
+                    </li>
                 {% end %}
             </ul>
+        </div>
+
+        <!-- 当前用户排名（如果已登录） -->
+        {% if current_user_ranking %}
+        <div class="current-user-section">
+            <div class="section-header">
+                <h2>我的排名</h2>
+            </div>
+            <div class="current-user-card">
+                <div class="user-info">
+                    <div class="author-avatar">
+                        <img src="{{ static_url(current_user_ranking['avatar']) if current_user_ranking['avatar'] else static_url('img/avatar/default.png') }}" alt="我的头像">
+                    </div>
+                    <div class="author-details">
+                        <div class="author-name">{{ current_user_ranking['username'] }}</div>
+                        <div class="author-rank">当前排名：#{{ current_user_ranking['ranking'] }}</div>
+                    </div>
+                </div>
+                <div class="user-score">
+                    <span class="score-value">{{ current_user_ranking['score'] }}</span>
+                    <span class="score-icon">⭐</span>
+                </div>
+            </div>
+        </div>
+        {% end %}
+    </div>
+
+    <!-- 积分规则说明 -->
+    <div class="score-rules-section" id="score-rules-section">
+        <div class="section-header">
+            <h2>积分规则说明</h2>
+        </div>
+        <div class="rules-container">
+            <div class="rule-section">
+                <h3>📝 文章发布积分</h3>
+                <ul>
+                    <li><strong>原创文章：</strong>+10积分/篇</li>
+                    <li><strong>翻译文章：</strong>+10积分/篇</li>
+                    <li><strong>转载文章：</strong>+2积分/篇</li>
+                </ul>
+            </div>
+            <div class="rule-section">
+                <h3>💬 互动积分</h3>
+                <ul>
+                    <li><strong>文章被评论：</strong>+1积分/次（同一用户对同一篇文章的多次评论仅计一次积分）</li>
+                    <li><strong>发表评论：</strong>+1积分/次（自己给自己的文章评论不计分，博主回复他人评论不计分）</li>
+                </ul>
+            </div>
+            <div class="rule-section">
+                <h3>⚠️ 积分获取限制</h3>
+                <ul>
+                    <li>每人每天对同一篇文章的评论仅可获得一次积分</li>
+                    <li>防止刷分机制：系统会定期检测异常积分增长</li>
+                    <li>违规行为会导致积分扣除甚至账号封禁</li>
+                </ul>
+            </div>
         </div>
     </div>
 </div>
 {% end %}
 
+{% block extra_js %}
+<script>
+// 页面加载完成后的动画效果
+window.addEventListener('load', function() {
+    // 添加滚动动画效果
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('animate-fade-in');
+            }
+        });
+    }, { threshold: 0.1 });
+
+    // 观察所有需要动画的元素
+    document.querySelectorAll('.rank-section, .current-user-section, .score-rules-section').forEach(el => {
+        observer.observe(el);
+    });
+
+    // 添加排行榜项的悬停效果
+    document.querySelectorAll('.author-rank-item').forEach(item => {
+        item.addEventListener('mouseenter', function() {
+            this.style.transform = 'translateX(10px)';
+            this.style.boxShadow = '0 5px 15px rgba(0, 0, 0, 0.1)';
+        });
+        
+        item.addEventListener('mouseleave', function() {
+            this.style.transform = 'translateX(0)';
+            this.style.boxShadow = 'none';
+        });
+    });
+});
+</script>
+{% end %}

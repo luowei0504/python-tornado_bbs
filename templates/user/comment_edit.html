@@ -1,0 +1,62 @@
+{% extends "../base.html" %}
+{% block title %}编辑评论 - MC论坛{% end %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ static_url('css/post/post_create.css') }}">
+{% end %}
+
+{% block extra_js %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // 为保存修改按钮添加确认提示
+        const saveBtn = document.querySelector('.submit-btn');
+        const form = document.querySelector('form');
+        
+        if (saveBtn && form) {
+            saveBtn.addEventListener('click', function(e) {
+                // 阻止默认表单提交
+                e.preventDefault();
+                
+                // 显示统一模态框
+                showUnifiedModal(
+                    '保存修改',
+                    '是否保存当前修改内容？',
+                    function() {
+                        // 确认后提交表单
+                        form.submit();
+                    }
+                );
+            });
+        }
+    });
+</script>
+{% end %}
+
+{% block content %}
+<div class="post-create-container">
+    <div class="post-create-form">
+        <h1>编辑评论</h1>
+
+        {% if errors %}
+        <div class="error-messages">
+            {% for error in errors %}
+            <p class="error">⚠️ {{ error }}</p>
+            {% end %}
+        </div>
+        {% end %}
+
+        <form method="POST" action="/user/comment/edit/{{ comment['id'] }}">
+            <div class="form-group">
+                <label for="content">评论内容</label>
+                <textarea id="content" name="content" placeholder="请输入评论内容" rows="10" required>{{ content if content is not None else comment['content'] }}</textarea>
+            </div>
+
+            <div class="form-actions">
+                <a href="{{ referer }}" class="btn btn-outline">取消</a>
+                <button type="submit" class="btn btn-primary submit-btn">保存修改</button>
+            </div>
+
+        </form>
+    </div>
+</div>
+{% end %}

@@ -7,6 +7,34 @@
 <link rel="stylesheet" href="{{ static_url('css/user/user_profile.css') }}">
 {% end %}
 
+{% block extra_js %}
+<script>
+    // 头像预览功能
+    document.addEventListener('DOMContentLoaded', function() {
+        const avatarInput = document.getElementById('avatar');
+        const avatarPreview = document.getElementById('avatar-preview');
+        
+        if (avatarInput && avatarPreview) {
+            // 文件上传预览
+            avatarInput.addEventListener('change', function(e) {
+                const file = e.target.files[0];
+                if (file) {
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        avatarPreview.src = e.target.result;
+                        avatarPreview.style.display = 'block';
+                    };
+                    reader.readAsDataURL(file);
+                } else {
+                    // 如果没有选择文件，显示默认头像或隐藏
+                    avatarPreview.style.display = 'none';
+                }
+            });
+        }
+    });
+</script>
+{% end %}
+
 {% block content %}
 <!-- 顶部用户信息区域 -->
 <header class="profile-header">
@@ -16,7 +44,7 @@
             <!-- 头像 -->
             <section class="avatar-section">
                 {% if user['avatar'] %}
-                    <img src="{{ user['avatar'] }}" alt="{{ user['username'] }}的头像" class="avatar">
+                    <img src="{{ static_url(user['avatar']) }}" alt="{{ user['username'] }}的头像" class="avatar">
                 {% else %}
                     <div class="avatar">{{ user['username'][0] }}</div>
                 {% end %}
@@ -55,25 +83,59 @@
                         </div>
                     {% end %}
                     
-                    <form class="profile-edit-form" action="/user/profile" method="post">
-                    <div class="form-group">
-                        <label for="username" class="form-label">用户名</label>
-                        <input type="text" id="username" name="username" class="form-input" value="{{ user['username'] }}" placeholder="请输入用户名">
+                    {% if success_msg %}
+                        <div class="success-message">
+                            {{ success_msg }}
+                        </div>
+                    {% end %}
+                    
+                    <form class="profile-edit-form" action="/user/profile" method="post" enctype="multipart/form-data">
+                    <!-- 基本信息部分 -->
+                    <div class="form-section">
+                        <h3 class="section-title">基本信息</h3>
+                        
+                        <div class="form-group">
+                            <label for="username" class="form-label">用户名 <span class="required">*</span></label>
+                            <input type="text" id="username" name="username" class="form-input" value="{{ user['username'] }}" placeholder="请输入用户名" required>
+                            <small class="form-hint">用户名将显示在您的个人资料中</small>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email" class="form-label">邮箱 <span class="required">*</span></label>
+                            <input type="email" id="email" name="email" class="form-input" value="{% if 'email' in user and user['email'] %}{{ user['email'] }}{% end %}" placeholder="请输入邮箱" required>
+                            <small class="form-hint">用于接收通知和找回密码</small>
+                        </div>
                     </div>
                     
-                    <div class="form-group">
-                        <label for="email" class="form-label">邮箱</label>
-                        <input type="email" id="email" name="email" class="form-input" value="{% if 'email' in user and user['email'] %}{{ user['email'] }}{% end %}" placeholder="请输入邮箱">
+                    <!-- 个人简介部分 -->
+                    <div class="form-section">
+                        <h3 class="section-title">个人简介</h3>
+                        
+                        <div class="form-group">
+                            <label for="bio" class="form-label">个人简介</label>
+                            <textarea id="bio" name="bio" class="form-textarea" placeholder="介绍一下自己吧..." rows="4">{% if user['bio'] %}{{ user['bio'] }}{% end %}</textarea>
+                            <small class="form-hint">最多可输入200个字符</small>
+                        </div>
                     </div>
                     
-                    <div class="form-group">
-                        <label for="bio" class="form-label">个人简介</label>
-                        <textarea id="bio" name="bio" class="form-textarea" placeholder="请输入个人简介">{% if user['bio'] %}{{ user['bio'] }}{% end %}</textarea>
-                    </div>
-                    
-                    <div class="form-group">
-                        <label for="avatar" class="form-label">头像URL</label>
-                        <input type="text" id="avatar" name="avatar" class="form-input" value="{% if user['avatar'] %}{{ user['avatar'] }}{% end %}" placeholder="请输入头像图片URL">
+                    <!-- 头像部分 -->
+                    <div class="form-section">
+                        <h3 class="section-title">头像设置</h3>
+                        
+                        <div class="form-group avatar-group">
+                            <div class="avatar-preview-container">
+                                {% if user['avatar'] %}
+                                    <img id="avatar-preview" src="{{ static_url(user['avatar']) }}" alt="头像预览" class="avatar-preview">
+                                {% else %}
+                                    <img id="avatar-preview" src="" alt="头像预览" class="avatar-preview" style="display: none;">
+                                {% end %}
+                            </div>
+                            <div class="avatar-input-group">
+                                <label for="avatar" class="form-label">上传头像</label>
+                                <input type="file" id="avatar" name="avatar" class="form-input" accept="image/jpeg,image/png,image/gif">
+                                <small class="form-hint">支持JPG、PNG、GIF格式，建议尺寸200x200像素，文件大小不超过5MB</small>
+                            </div>
+                        </div>
                     </div>
                     
                     <div class="form-actions">
@@ -87,6 +149,33 @@
         
         <!-- 右侧边栏 -->
         <aside class="sidebar">
+            <!-- 提示信息 -->
+            <article class="sidebar-card info-card">
+                <header class="card-header">
+                    <h3 class="card-title">编辑提示</h3>
+                </header>
+                <div class="card-body">
+                    <ul class="info-list">
+                        <li class="info-item">
+                            <div class="info-icon">💡</div>
+                            <div class="info-text">用户名和邮箱为必填项</div>
+                        </li>
+                        <li class="info-item">
+                            <div class="info-icon">🔒</div>
+                            <div class="info-text">您的邮箱信息将被严格保密</div>
+                        </li>
+                        <li class="info-item">
+                            <div class="info-icon">📸</div>
+                            <div class="info-text">头像支持实时预览</div>
+                        </li>
+                        <li class="info-item">
+                            <div class="info-icon">💾</div>
+                            <div class="info-text">修改后请点击保存按钮</div>
+                        </li>
+                    </ul>
+                </div>
+            </article>
+            
             <!-- 最近活动 -->
             <article class="sidebar-card">
                 <header class="card-header">
@@ -95,7 +184,7 @@
                 <div class="card-body">
                     {% if activities %}
                         <ul class="activity-list">
-                            {% for activity in activities %}
+                            {% for activity in activities[:5] %}
                                 <li class="activity-item">
                                     <div class="activity-icon">📌</div>
                                     <div class="activity-content">
@@ -105,6 +194,9 @@
                                 </li>
                             {% end %}
                         </ul>
+                        {% if len(activities) > 5 %}
+                            <a href="/user/activities" class="see-more">查看更多</a>
+                        {% end %}
                     {% else %}
                         <div class="empty-state empty-activities">
                             <p>最近没有活动记录</p>

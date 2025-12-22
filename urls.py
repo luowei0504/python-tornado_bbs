@@ -1,8 +1,8 @@
 from handlers.index import IndexHandler
 from handlers.auth import LoginHandler, RegisterHandler, CaptchaHandler, LogoutHandler
-from handlers.user import UserHandler, UserCommentsHandler, UserFavoritesHandler, UserFollowingHandler, UserFollowersHandler, AccountDeleteHandler,UserProfileHandler
-from handlers.post import PostDetailHandler, PostCreateHandler, PostEditHandler, PostDeleteHandler, PostLikeHandler, PostCommentHandler
-from handlers.ranking import RankHandler
+from handlers.user import UserHandler, UserCommentsHandler, UserFavoritesHandler, UserFollowingHandler, UserFollowersHandler, AccountDeleteHandler, UserProfileHandler, CommentEditHandler, CommentDeleteHandler, FollowHandler, UserProfileAPIHandler
+from handlers.post import PostDetailHandler, PostCreateHandler, PostEditHandler, PostDeleteHandler, PostLikeHandler, PostCommentHandler, CommentDeleteHandler as PostCommentDeleteHandler
+from handlers.ranking import RankHandler,ScoreRulesHandler
 from handlers.tag import TagHandler
 from handlers.about import ProfileHandler, ContactHandler
 class URLPatterns:
@@ -17,6 +17,8 @@ class URLPatterns:
 
         # 排行榜
         (r"/ranking", RankHandler, {}, "ranking"),
+        # 积分规则
+        (r"/score/rules", ScoreRulesHandler, {}, "score_rules"),
 
        
         # 登录
@@ -42,6 +44,10 @@ class URLPatterns:
         (r"/user/profile", UserProfileHandler),
         # 账号注销
         (r"/account/delete", AccountDeleteHandler),
+        # 编辑评论
+        (r"/user/comment/edit/(\d+)", CommentEditHandler),
+        # 删除评论
+        (r"/user/comment/delete/(\d+)", CommentDeleteHandler),
 
 
 
@@ -58,6 +64,14 @@ class URLPatterns:
         (r"/api/post/like", PostLikeHandler),
         # 帖子评论
         (r"/api/post/comment", PostCommentHandler),
+        # 删除评论 (API方式和页面方式)
+        (r"/api/comment/delete/(\d+)", PostCommentDeleteHandler),
+        (r"/comment/delete/(\d+)", PostCommentDeleteHandler),
+        # 关注/取消关注
+        (r"/api/user/follow", FollowHandler),
+        (r"/api/user/unfollow", FollowHandler),
+        # 获取用户资料API
+        (r"/api/user/(\d+)/profile", UserProfileAPIHandler),
         # 标签页面
         (r"/tags/(\d+)", TagHandler)
     ]

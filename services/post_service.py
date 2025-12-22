@@ -1,6 +1,7 @@
 from database import db
 import logging
 from typing import Dict, List, Any, Optional
+from services import score_service
 
 # 创建日志记录器
 logger = logging.getLogger(__name__)
@@ -267,7 +268,7 @@ class PostService:
 
     # 创建帖子
     @staticmethod
-    async def create_post(user_id: int, title: str, content: str, tags: List[int] = None) -> Optional[Dict]:
+    async def create_post(user_id: int, title: str, content: str, tags: List[int] = None, post_type: str = "original") -> Optional[Dict]:
         try:
             # 插入帖子基本信息
             from database.models import PostStatus
@@ -287,6 +288,9 @@ class PostService:
                     VALUES (%s, %s)
                     """
                     await db.execute(tag_sql, (post_id, tag_id))
+            
+            # 给予积分奖励
+            await score_service.ScoreService.award_post_score(user_id, post_id, post_type)
 
             # 返回创建的帖子信息
             return await PostService.get_post_by_id(post_id)
@@ -364,6 +368,13 @@ class PostService:
             WHERE id = %s AND user_id = %s
             """
             affected = await db.execute(delete_sql, (post_id, user_id))
+            
+            if affected > 0:
+                # 扣除5积分
+                from services.score_service import ScoreService, SCORE_SOURCE_TYPES, SCORE_RULES
+                source_type = f"{SCORE_SOURCE_TYPES['POST']}_DELETE"
+                await ScoreService.add_score(user_id, SCORE_RULES["POST_DELETE"], source_type, post_id)
+                
             return affected > 0
         except Exception as e:
             logger.error(f"删除帖子失败: {e}")
@@ -409,6 +420,11 @@ class PostService:
                 """
                 await db.execute(update_sql, (post_id,))
                 
+                # 异步处理积分奖励
+                import asyncio
+                asyncio.create_task(score_service.ScoreService.award_comment_score(user_id, comment_id, post_id))
+                asyncio.create_task(score_service.ScoreService.award_post_commented_score(post_id, user_id))
+                
                 # 返回创建的评论信息
                 return await PostService.get_comment_by_id(comment_id)
             return None
@@ -448,3 +464,67 @@ class PostService:
             formatted_comments.append(formatted_comment)
         
         return formatted_comments
+    
+    # 更新评论
+    @staticmethod
+    async def update_comment(comment_id: int, content: str, user_id: int) -> Optional[Dict]:
+        try:
+            # 确保数据库查询服务已初始化
+            if db.query is None:
+                await db.connect()
+            
+            # 检查评论是否存在且属于当前用户
+            comment = await PostService.get_comment_by_id(comment_id)
+            if not comment or comment['user_id'] != user_id:
+                return None
+            
+            # 更新评论内容
+            update_sql = """
+            UPDATE comments
+            SET content = %s, updated_at = NOW()
+            WHERE id = %s AND user_id = %s
+            """
+            affected = await db.execute(update_sql, (content, comment_id, user_id))
+            
+            if affected > 0:
+                # 返回更新后的评论信息
+                return await PostService.get_comment_by_id(comment_id)
+            return None
+        except Exception as e:
+            logger.error(f"更新评论失败: {e}")
+            return None
+    
+    # 删除评论（软删除）
+    @staticmethod
+    async def delete_comment(comment_id: int, user_id: int) -> bool:
+        try:
+            # 确保数据库查询服务已初始化
+            if db.query is None:
+                await db.connect()
+            
+            # 检查评论是否存在且属于当前用户
+            comment = await PostService.get_comment_by_id(comment_id)
+            if not comment or comment['user_id'] != user_id:
+                return False
+            
+            # 软删除评论
+            delete_sql = """
+            UPDATE comments
+            SET deleted_at = NOW(), status = 2
+            WHERE id = %s AND user_id = %s
+            """
+            affected = await db.execute(delete_sql, (comment_id, user_id))
+            
+            # 更新帖子的评论数
+            if affected > 0:
+                update_sql = """
+                UPDATE posts
+                SET comment_count = GREATEST(comment_count - 1, 0), updated_at = NOW()
+                WHERE id = %s
+                """
+                await db.execute(update_sql, (comment['post_id'],))
+            
+            return affected > 0
+        except Exception as e:
+            logger.error(f"删除评论失败: {e}")
+            return False

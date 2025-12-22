@@ -209,8 +209,6 @@ async def test_database():
 
 # 数据库迁移功能
 async def database_migrate(target_version: str = None) -> bool:
-    from .migration import migrate_database
-    
     # 确保数据库连接已建立
     if db.pool is None:
         print("❌ 数据库未连接，正在连接...")

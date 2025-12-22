@@ -8,6 +8,9 @@
 
 {% block extra_js %}
 <script src="{{ static_url('js/user/user.js') }}"></script>
+{% if active_tab in ['following', 'followers'] %}
+<script src="{{ static_url('js/user/follow.js') }}"></script>
+{% end %}
 {% end %}
 
 {% block content %}
@@ -19,7 +22,7 @@
             <!-- 头像 -->
             <section class="avatar-section">
                 {% if user['avatar'] %}
-                    <img src="{{ user['avatar'] }}" alt="{{ user['username'] }}的头像" class="avatar">
+                    <img src="{{ static_url(user['avatar']) }}" alt="{{ user['username'] }}的头像" class="avatar">
                 {% else %}
                     <div class="avatar">{{ user['username'][0] }}</div>
                 {% end %}
@@ -27,7 +30,7 @@
             
             <!-- 用户基本信息 -->
             <section class="user-basic-info">
-                <div class="content-card">
+                <div class="content-card user-profile" data-user-id="{{ user['id'] }}">
                     <div class="card-body">
                         <div class="username-area">
                             <h1 class="username">{{ user['username'] }}</h1>
@@ -52,11 +55,11 @@
                                 <span class="stat-label">评论</span>
                             </div>
                             <div class="stat-item">
-                                <span class="stat-value">{{ user['follower_count'] }}</span>
+                                <span class="stat-value followers-count">{{ user['follower_count'] }}</span>
                                 <span class="stat-label">粉丝</span>
                             </div>
                             <div class="stat-item">
-                                <span class="stat-value">{{ user['following_count'] or 0 }}</span>
+                                <span class="stat-value following-count">{{ user['following_count'] or 0 }}</span>
                                 <span class="stat-label">关注</span>
                             </div>
                             <div class="stat-item">

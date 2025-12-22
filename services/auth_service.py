@@ -1,4 +1,5 @@
 
+import re
 from multiprocessing import AuthenticationError
 from database import db
 from typing import Dict, Any
@@ -11,9 +12,17 @@ class AuthService:
     async def login(self, username, password):
         # 查询用户
         user = await db.fetchone("SELECT * FROM users WHERE username = %s", (username,))
-        # 验证密码
-        if not user or not verify_password(password, user['password_hash']):
+        # 验证用户是否存在
+        if not user:
+            raise AuthenticationError("用户名不存在，请注册！")
+        # 验证密码和用户状态
+        if not verify_password(password, user['password_hash']):
             raise AuthenticationError("用户名或密码错误")
+        
+        # 检查用户是否已注销
+        from database.models import UserStatus
+        if user['status'] == UserStatus.DELETED.value:
+            raise AuthenticationError("该账号已注销，无法登录")
 
         # 更新登录状态
         await self.update_login_stats(user['id'])
@@ -26,13 +35,9 @@ class AuthService:
         await db.execute("UPDATE users SET last_login_time = NOW(), updated_at = NOW() WHERE id = %s", (user_id,))
     
     # 注册用户
-    async def register(self, username: str, password: str, confirm_password: str, captcha: str) -> Dict[str, Any]:
-        print(f"\n=== 开始注册流程 ===")
-        print(f"用户名: {username}, 密码: {password}, 确认密码: {confirm_password}, 验证码: {captcha}")
+    async def register(self, username: str, email: str, password: str, confirm_password: str, captcha: str) -> Dict[str, Any]:
         # 表单验证
         errors = []
-        
-        print(f"开始表单验证...")
         # 验证用户名 - 基本格式验证
         if not username:
             errors.append('用户名不能为空')
@@ -42,6 +47,12 @@ class AuthService:
             errors.append('用户名只能包含字母和数字')
         #elif not re.match(r'^[\u4e00-\u9fa5a-zA-Z0-9_]+$', username):
         #errors.append('用户名只能包含汉字、字母、数字和下划线')
+        
+        # 验证邮箱
+        if not email:
+            errors.append('邮箱不能为空')
+        elif not re.match(r'^\d+@[a-zA-Z]+\.com$', email):
+            errors.append('邮箱格式不正确，必须为数字@英文.com格式')
         
         # 验证用户名-是否已存在
         if not errors:
@@ -67,8 +78,8 @@ class AuthService:
         # 验证验证码
         if not captcha:
             errors.append('请输入验证码')
+        # 注意：验证码的实际验证应该在RegisterHandler中完成，这里只做基本检查
         
-        print(f"表单验证完成，错误信息: {errors}")
         if errors:
             return {'success': False, 'errors': errors}
         
@@ -77,21 +88,17 @@ class AuthService:
         
         # 创建用户
         try:
-            print(f"尝试插入用户: {username}")
             # 使用事务进行插入操作来确保数据一致性
             user_id = await db.execute_in_transaction(
-                "INSERT INTO users (username, password_hash, created_at) VALUES (%s, %s, NOW())",
-                (username, password_hash)
+                "INSERT INTO users (username, email, password_hash, created_at) VALUES (%s, %s, %s, NOW())",
+                (username, email, password_hash)
             )
-            print(f"插入结果: user_id = {user_id}")
             
             # 直接返回包含用户名和user_id的字典，避免查询数据库
             new_user = {'id': user_id, 'username': username}
-            print(f"新用户信息: {new_user}")
             
             return {'success': True, 'user': new_user}
         except Exception as e:
-            print(f"注册异常: {str(e)}")
             return {'success': False, 'errors': [f'注册失败: {str(e)}']}
 
 #创建实例

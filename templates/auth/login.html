@@ -14,7 +14,7 @@
 {% if success_username %}
 <script>
     document.addEventListener('DOMContentLoaded', function() {
-        showUnifiedModal('注册成功', '用户 <strong>{{ escape(success_username) }}</strong> 注册成功！');
+        showUnifiedModal('注册成功', '用户 {{ escape(success_username) }}注册成功！');
     });
 </script>
 {% end %}

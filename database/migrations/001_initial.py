@@ -1,5 +1,5 @@
 # 迁移文件: 001_initial - 创建初始表结构
-            # 自动生成时间: 2025-12-22 00:39:13
+            # 自动生成时间: 2025-12-23 01:00:43
 
 from typing import List
 from database.migration import MigrationVersion, MigrationOperation, CreateTableOperation
@@ -229,6 +229,33 @@ def get_operations() -> List[MigrationOperation]:
                 ON DELETE CASCADE
                 ON UPDATE CASCADE
         ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT=\'点赞表\';
+        '''))
+    # 创建表 follows
+    operations.append(CreateTableOperation('follows', '''
+        CREATE TABLE IF NOT EXISTS `follows` (
+            `id` INT UNSIGNED NOT NULL AUTO_INCREMENT COMMENT \'关注ID\',
+            `user_id` INT UNSIGNED NOT NULL COMMENT \'关注者ID\',
+            `followed_user_id` INT UNSIGNED NOT NULL COMMENT \'被关注者ID\',
+            `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT \'创建时间\',
+
+            PRIMARY KEY (`id`),
+            UNIQUE KEY `uk_user_followed` (`user_id`, `followed_user_id`),
+            INDEX `idx_user_id` (`user_id`),
+            INDEX `idx_followed_user_id` (`followed_user_id`),
+            INDEX `idx_user_followed_created` (`user_id`, `followed_user_id`, `created_at`),
+
+            CONSTRAINT `fk_follows_user_id`
+                FOREIGN KEY (`user_id`)
+                REFERENCES `users` (`id`)
+                ON DELETE CASCADE
+                ON UPDATE CASCADE,
+
+            CONSTRAINT `fk_follows_followed_user_id`
+                FOREIGN KEY (`followed_user_id`)
+                REFERENCES `users` (`id`)
+                ON DELETE CASCADE
+                ON UPDATE CASCADE
+        ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT=\'关注表\';
         '''))
 
     return operations

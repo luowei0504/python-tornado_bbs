@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block title %}权限不足 - MC论坛{% end %}
+
+{% block content %}
+<div class="error-container">
+    <h1>403 - 权限不足</h1>
+    <p>很抱歉，您没有权限访问此页面。</p>
+    <p>您可能需要登录或没有足够的权限执行此操作。</p>
+    <div class="error-actions">
+        <a href="{{ reverse_url('index') }}" class="btn btn-primary">返回首页</a>
+        <a href="/login" class="btn btn-secondary">登录</a>
+    </div>
+</div>
+
+<style>
+.error-container {
+    max-width: 600px;
+    margin: 100px auto;
+    text-align: center;
+    padding: 40px;
+    background-color: #f8f9fa;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.error-container h1 {
+    font-size: 48px;
+    color: #fd7e14;
+    margin-bottom: 20px;
+}
+
+.error-container p {
+    font-size: 18px;
+    color: #6c757d;
+    margin-bottom: 30px;
+    line-height: 1.6;
+}
+
+.error-actions {
+    margin-top: 30px;
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+@media (max-width: 480px) {
+    .error-actions {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .error-actions .btn {
+        width: 100%;
+        max-width: 200px;
+    }
+}
+</style>
+{% end %}

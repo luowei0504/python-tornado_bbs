@@ -23,31 +23,155 @@ class UserQuery:
     # 根据ID获取用户信息
     async def get_user_by_id(self, user_id: int) -> Optional[Dict]:
         """根据ID获取用户信息"""
+        # 获取用户基本信息
         sql = """
-        SELECT id, username, email, avatar, score, status, 
+        SELECT id, username, email, avatar, score, status, bio,
                last_login_time, created_at
         FROM users 
         WHERE id = %s AND deleted_at IS NULL
         """
-        return await self.db.fetchone(sql, (user_id,))
+        user = await self.db.fetchone(sql, (user_id,))
+        if not user:
+            return None
+        
+        # 计算用户文章数
+        post_count_sql = """
+        SELECT COUNT(*) as post_count
+        FROM posts 
+        WHERE user_id = %s AND status = 0 AND deleted_at IS NULL
+        """
+        post_count_result = await self.db.fetchone(post_count_sql, (user_id,))
+        user['post_count'] = post_count_result['post_count'] if post_count_result else 0
+        
+        # 计算用户评论数
+        comment_count_sql = """
+        SELECT COUNT(*) as comment_count
+        FROM comments 
+        WHERE user_id = %s AND status = 0 AND deleted_at IS NULL
+        """
+        comment_count_result = await self.db.fetchone(comment_count_sql, (user_id,))
+        user['comment_count'] = comment_count_result['comment_count'] if comment_count_result else 0
+        
+        # 计算用户粉丝数
+        follower_count_sql = """
+        SELECT COUNT(*) as follower_count
+        FROM follows 
+        WHERE followed_user_id = %s
+        """
+        follower_count_result = await self.db.fetchone(follower_count_sql, (user_id,))
+        user['follower_count'] = follower_count_result['follower_count'] if follower_count_result else 0
+        
+        # 计算用户关注数
+        following_count_sql = """
+        SELECT COUNT(*) as following_count
+        FROM follows 
+        WHERE user_id = %s
+        """
+        following_count_result = await self.db.fetchone(following_count_sql, (user_id,))
+        user['following_count'] = following_count_result['following_count'] if following_count_result else 0
+        
+        return user
 
     # 根据用户名获取用户信息
     async def get_user_by_username(self, username: str) -> Optional[Dict]:
+        # 获取用户基本信息
         sql = """
-        SELECT id, username, password_hash, email, avatar, score, status
+        SELECT id, username, password_hash, email, avatar, score, status, bio
         FROM users 
         WHERE username = %s AND deleted_at IS NULL
         """
-        return await self.db.fetchone(sql, (username,))
+        user = await self.db.fetchone(sql, (username,))
+        if not user:
+            return None
+        
+        # 计算用户文章数
+        post_count_sql = """
+        SELECT COUNT(*) as post_count
+        FROM posts 
+        WHERE user_id = %s AND status = 0 AND deleted_at IS NULL
+        """
+        post_count_result = await self.db.fetchone(post_count_sql, (user['id'],))
+        user['post_count'] = post_count_result['post_count'] if post_count_result else 0
+        
+        # 计算用户评论数
+        comment_count_sql = """
+        SELECT COUNT(*) as comment_count
+        FROM comments 
+        WHERE user_id = %s AND status = 0 AND deleted_at IS NULL
+        """
+        comment_count_result = await self.db.fetchone(comment_count_sql, (user['id'],))
+        user['comment_count'] = comment_count_result['comment_count'] if comment_count_result else 0
+        
+        # 计算用户粉丝数
+        follower_count_sql = """
+        SELECT COUNT(*) as follower_count
+        FROM follows 
+        WHERE followed_user_id = %s
+        """
+        follower_count_result = await self.db.fetchone(follower_count_sql, (user['id'],))
+        user['follower_count'] = follower_count_result['follower_count'] if follower_count_result else 0
+        
+        # 计算用户关注数
+        following_count_sql = """
+        SELECT COUNT(*) as following_count
+        FROM follows 
+        WHERE user_id = %s
+        """
+        following_count_result = await self.db.fetchone(following_count_sql, (user['id'],))
+        user['following_count'] = following_count_result['following_count'] if following_count_result else 0
+        
+        return user
 
     # 根据邮箱获取用户信息
     async def get_user_by_email(self, email: str) -> Optional[Dict]:
+        """根据邮箱获取用户信息"""
+        # 获取用户基本信息
         sql = """
-        SELECT id, username, password_hash, email, avatar, score, status
+        SELECT id, username, password_hash, email, avatar, score, status, bio
         FROM users 
         WHERE email = %s AND deleted_at IS NULL
         """
-        return await self.db.fetchone(sql, (email,))
+        user = await self.db.fetchone(sql, (email,))
+        if not user:
+            return None
+        
+        # 计算用户文章数
+        post_count_sql = """
+        SELECT COUNT(*) as post_count
+        FROM posts 
+        WHERE user_id = %s AND status = 0 AND deleted_at IS NULL
+        """
+        post_count_result = await self.db.fetchone(post_count_sql, (user['id'],))
+        user['post_count'] = post_count_result['post_count'] if post_count_result else 0
+        
+        # 计算用户评论数
+        comment_count_sql = """
+        SELECT COUNT(*) as comment_count
+        FROM comments 
+        WHERE user_id = %s AND status = 0 AND deleted_at IS NULL
+        """
+        comment_count_result = await self.db.fetchone(comment_count_sql, (user['id'],))
+        user['comment_count'] = comment_count_result['comment_count'] if comment_count_result else 0
+        
+        # 计算用户粉丝数
+        follower_count_sql = """
+        SELECT COUNT(*) as follower_count
+        FROM follows 
+        WHERE followed_user_id = %s
+        """
+        follower_count_result = await self.db.fetchone(follower_count_sql, (user['id'],))
+        user['follower_count'] = follower_count_result['follower_count'] if follower_count_result else 0
+        
+        # 计算用户关注数
+        following_count_sql = """
+        SELECT COUNT(*) as following_count
+        FROM follows 
+        WHERE user_id = %s
+        """
+        following_count_result = await self.db.fetchone(following_count_sql, (user['id'],))
+        user['following_count'] = following_count_result['following_count'] if following_count_result else 0
+        
+        return user
 
     # 更新用户登录信息
     async def update_user_login_info(self, user_id: int, ip_address: str = None) -> bool:
@@ -411,7 +535,7 @@ class CommentQuery:
         offset = (page - 1) * page_size
 
         sql = """
-        SELECT c.*, u.username, u.avatar, p.title as post_title, p.id as post_id
+        SELECT c.*, u.username, u.avatar, p.title as post_title, p.id as post_id, p.status as post_status
         FROM comments c
         JOIN users u ON c.user_id = u.id
         JOIN posts p ON c.post_id = p.id
@@ -419,7 +543,6 @@ class CommentQuery:
           AND c.status = %s
           AND c.deleted_at IS NULL
           AND u.deleted_at IS NULL
-          AND p.deleted_at IS NULL
         ORDER BY c.created_at DESC
         LIMIT %s OFFSET %s
         """
@@ -635,6 +758,107 @@ class FavoriteQuery:
             'page_size': page_size
         }
 
+# 关注相关查询类
+class FollowQuery:
+    def __init__(self, db):
+        self.db = db
+
+    # 检查用户是否关注了另一个用户
+    async def is_following(self, user_id: int, followed_user_id: int) -> bool:
+        sql = """
+        SELECT COUNT(*) as count
+        FROM follows
+        WHERE user_id = %s AND followed_user_id = %s
+        """
+        result = await self.db.fetchone(sql, (user_id, followed_user_id))
+        return result['count'] > 0 if result else False
+
+    # 添加关注
+    async def add_follow(self, user_id: int, followed_user_id: int) -> bool:
+        sql = """
+        INSERT INTO follows (user_id, followed_user_id)
+        VALUES (%s, %s)
+        ON DUPLICATE KEY UPDATE created_at = CURRENT_TIMESTAMP
+        """
+        try:
+            affected = await self.db.execute(sql, (user_id, followed_user_id))
+            return affected > 0
+        except Exception as e:
+            logger.error(f"添加关注失败: {e}")
+            return False
+
+    # 取消关注
+    async def remove_follow(self, user_id: int, followed_user_id: int) -> bool:
+        sql = "DELETE FROM follows WHERE user_id = %s AND followed_user_id = %s"
+        try:
+            affected = await self.db.execute(sql, (user_id, followed_user_id))
+            return affected > 0
+        except Exception as e:
+            logger.error(f"取消关注失败: {e}")
+            return False
+
+    # 获取用户关注的用户列表
+    async def get_user_following(self, user_id: int, page: int = 1, page_size: int = 20) -> Dict:
+        offset = (page - 1) * page_size
+
+        sql = """
+        SELECT u.id, u.username, u.avatar, u.score, u.status as user_status,
+               f.created_at as followed_at
+        FROM follows f
+        JOIN users u ON f.followed_user_id = u.id
+        WHERE f.user_id = %s AND u.deleted_at IS NULL
+        ORDER BY f.created_at DESC
+        LIMIT %s OFFSET %s
+        """
+
+        following = await self.db.fetchall(sql, (user_id, page_size, offset))
+
+        count_sql = """
+        SELECT COUNT(*) as total
+        FROM follows f
+        WHERE f.user_id = %s
+        """
+        total_result = await self.db.fetchone(count_sql, (user_id,))
+        total = total_result['total'] if total_result else 0
+
+        return {
+            'following': following,
+            'total': total,
+            'page': page,
+            'page_size': page_size
+        }
+
+    # 获取用户的粉丝列表
+    async def get_user_followers(self, user_id: int, page: int = 1, page_size: int = 20) -> Dict:
+        offset = (page - 1) * page_size
+
+        sql = """
+        SELECT u.id, u.username, u.avatar, u.score, u.status as user_status,
+               f.created_at as followed_at
+        FROM follows f
+        JOIN users u ON f.user_id = u.id
+        WHERE f.followed_user_id = %s AND u.deleted_at IS NULL
+        ORDER BY f.created_at DESC
+        LIMIT %s OFFSET %s
+        """
+
+        followers = await self.db.fetchall(sql, (user_id, page_size, offset))
+
+        count_sql = """
+        SELECT COUNT(*) as total
+        FROM follows f
+        WHERE f.followed_user_id = %s
+        """
+        total_result = await self.db.fetchone(count_sql, (user_id,))
+        total = total_result['total'] if total_result else 0
+
+        return {
+            'followers': followers,
+            'total': total,
+            'page': page,
+            'page_size': page_size
+        }
+
 # 点赞相关查询类
 class LikeQuery:
     def __init__(self, db):
@@ -845,7 +1069,6 @@ class StatisticsQuery:
 # 数据库查询类
 class DatabaseQuery:
     def __init__(self, db):
-        self.db = db
         self.user = UserQuery(db)
         self.post = PostQuery(db)
         self.tag = TagQuery(db)
@@ -853,6 +1076,7 @@ class DatabaseQuery:
         self.score = ScoreQuery(db)
         self.favorite = FavoriteQuery(db)
         self.like = LikeQuery(db)
+        self.follow = FollowQuery(db)
         self.statistics = StatisticsQuery(db)
 
     # 检查帖子是否收藏
@@ -880,6 +1104,9 @@ class DatabaseQuery:
         return await self.statistics.get_statistics()
 
     # 用户相关方法
+    async def get_user_by_id(self, user_id: int) -> Optional[Dict]:
+        return await self.user.get_user_by_id(user_id)
+        
     async def get_user_by_username(self, username: str) -> Optional[Dict]:
         return await self.user.get_user_by_username(username)
 
@@ -921,6 +1148,22 @@ class DatabaseQuery:
     
     async def remove_post_like(self, user_id: int, post_id: int) -> bool:
         return await self.like.remove_post_like(user_id, post_id)
+    
+    # 关注相关方法
+    async def is_following(self, user_id: int, followed_user_id: int) -> bool:
+        return await self.follow.is_following(user_id, followed_user_id)
+    
+    async def add_follow(self, user_id: int, followed_user_id: int) -> bool:
+        return await self.follow.add_follow(user_id, followed_user_id)
+    
+    async def remove_follow(self, user_id: int, followed_user_id: int) -> bool:
+        return await self.follow.remove_follow(user_id, followed_user_id)
+    
+    async def get_user_following(self, user_id: int, page: int = 1, page_size: int = 20) -> Dict:
+        return await self.follow.get_user_following(user_id, page, page_size)
+    
+    async def get_user_followers(self, user_id: int, page: int = 1, page_size: int = 20) -> Dict:
+        return await self.follow.get_user_followers(user_id, page, page_size)
     
     # 评论相关方法
     async def get_comments_by_post(self, post_id: int, page: int = 1, page_size: int = 50) -> Dict:

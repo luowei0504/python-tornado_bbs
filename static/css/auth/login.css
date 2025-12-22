@@ -299,3 +299,19 @@
         transform: translateY(0);
     }
 }
+
+/* 模态框确认按钮样式修正 - 移除黑色边框 */
+#unified-modal #modal-confirm-btn {
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+}
+
+/* 移除按钮焦点、悬停和激活状态的黑色边框 */
+#unified-modal #modal-confirm-btn:focus,
+#unified-modal #modal-confirm-btn:hover,
+#unified-modal #modal-confirm-btn:active {
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+}

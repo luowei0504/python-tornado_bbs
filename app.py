@@ -3,7 +3,7 @@ import tornado.web
 import asyncio
 import os
 from urls import URLPatterns
-from config import APP_Config, MYSQL_Config
+from config import APP_Config
 from database import init_database, close_database, test_database, db
 # 配置日志系统
 import logging.handlers
@@ -60,8 +60,6 @@ def make_app():
         **APP_Config.settings
     )
 
-import argparse
-
 # 应用初始化函数(包括数据库初始化、应用创建、路由打印、IOLoop启动等)
 async def initialize_app(no_init_db: bool = False, apply_migration: bool = False,
                          apply_Status: bool = False,apply_rollback: bool = False):
@@ -112,7 +110,6 @@ async def initialize_app(no_init_db: bool = False, apply_migration: bool = False
         # 打印所有命名路由
         print("=== 应用路由列表 ===")
         for handler in URLPatterns.urlpatterns:
-            # 对于 tornado.web.URLSpec 对象
             if hasattr(handler, 'name'):
                 print(f"URLSpec: 名称={handler.name}, 正则={handler.regex.pattern}, 处理器={handler.handler_class}")
             # 对于元组格式的路由
@@ -124,19 +121,21 @@ async def initialize_app(no_init_db: bool = False, apply_migration: bool = False
         print(f"服务器运行在: http://localhost:8888")
         
         # 保持事件循环运行
-        await asyncio.Future()  # 无限期等待，保持服务器运行
+        try:
+            # 使用asyncio.Future来保持服务器运行
+            await asyncio.Future()  # 无限期等待，保持服务器运行
+        except KeyboardInterrupt:
+            app_logger.info("接收到中断信号，正在关闭服务器...")
+        except Exception as e:
+            app_logger.error(f"服务器运行时发生错误: {e}")
+            raise
         
     except Exception as e:
         app_logger.error(f"应用初始化失败: {e}")
         raise
-    finally:
-        # 关闭数据库连接
-        app_logger.info("正在关闭数据库连接...")
-        await close_database()
-        app_logger.info("数据库连接已关闭")
+
 
 
 if __name__ == "__main__":
-    # 解析命令行参数
     asyncio.run(initialize_app(no_init_db=True, apply_migration=True,
-    apply_Status=True,apply_rollback=False))
+                               apply_Status=True, apply_rollback=False))

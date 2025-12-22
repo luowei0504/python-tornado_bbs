@@ -89,33 +89,11 @@ class RankingService:
                 "article_count": user.get("article_count", 0),
                 "total_views": user.get("total_views", 0),
                 "total_likes": user.get("total_likes", 0),
-                "ranking": user["ranking"]
+                "ranking": user["ranking"],
+                "avatar": user.get("avatar")
             })
         
         return result
-
-    # 获取站点统计信息
-    @staticmethod
-    async def get_site_stats() -> Dict[str, Any]:
-        # 从数据库获取统计信息
-        stats = await db.query.get_statistics()
-        
-        # 处理统计数据
-        user_stats = stats.get("users", {})
-        post_stats = stats.get("posts", {})
-        comment_stats = stats.get("comments", {})
-        tag_stats = stats.get("tags", {})
-        
-        return {
-            "total_articles": post_stats.get("total_posts", 0),
-            "total_users": user_stats.get("total_users", 0),
-            "total_views": post_stats.get("total_views", 0),
-            "total_comments": comment_stats.get("total_comments", 0),
-            "total_tags": tag_stats.get("total_tags", 0),
-            "active_users": user_stats.get("active_users", 0),
-            "today_articles": 0,  # 今日新增文章数，后续可从数据库查询
-            "today_comments": 0   # 今日评论数，后续可从数据库查询
-        }
 
     # 获取完整的排行榜数据
     @staticmethod

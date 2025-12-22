@@ -70,6 +70,7 @@ class RegisterHandler(BaseHandler):
         # 获取表单数据（如果有的话）
         form_data = {
             'username': self.get_argument('username', ''),
+            'email': self.get_argument('email', ''),
             'captcha': self.get_argument('captcha', ''),
         }
 
@@ -103,34 +104,17 @@ class RegisterHandler(BaseHandler):
 
     async def post(self):
         username = self.get_argument('username', '')
+        email = self.get_argument('email', '')
         password = self.get_argument('password', '')
         confirm_password = self.get_argument('confirm_password', '')
         captcha = self.get_argument('captcha', '')
-        
-        # 临时跳过验证码验证，用于测试
-        # stored_captcha = self.get_secure_cookie("captcha_text")
-        # if not stored_captcha:
-        #     # 如果没有找到验证码，重新生成
-        #     self.redirect(self.reverse_url('register') + f'?username={username}&captcha_error=1')
-        #     return
-        #     
-        # stored_captcha = stored_captcha.decode('utf-8')
-        # if not captcha_service.validate_captcha(captcha, stored_captcha):
-        #     # 验证码错误，重定向回注册页面并显示错误信息
-        #     self.redirect(self.reverse_url('register') + f'?username={username}&captcha_error=1')
-        #     return
-        
-        # 验证码验证通过后，清除验证码cookie
-        self.clear_cookie("captcha_text")
 
-        # 调用service层处理业务逻辑
-        print(f"调用auth_service.register")
-        result = await auth_service.register(username, password, confirm_password, captcha)
-        print(f"auth_service.register返回结果: {result}")
+        # 调用service层处理业务逻辑（先进行表单验证）
+        result = await auth_service.register(username, email, password, confirm_password, captcha)
         
         if not result['success']:
-            # 如果有错误，渲染注册页面并显示错误信息
-            # 需要重新生成验证码
+            # 如果表单验证失败，渲染注册页面并显示错误信息
+            # 重新生成验证码
             captcha_text = captcha_service.generate_captcha_text()
             image_bytes, _ = captcha_service.generate_captcha_image(captcha_text)
             captcha_base64 = captcha_service.captcha_to_base64(image_bytes)
@@ -138,12 +122,32 @@ class RegisterHandler(BaseHandler):
             
             self.render(
                 'auth/register.html',
-                form_data={'username': username, 'captcha': captcha},
+                form_data={'username': username, 'email': email, 'captcha': captcha},
                 messages=[],  # 只显示表单验证错误，不显示全局消息
                 error_messages=result['errors'],
                 captcha_image=captcha_base64
             )
             return
+            
+        # 表单验证通过后，进行验证码验证
+        stored_captcha = self.get_secure_cookie("captcha_text")
+        if not stored_captcha:
+            # 如果没有找到验证码，重新生成
+            self.redirect(self.reverse_url('register') + f'?username={username}&captcha_error=1')
+            return
+            
+        stored_captcha = stored_captcha.decode('utf-8')
+        
+        # 直接进行验证码验证，不使用服务层
+        is_valid = captcha.upper() == stored_captcha.upper()
+        
+        if not is_valid:
+            # 验证码错误，重定向回注册页面并显示错误信息
+            self.redirect(self.reverse_url('register') + f'?username={username}&email={email}&captcha_error=1')
+            return
+        
+        # 验证码验证通过后，清除验证码cookie
+        self.clear_cookie("captcha_text")
 
         # 注册成功后重定向到登录页，并传递成功信息
         self.redirect(self.reverse_url('login') + f'?success=1&username={result["user"]["username"]}')

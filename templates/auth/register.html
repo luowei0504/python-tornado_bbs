@@ -29,6 +29,11 @@
         </div>
 
         <div class="input-group">
+            <span class="input-icon">📧</span>
+            <input type="email" id="email" name="email" class="form-input" placeholder="请输入邮箱（格式：数字@英文.com）" value="{{ escape(form_data.get('email', '')) }}">
+        </div>
+
+        <div class="input-group">
             <span class="input-icon">🔒</span>
             <input type="password" id="password" name="password" class="form-input" placeholder="请输入6位密码">
         </div>

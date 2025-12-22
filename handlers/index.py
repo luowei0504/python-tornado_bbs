@@ -4,7 +4,7 @@ from services.post_service import PostService
 # 首页
 class IndexHandler(BaseHandler):
     async def get(self):
-        # 获取页码参数
+        # 根据URL参数获取页码参数，默认值为1
         page = self.get_argument('page', 1)
         try:
             page = int(page)
@@ -37,7 +37,6 @@ class IndexHandler(BaseHandler):
         hot_tags = await PostService.get_hot_tags(limit=10)
 
         # 提供模板所需的变量
-        welcome_msg = "欢迎来到MC论坛"
         current_user = self.get_current_user()  # 从BaseHandler获取当前用户
         online_users = []  # 暂时不实现在线用户功能
         
@@ -53,15 +52,24 @@ class IndexHandler(BaseHandler):
                 current_user_info = None
         
         self.render("index/index.html",
-                    hot_posts=hot_posts,
-                    recent_posts=articles,
-                    stats=stats,
-                    online_users=online_users,
-                    hot_tags=hot_tags,
-                    welcome_msg=welcome_msg,
-                    articles=articles,
-                    current_user=current_user,
+                    # 当前用户的详细信息
                     current_user_info=current_user_info,
-                    pagination=pagination,
-                    search_keyword=search_keyword)
+                    # 当前用户ID
+                    current_user=current_user,
+                    # 文章列表
+                    articles=articles,
+                    # 搜索关键词
+                    search_keyword=search_keyword,
+                    # 热门帖子
+                    hot_posts=hot_posts,
+                    # 热门标签
+                    hot_tags=hot_tags,
+                    # 最新帖子
+                    recent_posts=articles,
+                    # 统计信息
+                    stats=stats,
+                    # 在线用户
+                    online_users=online_users,
+                    # 分页信息
+                    pagination=pagination)
 

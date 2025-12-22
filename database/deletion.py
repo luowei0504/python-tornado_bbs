@@ -12,17 +12,37 @@ class DatabaseSoftDelete:
 
     #软删除用户
     async def soft_delete_user(self, user_id: int) -> bool:
-        sql = """
-        UPDATE users 
-        SET status = %s, 
-            deleted_at = NOW(),
-            updated_at = NOW()
-        WHERE id = %s AND deleted_at IS NULL
-        """
         try:
-            affected = await self.db.execute(sql, (UserStatus.DELETED.value, user_id))
-            return affected > 0
+            # 开始事务
+            await self.db.execute("START TRANSACTION")
+            
+            # 软删除用户
+            user_sql = """
+            UPDATE users 
+            SET status = %s, 
+                deleted_at = NOW(),
+                updated_at = NOW()
+            WHERE id = %s AND deleted_at IS NULL
+            """
+            user_affected = await self.db.execute(user_sql, (UserStatus.DELETED.value, user_id))
+            
+            # 软删除用户所有帖子
+            post_sql = """
+            UPDATE posts 
+            SET status = %s, 
+                deleted_at = NOW(),
+                updated_at = NOW()
+            WHERE user_id = %s AND deleted_at IS NULL
+            """
+            await self.db.execute(post_sql, (PostStatus.DELETED.value, user_id))
+            
+            # 提交事务
+            await self.db.execute("COMMIT")
+            
+            return user_affected > 0
         except Exception as e:
+            # 回滚事务
+            await self.db.execute("ROLLBACK")
             logger.error(f"软删除用户失败: {e}")
             return False
 

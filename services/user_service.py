@@ -20,6 +20,7 @@ class UserService:
             level = 1
 
         return {
+            "id": user["id"],  # 添加用户ID字段
             "username": user["username"],
             "email": user.get("email"),  # 添加email字段
             "nickname": user.get("nickname", user["username"]),
@@ -80,7 +81,8 @@ class UserService:
                 "content": comment["content"],
                 "created_at": comment["created_at"].strftime("%Y-%m-%d %H:%M:%S"),
                 "post_id": comment["post_id"],
-                "post_title": comment["post_title"]
+                "post_title": comment["post_title"],
+                "post_status": comment["post_status"]
             })
 
         return result
@@ -112,24 +114,130 @@ class UserService:
     # 关注的用户
     @staticmethod
     async def get_user_following(username: str, limit: int = 10) -> List[Dict[str, Any]]:
-        # 模拟数据：关注的用户
-        return [
-            {
-                "username": "user1",
-                "level": 3,
-                "avatar": None
-            },
-            {
-                "username": "user2",
-                "level": 5,
-                "avatar": None
-            },
-            {
-                "username": "user3",
-                "level": 2,
-                "avatar": None
-            }
-        ]
+        # 先获取用户ID
+        user = await db.query.get_user_by_username(username)
+        if not user:
+            return []
+
+        # 获取用户关注的用户列表
+        following_result = await db.query.get_user_following(user["id"], page=1, page_size=limit)
+        following = following_result.get("following", [])
+
+        # 转换为需要的格式
+        result = []
+        for followed_user in following:
+            # 计算用户等级 (简化逻辑：每100积分升1级)
+            user_score = followed_user.get("score", 0)
+            level = user_score // 100
+            if level < 1:
+                level = 1
+
+            result.append({
+                "id": followed_user["id"],
+                "username": followed_user["username"],
+                "level": level,
+                "avatar": followed_user.get("avatar"),
+                "followed_at": followed_user["followed_at"].strftime("%Y-%m-%d %H:%M:%S")
+            })
+
+        return result
+
+    # 获取用户的粉丝列表
+    @staticmethod
+    async def get_user_followers(username: str, limit: int = 10) -> List[Dict[str, Any]]:
+        # 先获取用户ID
+        user = await db.query.get_user_by_username(username)
+        if not user:
+            return []
+
+        # 获取用户的粉丝列表
+        followers_result = await db.query.get_user_followers(user["id"], page=1, page_size=limit)
+        followers = followers_result.get("followers", [])
+
+        # 转换为需要的格式
+        result = []
+        for follower in followers:
+            # 计算用户等级 (简化逻辑：每100积分升1级)
+            user_score = follower.get("score", 0)
+            level = user_score // 100
+            if level < 1:
+                level = 1
+
+            result.append({
+                "id": follower["id"],
+                "username": follower["username"],
+                "level": level,
+                "avatar": follower.get("avatar"),
+                "followed_at": follower["followed_at"].strftime("%Y-%m-%d %H:%M:%S")
+            })
+
+        return result
+
+    # 检查用户是否关注了另一个用户
+    @staticmethod
+    async def is_following(user_id: int, followed_user_id: int) -> bool:
+        return await db.query.is_following(user_id, followed_user_id)
+
+    # 添加关注
+    @staticmethod
+    async def add_follow(user_id: int, followed_user_id: int) -> bool:
+        # 不能关注自己
+        if user_id == followed_user_id:
+            return False
+
+        # 检查目标用户是否存在
+        target_user = await db.query.user.get_user_by_id(followed_user_id)
+        if not target_user:
+            return False
+
+        # 添加关注
+        success = await db.query.add_follow(user_id, followed_user_id)
+        
+        # 如果关注成功，更新用户的关注数和被关注用户的粉丝数
+        if success:
+            try:
+                # 更新当前用户的关注数
+                await db.execute(
+                    "UPDATE users SET following_count = following_count + 1 WHERE id = %s",
+                    (user_id,)
+                )
+                
+                # 更新被关注用户的粉丝数
+                await db.execute(
+                    "UPDATE users SET follower_count = follower_count + 1 WHERE id = %s",
+                    (followed_user_id,)
+                )
+            except Exception as e:
+                import logging
+                logging.error(f"更新关注计数失败: {e}")
+        
+        return success
+
+    # 取消关注
+    @staticmethod
+    async def remove_follow(user_id: int, followed_user_id: int) -> bool:
+        # 取消关注
+        success = await db.query.remove_follow(user_id, followed_user_id)
+        
+        # 如果取消关注成功，更新用户的关注数和被关注用户的粉丝数
+        if success:
+            try:
+                # 更新当前用户的关注数
+                await db.execute(
+                    "UPDATE users SET following_count = GREATEST(following_count - 1, 0) WHERE id = %s",
+                    (user_id,)
+                )
+                
+                # 更新被关注用户的粉丝数
+                await db.execute(
+                    "UPDATE users SET follower_count = GREATEST(follower_count - 1, 0) WHERE id = %s",
+                    (followed_user_id,)
+                )
+            except Exception as e:
+                import logging
+                logging.error(f"更新关注计数失败: {e}")
+        
+        return success
 
     # 获取用户收藏的帖子、关注的用户、发布的帖子、用户的评论
     @staticmethod
@@ -177,8 +285,13 @@ class UserService:
     # 获取用户完整个人资料（包含等级、积分）
     @staticmethod
     async def get_user_by_id(user_id: int) -> Dict[str, Any]:
-        user = await db.fetchone("SELECT * FROM users WHERE id = %s", user_id)
+        user = await db.query.get_user_by_id(user_id)
         if not user:
+            return None
+        
+        # 检查用户是否已注销
+        from database.models import UserStatus
+        if user['status'] == UserStatus.DELETED.value:
             return None
         
         # 计算用户等级 (简化逻辑：每100积分升1级)
@@ -211,7 +324,7 @@ class UserService:
 
         from database import db
         try:
-            return await db.soft_delete_user(user_id)
+            return await db.deletion.soft_delete_user(user_id)
         except Exception as e:
             import logging
             logging.error(f"账号注销失败: {e}")
@@ -230,6 +343,10 @@ class UserService:
                 set_clauses.append("username = %s")
                 values.append(updated_data['username'])
             
+            if 'email' in updated_data:
+                set_clauses.append("email = %s")
+                values.append(updated_data['email'])
+            
             if 'bio' in updated_data:
                 set_clauses.append("bio = %s")
                 values.append(updated_data['bio'])
@@ -247,7 +364,7 @@ class UserService:
             
             # 执行更新
             sql = f"UPDATE users SET {', '.join(set_clauses)} WHERE id = %s"
-            await db.execute(sql, *values)
+            await db.execute(sql, tuple(values))
             
             return True
         except Exception as e:
