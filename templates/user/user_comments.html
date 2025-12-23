@@ -53,72 +53,80 @@
     </div>
 </article>
 
-<!-- 模态框 -->
-<div id="deleteCommentModal" class="modal">
-    <div class="modal-content">
-        <h3>确认删除</h3>
-        <p>该帖子已被删除，是否删除该评论？</p>
-        <div class="modal-buttons">
-            <button id="confirmDelete" class="btn btn-danger">删除评论</button>
-            <button id="cancelDelete" class="btn btn-secondary">取消</button>
-        </div>
-    </div>
-</div>
-
 <script>
-    // 获取模态框
-    var modal = document.getElementById("deleteCommentModal");
-    var confirmBtn = document.getElementById("confirmDelete");
-    var cancelBtn = document.getElementById("cancelDelete");
-    var currentCommentId = null;
-
     // 点击被删除帖子的评论链接时显示模态框
-    var commentLinks = document.querySelectorAll(".comment-post-link");
-    commentLinks.forEach(function(link) {
-        link.addEventListener("click", function(e) {
-            e.preventDefault();
-            currentCommentId = this.getAttribute("data-comment-id");
-            modal.style.display = "block";
+    document.addEventListener('DOMContentLoaded', function() {
+        // 点击被删除帖子的评论链接时显示确认模态框
+        var commentLinks = document.querySelectorAll(".comment-post-link");
+        commentLinks.forEach(function(link) {
+            link.addEventListener("click", function(e) {
+                e.preventDefault();
+                const commentId = this.getAttribute("data-comment-id");
+                
+                // 显示统一模态框
+                showUnifiedModal(
+                    '确认删除',
+                    '该帖子已被删除，是否删除该评论？',
+                    function() {
+                        // 确认回调：执行删除评论操作
+                        deleteComment(commentId);
+                    },
+                    0 // 不设置延迟
+                );
+            });
+        });
+        
+        // 更新评论删除按钮，使用统一模态框
+        document.querySelectorAll('.comment-delete-btn').forEach(function(btn) {
+            btn.addEventListener('click', function(e) {
+                e.preventDefault();
+                const commentId = this.closest('.comment-item').dataset.commentId;
+                
+                // 显示统一模态框
+                showUnifiedModal(
+                    '确认删除',
+                    '确定要删除这条评论吗？',
+                    function() {
+                        // 确认回调：执行删除评论操作
+                        deleteComment(commentId);
+                    },
+                    0 // 不设置延迟
+                );
+            });
         });
     });
-
-    // 点击取消按钮关闭模态框
-    cancelBtn.addEventListener("click", function() {
-        modal.style.display = "none";
-        currentCommentId = null;
-    });
-
-    // 点击确认删除按钮
-    confirmBtn.addEventListener("click", function() {
-        if (currentCommentId) {
-            // 发送删除评论的请求
-            fetch("/comment/delete/" + currentCommentId, {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json"
-                }
-            }).then(function(response) {
-                if (response.ok) {
-                    // 删除成功后刷新页面
-                    window.location.reload();
-                } else {
-                    alert("删除失败，请重试");
-                }
-            }).catch(function(error) {
-                alert("删除失败，请重试");
-            });
-        }
-        modal.style.display = "none";
-        currentCommentId = null;
-    });
-
-    // 点击模态框外部关闭模态框
-    window.addEventListener("click", function(e) {
-        if (e.target == modal) {
-            modal.style.display = "none";
-            currentCommentId = null;
-        }
-    });
+    
+    // 删除评论的AJAX请求函数
+    function deleteComment(commentId) {
+        // 发送删除评论的请求
+        fetch("/comment/delete/" + commentId, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            }
+        }).then(function(response) {
+            if (response.ok) {
+                // 删除成功后刷新页面
+                window.location.reload();
+            } else {
+                // 显示错误提示
+                showUnifiedModal(
+                    '操作失败',
+                    '删除评论失败，请稍后重试。',
+                    null,
+                    0
+                );
+            }
+        }).catch(function(error) {
+            // 显示网络错误提示
+            showUnifiedModal(
+                '网络错误',
+                '网络连接失败，请检查网络后重试。',
+                null,
+                0
+            );
+        });
+    }
 
     // 评论编辑功能
     document.addEventListener('DOMContentLoaded', function() {

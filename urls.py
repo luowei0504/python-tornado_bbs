@@ -1,7 +1,7 @@
 from handlers.index import IndexHandler
 from handlers.auth import LoginHandler, RegisterHandler, CaptchaHandler, LogoutHandler
 from handlers.user import UserHandler, UserCommentsHandler, UserFavoritesHandler, UserFollowingHandler, UserFollowersHandler, AccountDeleteHandler, UserProfileHandler, CommentEditHandler, CommentDeleteHandler, FollowHandler, UserProfileAPIHandler
-from handlers.post import PostDetailHandler, PostCreateHandler, PostEditHandler, PostDeleteHandler, PostLikeHandler, PostCommentHandler, CommentDeleteHandler as PostCommentDeleteHandler
+from handlers.post import PostDetailHandler, PostCreateHandler, PostEditHandler, PostDeleteHandler, PostLikeHandler, PostCommentHandler, CommentDeleteHandler as PostCommentDeleteHandler, CommentLikeHandler, PostFavoriteHandler
 from handlers.ranking import RankHandler,ScoreRulesHandler
 from handlers.tag import TagHandler
 from handlers.about import ProfileHandler, ContactHandler
@@ -62,8 +62,12 @@ class URLPatterns:
         (r"/post/delete/(\d+)", PostDeleteHandler),
         # 帖子点赞
         (r"/api/post/like", PostLikeHandler),
+        # 帖子收藏
+        (r"/api/post/favorite", PostFavoriteHandler),
         # 帖子评论
         (r"/api/post/comment", PostCommentHandler),
+        # 评论点赞
+        (r"/api/comment/like", CommentLikeHandler),
         # 删除评论 (API方式和页面方式)
         (r"/api/comment/delete/(\d+)", PostCommentDeleteHandler),
         (r"/comment/delete/(\d+)", PostCommentDeleteHandler),

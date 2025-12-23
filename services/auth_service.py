@@ -61,6 +61,13 @@ class AuthService:
                 errors.append('用户名已存在')
                 return {'success': False, 'errors': errors}
         
+        # 验证邮箱-是否已存在
+        if not errors:
+            existing_email = await db.fetchone("SELECT * FROM users WHERE email = %s", (email,))
+            if existing_email:
+                errors.append('邮箱已被注册')
+                return {'success': False, 'errors': errors}
+        
         # 验证密码
         if not password:
             errors.append('密码不能为空')

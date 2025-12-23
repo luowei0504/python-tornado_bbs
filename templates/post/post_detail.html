@@ -35,10 +35,13 @@
             <button class="btn btn-outline btn-comment">💬 评论</button>
             <button class="btn btn-outline btn-share">📤 分享</button>
             {% if current_user %} <!-- 检查是否登录 -->
+                <button class="btn btn-outline btn-favorite" data-post-id="{{ article['id'] }}" {% if is_favorited %}style="background-color: #fff3e0; color: #ff9800;"{% end %}>⭐ 收藏</button>
                 {% if article['user_id'] == int(current_user) %} <!-- 检查是否是文章作者 -->
                     <a href="/post/edit/{{ article['id'] }}" class="btn btn-primary">✏️ 编辑</a>
                     <button class="btn btn-danger delete-btn" data-post-id="{{ article['id'] }}">🗑️ 删除</button>
                 {% end %}
+            {% else %}
+                <a href="/login" class="btn btn-outline">⭐ 收藏</a>
             {% end %}
         </div>
     </article>

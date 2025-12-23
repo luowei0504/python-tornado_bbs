@@ -71,5 +71,7 @@ class IndexHandler(BaseHandler):
                     # 在线用户
                     online_users=online_users,
                     # 分页信息
-                    pagination=pagination)
+                    pagination=pagination,
+                    # 标签信息（首页为None）
+                    tag_info=None)
 

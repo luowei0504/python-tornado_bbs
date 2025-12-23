@@ -40,6 +40,7 @@ class PostDetailHandler(BaseHandler):
         # 获取当前用户是否已点赞该帖子
         is_liked = False
         is_following = False
+        is_favorited = False
         user_id = self.get_current_user()
         if user_id:
             try:
@@ -48,9 +49,14 @@ class PostDetailHandler(BaseHandler):
                 # 检查是否关注了帖子作者
                 from services.user_service import UserService
                 is_following = await UserService.is_following(int(user_id), article['user_id'])
+                
+                # 检查是否收藏了该帖子
+                from database import db
+                is_favorited = await db.query.favorite.is_post_favorited(int(user_id), post_id)
             except:
                 is_liked = False
                 is_following = False
+                is_favorited = False
         
         # 获取帖子的评论列表
         comments_data = await PostService.get_post_comments(post_id)
@@ -58,7 +64,7 @@ class PostDetailHandler(BaseHandler):
         
         # 渲染文章详情页
         self.render("post/post_detail.html", article=article, referer=referer, 
-                   is_liked=is_liked, is_following=is_following, comments=comments)
+                   is_liked=is_liked, is_following=is_following, is_favorited=is_favorited, comments=comments)
 
 
 # 创建帖子
@@ -286,6 +292,90 @@ class PostLikeHandler(BaseHandler):
         # 调用服务层切换点赞状态
         try:
             result = await PostService.toggle_post_like(user_id, post_id)
+            self.write(result)
+        except Exception as e:
+            self.write({"success": False, "message": "服务器错误"})
+
+# 收藏/取消收藏帖子
+class PostFavoriteHandler(BaseHandler):
+    async def post(self):
+        # 检查用户是否登录
+        user_id = self.get_current_user()
+        if not user_id:
+            self.write({"success": False, "message": "用户未登录"})
+            return
+
+        try:
+            user_id = int(user_id)
+            # 尝试从JSON请求体获取参数
+            data = None
+            if self.request.body:
+                try:
+                    data = escape.json_decode(self.request.body)
+                except:
+                    pass
+                    
+            if data and "post_id" in data:
+                post_id = int(data["post_id"])
+            else:
+                post_id = int(self.get_argument("post_id"))
+        except (ValueError, TypeError) as e:
+            self.write({"success": False, "message": "参数错误"})
+            return
+        except Exception as e:
+            self.write({"success": False, "message": "服务器错误"})
+            return
+
+        # 调用服务层切换收藏状态
+        try:
+            from database import db
+            is_favorited = await db.query.favorite.is_post_favorited(user_id, post_id)
+            
+            if is_favorited:
+                # 取消收藏
+                result = await db.query.favorite.remove_favorite(user_id, post_id)
+                self.write({"success": result, "favorited": False})
+            else:
+                # 添加收藏
+                result = await db.query.favorite.add_favorite(user_id, post_id)
+                self.write({"success": result, "favorited": True})
+        except Exception as e:
+            self.write({"success": False, "message": "服务器错误"})
+
+
+# 点赞/取消点赞评论
+class CommentLikeHandler(BaseHandler):
+    async def post(self):
+        # 检查用户是否登录
+        user_id = self.get_current_user()
+        if not user_id:
+            self.write({"success": False, "message": "用户未登录"})
+            return
+
+        try:
+            user_id = int(user_id)
+            # 尝试从JSON请求体获取参数
+            data = None
+            if self.request.body:
+                try:
+                    data = escape.json_decode(self.request.body)
+                except:
+                    pass
+                    
+            if data and "comment_id" in data:
+                comment_id = int(data["comment_id"])
+            else:
+                comment_id = int(self.get_argument("comment_id"))
+        except (ValueError, TypeError) as e:
+            self.write({"success": False, "message": "参数错误"})
+            return
+        except Exception as e:
+            self.write({"success": False, "message": "服务器错误"})
+            return
+
+        # 调用服务层切换点赞状态
+        try:
+            result = await PostService.toggle_comment_like(user_id, comment_id)
             self.write(result)
         except Exception as e:
             self.write({"success": False, "message": "服务器错误"})

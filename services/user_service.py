@@ -347,9 +347,10 @@ class UserService:
                 set_clauses.append("email = %s")
                 values.append(updated_data['email'])
             
-            if 'bio' in updated_data:
-                set_clauses.append("bio = %s")
-                values.append(updated_data['bio'])
+            # 暂时注释掉bio字段更新，因为数据库表中还没有这个字段
+            # if 'bio' in updated_data:
+            #     set_clauses.append("bio = %s")
+            #     values.append(updated_data['bio'])
             
             if 'avatar' in updated_data:
                 set_clauses.append("avatar = %s")

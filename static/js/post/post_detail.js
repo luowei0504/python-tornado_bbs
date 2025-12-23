@@ -8,7 +8,8 @@ document.addEventListener('DOMContentLoaded', function() {
             const postId = this.getAttribute('data-post-id');
             const commentId = this.getAttribute('data-comment-id');
             
-            if (!postId) return;
+            // 如果是评论点赞，不需要postId；如果是帖子点赞，需要postId
+            if (!commentId && !postId) return;
             
             try {
                 const url = commentId ? '/api/comment/like' : '/api/post/like';
@@ -110,6 +111,49 @@ document.addEventListener('DOMContentLoaded', function() {
             }
         });
     }
+
+    // 收藏按钮事件
+    const favoriteBtns = document.querySelectorAll('.btn-favorite');
+    favoriteBtns.forEach(favoriteBtn => {
+        favoriteBtn.addEventListener('click', async function() {
+            const postId = this.getAttribute('data-post-id');
+            
+            if (!postId) return;
+            
+            try {
+                const response = await fetch('/api/post/favorite', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        post_id: postId
+                    })
+                });
+                
+                if (response.ok) {
+                    const data = await response.json();
+                    if (data.success) {
+                        // 更新按钮样式
+                        if (data.favorited) {
+                            this.style.backgroundColor = '#fff3e0';
+                            this.style.color = '#ff9800';
+                        } else {
+                            this.style.backgroundColor = '';
+                            this.style.color = '';
+                        }
+                    } else {
+                        alert('操作失败: ' + (data.message || '未知错误'));
+                    }
+                } else {
+                    alert('请求失败，请稍后重试');
+                }
+            } catch (error) {
+                console.error('收藏请求失败:', error);
+                alert('网络错误，请稍后重试');
+            }
+        });
+    });
 
     // 关注按钮事件
     const followBtn = document.querySelector('.btn-follow');
@@ -300,6 +344,9 @@ document.addEventListener('DOMContentLoaded', function() {
                             
                             // 添加新评论
                             commentsList.insertAdjacentHTML('beforeend', commentHtml);
+                            
+                            // 重新绑定回复按钮事件
+                            bindReplyButtons();
                         }
                         
                     } else {
@@ -314,6 +361,150 @@ document.addEventListener('DOMContentLoaded', function() {
             }
         });
     }
+    
+    // 绑定回复按钮事件
+    function bindReplyButtons() {
+        const replyBtns = document.querySelectorAll('.btn-reply');
+        replyBtns.forEach(btn => {
+            // 先移除已有的事件监听器，避免重复绑定
+            const newBtn = btn.cloneNode(true);
+            btn.parentNode.replaceChild(newBtn, btn);
+            
+            newBtn.addEventListener('click', function() {
+                const commentId = this.getAttribute('data-comment-id');
+                const commentItem = this.closest('.comment-item');
+                
+                // 检查是否已经存在回复输入框
+                if (commentItem.querySelector('.reply-form')) {
+                    return;
+                }
+                
+                // 创建回复输入框
+                const replyFormHtml = `
+                    <div class="reply-form">
+                        <textarea class="reply-content" placeholder="写下你的回复..." rows="2"></textarea>
+                        <div class="reply-actions">
+                            <button class="btn btn-sm btn-primary btn-submit-reply" data-comment-id="${commentId}">提交回复</button>
+                            <button class="btn btn-sm btn-secondary btn-cancel-reply">取消</button>
+                        </div>
+                    </div>
+                `;
+                
+                // 在评论内容后添加回复表单
+                const commentContent = commentItem.querySelector('.comment-content');
+                commentContent.insertAdjacentHTML('afterend', replyFormHtml);
+                
+                // 绑定回复表单的事件
+                bindReplyFormEvents();
+            });
+        });
+    }
+    
+    // 绑定回复表单的事件
+    function bindReplyFormEvents() {
+        // 提交回复
+        const submitReplyBtns = document.querySelectorAll('.btn-submit-reply');
+        submitReplyBtns.forEach(btn => {
+            btn.addEventListener('click', async function() {
+                const replyContent = this.closest('.reply-form').querySelector('.reply-content');
+                const commentId = this.getAttribute('data-comment-id');
+                const postId = document.querySelector('.btn-submit-comment').getAttribute('data-post-id');
+                
+                if (!replyContent || !replyContent.value.trim() || !commentId || !postId) {
+                    alert('请输入回复内容');
+                    return;
+                }
+                
+                const content = replyContent.value.trim();
+                
+                try {
+                    const response = await fetch('/api/post/comment', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify({
+                            post_id: postId,
+                            content: content,
+                            parent_id: commentId
+                        })
+                    });
+                    
+                    if (response.ok) {
+                        const data = await response.json();
+                        if (data.success) {
+                            // 获取评论项和回复容器
+                            const commentItem = this.closest('.comment-item');
+                            const replyForm = this.closest('.reply-form');
+                            
+                            // 删除回复表单
+                            replyForm.remove();
+                            
+                            // 查找或创建回复列表
+                            let repliesContainer = commentItem.querySelector('.comment-replies');
+                            if (!repliesContainer) {
+                                repliesContainer = document.createElement('div');
+                                repliesContainer.className = 'comment-replies';
+                                commentItem.appendChild(repliesContainer);
+                            }
+                            
+                            // 添加新回复
+                            const newReply = data.comment;
+                            const replyHtml = `
+                                <div class="comment-item reply-item">
+                                    <div class="comment-meta">
+                                        <span class="comment-author">${escapeHtml(newReply.username)}</span>
+                                        <span class="comment-date">${escapeHtml(newReply.created_at)}</span>
+                                    </div>
+                                    <div class="comment-content">
+                                        ${escapeHtml(newReply.content)}
+                                    </div>
+                                    <div class="comment-actions">
+                                        <button class="btn btn-sm btn-like" data-comment-id="${newReply.id}" data-post-id="${postId}">👍 0</button>
+                                        <button class="btn btn-sm btn-reply" data-comment-id="${newReply.id}">回复</button>
+                                    </div>
+                                </div>
+                            `;
+                            
+                            repliesContainer.insertAdjacentHTML('beforeend', replyHtml);
+                            
+                            // 更新帖子的评论数
+                            const postComments = document.querySelector('.post-comments');
+                            if (postComments) {
+                                const newCommentCount = postComments.textContent.match(/评论: (\d+)/);
+                                if (newCommentCount) {
+                                    const newCount = parseInt(newCommentCount[1]) + 1;
+                                    postComments.textContent = `评论: ${newCount}`;
+                                }
+                            }
+                            
+                            // 重新绑定回复按钮事件
+                            bindReplyButtons();
+                        } else {
+                            alert('回复提交失败: ' + (data.message || '未知错误'));
+                        }
+                    } else {
+                        alert('请求失败，请稍后重试');
+                    }
+                } catch (error) {
+                    console.error('回复提交失败:', error);
+                    alert('网络错误，请稍后重试');
+                }
+            });
+        });
+        
+        // 取消回复
+        const cancelReplyBtns = document.querySelectorAll('.btn-cancel-reply');
+        cancelReplyBtns.forEach(btn => {
+            btn.addEventListener('click', function() {
+                const replyForm = this.closest('.reply-form');
+                replyForm.remove();
+            });
+        });
+    }
+    
+    // 初始化回复按钮事件
+    bindReplyButtons();
     
     // 简单的HTML转义函数
     function escapeHtml(text) {

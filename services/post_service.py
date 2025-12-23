@@ -202,6 +202,45 @@ class PostService:
             logger.error(f"切换帖子点赞状态失败: {e}")
             return {"success": False, "message": "服务器错误"}
 
+    # 切换评论点赞状态（点赞/取消点赞）
+    @staticmethod
+    async def toggle_comment_like(user_id: int, comment_id: int) -> Dict:
+        # 确保数据库查询服务已初始化
+        if db.query is None:
+            await db.connect()
+        
+        try:
+            # 检查当前点赞状态
+            is_liked = await db.query.is_comment_liked(user_id, comment_id)
+            
+            if is_liked:
+                # 已点赞，取消点赞
+                success = await db.query.remove_comment_like(user_id, comment_id)
+                if success:
+                    # 获取更新后的评论信息
+                    comment = await db.query.get_comment_by_id(comment_id)
+                    return {
+                        "success": True,
+                        "liked": False,
+                        "like_count": comment.get("like_count", 0)
+                    }
+                return {"success": False, "message": "取消点赞失败"}
+            else:
+                # 未点赞，添加点赞
+                success = await db.query.add_comment_like(user_id, comment_id)
+                if success:
+                    # 获取更新后的评论信息
+                    comment = await db.query.get_comment_by_id(comment_id)
+                    return {
+                        "success": True,
+                        "liked": True,
+                        "like_count": comment.get("like_count", 0)
+                    }
+                return {"success": False, "message": "点赞失败"}
+        except Exception as e:
+            logger.error(f"切换评论点赞状态失败: {e}")
+            return {"success": False, "message": "服务器错误"}
+
     # 格式化帖子数据(给本类使用)
     @staticmethod
     def _format_posts(posts: List[Dict]) -> List[Dict]:

@@ -85,6 +85,7 @@ class UserFavoritesHandler(BaseHandler):
 
         self.render("user/user_favorites.html",
                     user=profile_data['user'],
+                    favorites=profile_data['favorites'],
                     activities=profile_data['activities'],
                     following=profile_data['following'],
                     active_tab='favorites')
@@ -339,9 +340,13 @@ class UserProfileHandler(BaseHandler):
         updated_data = {
             "username": username,
             "email": email,
-            "bio": bio,
             "avatar": avatar
         }
+        
+        # 只有当用户表中存在bio字段时，才更新个人简介
+        # 暂时注释掉，因为数据库表中还没有这个字段
+        # if bio:
+        #     updated_data["bio"] = bio
         
         success = await UserService.update_user_profile(user_id, updated_data)
         if success:
@@ -478,8 +483,21 @@ class FollowHandler(BaseHandler):
             user_id = user_id.decode()
         user_id = int(user_id)
         
-        # 获取目标用户ID (兼容两种参数名：target_user_id 和 user_id)
-        target_user_id = self.get_argument('target_user_id', '')
+        # 尝试解析JSON请求体
+        try:
+            data = self.request.body.decode('utf-8')
+            import json
+            request_data = json.loads(data)
+        except (json.JSONDecodeError, Exception):
+            # 如果JSON解析失败，回退到传统的参数获取方式
+            request_data = {}
+        
+        # 获取目标用户ID (兼容JSON请求体和传统参数)
+        target_user_id = request_data.get('target_user_id', '')
+        if not target_user_id:
+            target_user_id = request_data.get('user_id', '')
+        if not target_user_id:
+            target_user_id = self.get_argument('target_user_id', '')
         if not target_user_id:
             target_user_id = self.get_argument('user_id', '')
         

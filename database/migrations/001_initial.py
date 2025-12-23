@@ -1,5 +1,5 @@
 # 迁移文件: 001_initial - 创建初始表结构
-            # 自动生成时间: 2025-12-23 21:12:48
+            # 自动生成时间: 2025-12-23 23:41:22
 
 from typing import List
 from database.migration import MigrationVersion, MigrationOperation, CreateTableOperation

@@ -63,7 +63,7 @@ document.addEventListener('DOMContentLoaded', function() {
     });
     
     // 处理取消关注按钮点击事件
-    document.querySelectorAll('.unfollow-btn').forEach(button => {
+    document.querySelectorAll('.unfollow-btn, .following-btn').forEach(button => {
         button.addEventListener('click', function(e) {
             e.preventDefault();
             e.stopPropagation();
@@ -77,27 +77,37 @@ document.addEventListener('DOMContentLoaded', function() {
                 return;
             }
             
-            // 确认对话框
-            if (!confirm('确定要取消关注吗？')) {
-                return;
-            }
-            
-            // 显示加载状态
-            const originalText = this.textContent;
-            this.disabled = true;
-            this.textContent = '处理中...';
-            
-            // 发送AJAX请求
-            fetch('/api/user/unfollow', {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                    'X-CSRF-Token': getCsrfToken()
+            // 显示确认模态框
+            showUnifiedModal(
+                '取消关注确认',
+                '确定要取消关注吗？',
+                function() {
+                    // 确认回调：执行取消关注操作
+                    cancelUnfollow(userId, button, followingItem);
                 },
-                body: JSON.stringify({
-                    user_id: userId
-                })
+                0 // 不设置延迟
+            );
+        });
+    });
+    
+    // 取消关注的AJAX请求函数
+    function cancelUnfollow(userId, button, followingItem) {
+        // 显示加载状态
+        const originalText = button.textContent;
+        button.disabled = true;
+        button.textContent = '处理中...';
+        
+        // 发送AJAX请求
+        fetch('/api/user/unfollow', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRF-Token': getCsrfToken()
+            },
+            body: JSON.stringify({
+                user_id: userId
             })
+        })
             .then(response => response.json())
             .then(data => {
                 if (data.success) {

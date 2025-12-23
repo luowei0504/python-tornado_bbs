@@ -728,7 +728,7 @@ class FavoriteQuery:
         offset = (page - 1) * page_size
 
         sql = """
-        SELECT p.*, u.username, u.avatar, f.created_at as favorited_at
+        SELECT p.*, p.id as post_id, u.username, u.avatar, f.created_at as favorited_at
         FROM favorites f
         JOIN posts p ON f.post_id = p.id
         JOIN users u ON p.user_id = u.id
@@ -1121,7 +1121,7 @@ class DatabaseQuery:
         return await self.post.get_posts_by_user(user_id, page=page, page_size=page_size)
     # 获取标签下的帖子
     async def get_posts_by_tag(self, tag_id: int, page: int = 1, page_size: int = 20) -> Dict:
-        return await self.post.get_posts_by_tag(tag_id, page=page, page_size=page_size)
+        return await self.tag.get_posts_by_tag(tag_id, page=page, page_size=page_size)
     
     # 搜索帖子
     async def search_posts(self, keyword: str, page: int = 1, page_size: int = 20) -> Dict:
