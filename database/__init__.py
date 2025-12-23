@@ -11,7 +11,7 @@ from .delete import DatabaseDelete
 from .update import DatabaseUpdate
 from .migration import DatabaseMigration, migrate_database, rollback_database, show_migration_status
 from .maintenance import DatabaseMaintenance
-
+from database.test.data_generator import TestDataGenerator
 # 创建日志记录器
 logger = logging.getLogger('tornado_bbs.database.core')
 
@@ -102,7 +102,6 @@ class Database:
 
     #关闭连接
     async def close(self):
-        """关闭数据库连接"""
         if self.pool:
             self.pool.close()
             await self.pool.wait_closed()
@@ -168,9 +167,11 @@ async def init_database():
     # 创建表（如果不存在）
     #await db.create.create_all_tables()
     #重置表
-    await DatabaseUpdate(db).reset_all_tables()
-    # 初始化默认数据
-    await DatabaseCreate(db).init_default_data()
+    #await DatabaseUpdate(db).reset_all_tables()
+    # 初始化默认数据+测试用户
+    #await DatabaseCreate(db).init_default_data()
+
+
 
 # 关闭数据库连接
 async def close_database():
@@ -205,6 +206,8 @@ async def test_database():
     print(f"数据库版本: {info.get('version')}")
 
     print("数据库测试完成")
+    logger.info(f"数据库测试完成,版本: {info.get('version')}")
+
 
 
 # 数据库迁移功能
@@ -220,7 +223,6 @@ async def database_migrate(target_version: str = None) -> bool:
         print("✅ 迁移应用成功")
     else:
         print("❌ 迁移应用失败")
-    
     return success
 
 # 数据库回滚功能

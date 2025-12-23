@@ -25,7 +25,7 @@ class UserQuery:
         """根据ID获取用户信息"""
         # 获取用户基本信息
         sql = """
-        SELECT id, username, email, avatar, score, status, bio,
+        SELECT id, username, email, avatar, score, status,
                last_login_time, created_at
         FROM users 
         WHERE id = %s AND deleted_at IS NULL
@@ -76,7 +76,7 @@ class UserQuery:
     async def get_user_by_username(self, username: str) -> Optional[Dict]:
         # 获取用户基本信息
         sql = """
-        SELECT id, username, password_hash, email, avatar, score, status, bio
+        SELECT id, username, password_hash, email, avatar, score, status
         FROM users 
         WHERE username = %s AND deleted_at IS NULL
         """

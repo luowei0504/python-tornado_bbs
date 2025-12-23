@@ -65,7 +65,7 @@ async def initialize_app(no_init_db: bool = False, apply_migration: bool = False
                          apply_Status: bool = False,apply_rollback: bool = False):
     try:
         # 初始化数据库（包括连接、创建表、初始化数据）
-        if not no_init_db:
+        if no_init_db:
             app_logger.info("正在初始化数据库...")
             await init_database()
             app_logger.info("✅ 数据库初始化完成")
@@ -77,7 +77,7 @@ async def initialize_app(no_init_db: bool = False, apply_migration: bool = False
             # 应用数据库迁移
             app_logger.info("正在应用数据库迁移...")
             from database import database_migrate
-            success = await database_migrate()
+            success = await database_migrate('003_add_user_bio_column')
             if success:
                 app_logger.info("✅ 数据库迁移应用成功")
             else:
@@ -114,12 +114,13 @@ async def initialize_app(no_init_db: bool = False, apply_migration: bool = False
                 print(f"URLSpec: 名称={handler.name}, 正则={handler.regex.pattern}, 处理器={handler.handler_class}")
             # 对于元组格式的路由
             elif isinstance(handler, tuple):
-                print(f"元组: 路径={handler[0]}, 处理器={handler[1]}, 参数字典={handler[2] if len(handler) > 2 else '无'}")
+                print(f"路径={handler[0]}, 处理器={handler[1]}")
             else:
                 print(f"其他类型: {handler}")
         
         print(f"服务器运行在: http://localhost:8888")
-        
+        app_logger.info(f"服务器运行在: http://localhost:8888")
+
         # 保持事件循环运行
         try:
             # 使用asyncio.Future来保持服务器运行
@@ -137,5 +138,5 @@ async def initialize_app(no_init_db: bool = False, apply_migration: bool = False
 
 
 if __name__ == "__main__":
-    asyncio.run(initialize_app(no_init_db=True, apply_migration=True,
+    asyncio.run(initialize_app(no_init_db=False, apply_migration=True,
                                apply_Status=True, apply_rollback=False))

@@ -13,6 +13,45 @@
 </div>
 
 <div class="main-content container">
+    <div class="sidebar">
+        <!-- 热门标签 -->
+        <div class="widget fade-in" style="animation-delay: 0.2s;">
+            <h3>热门标签</h3>
+            <div class="tag-cloud">
+                {% if hot_tags %}
+                    {% for tag in hot_tags %}
+                        <a href="/tags/{{ tag['id'] }}" class="tag-item">
+                            {{ escape(tag['name']) }}
+                            <span class="tag-count">({{ tag['post_count'] }})</span>
+                        </a>
+                    {% end %}
+                {% else %}
+                    <p>暂无标签</p>
+                {% end %}
+            </div>
+        </div>
+
+        <!-- 热门文章 -->
+        <div class="widget fade-in" style="animation-delay: 0.4s;">
+            <h3>热门文章</h3>
+            <ul class="hot-posts-list">
+                {% if hot_posts %}
+                    {% for index, post in enumerate(hot_posts) %}
+                        <li class="hot-post-item fade-in" style="animation-delay: {{ (index + 1) * 0.1 }}s;">
+                            <a href="/post/{{ post['id'] }}" class="hot-post-title">
+                                {{ escape(post['title']) }}
+                            </a>
+                            <p class="hot-post-meta">
+                                浏览: {{ post['view_count'] }} | 评论: {{ post['comment_count'] }}
+                            </p>
+                        </li>
+                    {% end %}
+                {% else %}
+                    <p>暂无热门文章</p>
+                {% end %}
+            </ul>
+        </div>
+    </div>
     <div class="content">
         <div class="content-header">
                 <h2>{% if search_keyword %}搜索结果: "{{ escape(search_keyword) }}"{% else %}最新消息{% end %}</h2>
@@ -53,45 +92,6 @@
                         {% end %}
                     </div>
                 {% end %}
-        </div>
-    </div>
-    <div class="sidebar">
-        <!-- 热门标签 -->
-        <div class="widget fade-in" style="animation-delay: 0.2s;">
-            <h3>热门标签</h3>
-            <div class="tag-cloud">
-                {% if hot_tags %}
-                    {% for tag in hot_tags %}
-                        <a href="/tags/{{ tag['id'] }}" class="tag-item">
-                            {{ escape(tag['name']) }}
-                            <span class="tag-count">({{ tag['post_count'] }})</span>
-                        </a>
-                    {% end %}
-                {% else %}
-                    <p>暂无标签</p>
-                {% end %}
-            </div>
-        </div>
-
-        <!-- 热门文章 -->
-        <div class="widget fade-in" style="animation-delay: 0.4s;">
-            <h3>热门文章</h3>
-            <ul class="hot-posts-list">
-                {% if hot_posts %}
-                    {% for index, post in enumerate(hot_posts) %}
-                        <li class="hot-post-item fade-in" style="animation-delay: {{ (index + 1) * 0.1 }}s;">
-                            <a href="/post/{{ post['id'] }}" class="hot-post-title">
-                                {{ escape(post['title']) }}
-                            </a>
-                            <p class="hot-post-meta">
-                                浏览: {{ post['view_count'] }} | 评论: {{ post['comment_count'] }}
-                            </p>
-                        </li>
-                    {% end %}
-                {% else %}
-                    <p>暂无热门文章</p>
-                {% end %}
-            </ul>
         </div>
     </div>
 </div>
