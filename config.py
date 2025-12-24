@@ -36,6 +36,7 @@ class MYSQL_Config:
     "minsize": 5,
     "maxsize": 50,
     "connect_timeout": 30,
+    "auth_plugin": "mysql_native_password",
     }
 
 #Redis配置

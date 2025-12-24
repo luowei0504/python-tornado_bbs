@@ -190,11 +190,11 @@ async def init_database():
     await cache_manager.init_pool()
     logger.info("✅ 缓存管理器初始化成功")
     # 创建表（如果不存在）
-    #await db.create.create_all_tables()
+    await db.create.create_all_tables()
     #重置表
     #await DatabaseUpdate(db).reset_all_tables()
     # 初始化默认数据+测试用户
-    #await DatabaseCreate(db).init_default_data()
+    await DatabaseCreate(db).init_default_data()
 
 
 

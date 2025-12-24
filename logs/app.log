@@ -1085,3 +1085,59 @@ services.auth_service.AuthenticationError: 用户名不存在，请注册！
 2025-12-24 09:35:18 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__48f6f609_b310_41c5_9ed8_c08d8905b552__1 (::1) 1.88ms
 2025-12-24 09:35:37 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__6ff1c034_5b0f_42a4_8c5b_41aa059e8b68__0 (::1) 0.85ms
 2025-12-24 09:35:37 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__65fea22d_81a4_42ee_ae0f_3c01855a4553__1 (::1) 1.18ms
+2025-12-24 09:58:46 - tornado_bbs.app                - INFO     - 正在初始化数据库...
+2025-12-24 09:58:46 - tornado_bbs.database.core      - INFO     - ✅ 数据库已存在，成功连接到: localhost:3306/tornado_bbs
+2025-12-24 09:58:46 - tornado_bbs.database.migration - INFO     - ✅ 迁移文件生成成功: C:\data\Tornado_bbs\database\migrations\001_initial.py
+2025-12-24 09:58:46 - tornado_bbs.database.migration - INFO     - ✅ 加载迁移文件成功: C:\data\Tornado_bbs\database\migrations\002_add_comment_unique_constraint.py
+2025-12-24 09:58:46 - tornado_bbs.database.migration - INFO     - ✅ 加载迁移文件成功: C:\data\Tornado_bbs\database\migrations\003_add_user_bio_column.py
+2025-12-24 09:58:46 - database.cache                 - WARNING  - ⚠️ Redis模块导入失败: No module named 'distutils'，将禁用缓存功能
+2025-12-24 09:58:46 - tornado_bbs.database.core      - INFO     - ✅ 缓存管理器初始化成功
+2025-12-24 09:58:46 - database.create                - INFO     - 📦 开始创建数据库表...
+2025-12-24 09:58:46 - database.create                - INFO     - ✅ 表创建成功: users
+2025-12-24 09:58:46 - database.create                - INFO     - ✅ 表创建成功: posts
+2025-12-24 09:58:46 - database.create                - INFO     - ✅ 表创建成功: tags
+2025-12-24 09:58:46 - database.create                - INFO     - ✅ 表创建成功: post_tags
+2025-12-24 09:58:46 - database.create                - INFO     - ✅ 表创建成功: comments
+2025-12-24 09:58:46 - database.create                - INFO     - ✅ 表创建成功: scores
+2025-12-24 09:58:46 - database.create                - INFO     - ✅ 表创建成功: favorites
+2025-12-24 09:58:46 - database.create                - INFO     - ✅ 表创建成功: likes
+2025-12-24 09:58:46 - database.create                - INFO     - ✅ 表创建成功: follows
+2025-12-24 09:58:46 - database.create                - INFO     - 表创建完成: 成功 9个, 失败 0个
+2025-12-24 09:58:46 - database.create                - INFO     - 开始初始化默认数据...
+2025-12-24 09:58:46 - database.create                - INFO     - ✅ 已有用户数据，跳过基础用户创建
+2025-12-24 09:58:46 - database.create                - INFO     - ✅ 初始化 10 个常用标签
+2025-12-24 09:58:46 - database.test.data_generator   - INFO     - 📦 开始生成测试数据，计划创建 100 个用户...
+2025-12-24 09:58:48 - database.test.data_generator   - INFO     - ✅ 创建了 10 个测试用户
+2025-12-24 09:58:50 - database.test.data_generator   - INFO     - ✅ 创建了 20 个测试用户
+2025-12-24 09:58:52 - database.test.data_generator   - INFO     - ✅ 创建了 30 个测试用户
+2025-12-24 09:58:54 - database.test.data_generator   - INFO     - ✅ 创建了 40 个测试用户
+2025-12-24 09:58:56 - database.test.data_generator   - INFO     - ✅ 创建了 50 个测试用户
+2025-12-24 09:58:58 - database.test.data_generator   - INFO     - ✅ 创建了 60 个测试用户
+2025-12-24 09:59:00 - database.test.data_generator   - INFO     - ✅ 创建了 70 个测试用户
+2025-12-24 09:59:02 - database.test.data_generator   - INFO     - ✅ 创建了 80 个测试用户
+2025-12-24 09:59:04 - database.test.data_generator   - INFO     - ✅ 创建了 90 个测试用户
+2025-12-24 09:59:06 - database.test.data_generator   - INFO     - ✅ 创建了 100 个测试用户
+2025-12-24 09:59:06 - database.test.data_generator   - INFO     - ✅ 完成创建 100 个测试用户
+2025-12-24 09:59:06 - database.test.data_generator   - INFO     - ✅ 已为 20 个用户创建帖子，共创建 58 篇帖子
+2025-12-24 09:59:06 - database.test.data_generator   - INFO     - ✅ 已为 40 个用户创建帖子，共创建 114 篇帖子
+2025-12-24 09:59:06 - database.test.data_generator   - INFO     - ✅ 已为 60 个用户创建帖子，共创建 181 篇帖子
+2025-12-24 09:59:06 - database.test.data_generator   - INFO     - ✅ 已为 80 个用户创建帖子，共创建 240 篇帖子
+2025-12-24 09:59:07 - database.test.data_generator   - INFO     - ✅ 已为 100 个用户创建帖子，共创建 307 篇帖子
+2025-12-24 09:59:07 - database.test.data_generator   - INFO     - ✅ 完成创建 313 篇测试帖子
+2025-12-24 09:59:07 - database.test.data_generator   - INFO     - 🎉 测试数据生成完成！
+2025-12-24 09:59:07 - database.test.data_generator   - INFO     - 📊 统计：创建了 100 个用户，313 篇帖子
+2025-12-24 09:59:07 - tornado_bbs.app                - INFO     - ✅ 数据库初始化完成
+2025-12-24 09:59:07 - tornado_bbs.app                - INFO     - 正在检查数据库迁移状态...
+2025-12-24 09:59:07 - tornado_bbs.database.migration - INFO     - ✅ 迁移文件生成成功: C:\data\Tornado_bbs\database\migrations\001_initial.py
+2025-12-24 09:59:07 - tornado_bbs.database.migration - INFO     - ✅ 加载迁移文件成功: C:\data\Tornado_bbs\database\migrations\002_add_comment_unique_constraint.py
+2025-12-24 09:59:07 - tornado_bbs.database.migration - INFO     - ✅ 加载迁移文件成功: C:\data\Tornado_bbs\database\migrations\003_add_user_bio_column.py
+2025-12-24 09:59:07 - tornado_bbs.database.migration - INFO     - 📋 迁移状态:
+2025-12-24 09:59:07 - tornado_bbs.database.migration - INFO     -   001_initial - 创建初始表结构 ✅ 已应用
+2025-12-24 09:59:07 - tornado_bbs.database.migration - INFO     -   002_add_comment_unique_constraint - 为评论表添加用户帖子唯一约束 ✅ 已应用
+2025-12-24 09:59:07 - tornado_bbs.database.migration - INFO     -   003_add_user_bio_column - 为用户表添加个人简介字段 ✅ 已应用
+2025-12-24 09:59:07 - tornado_bbs.app                - INFO     - 正在测试数据库...
+2025-12-24 09:59:07 - tornado_bbs.database.core      - INFO     - 数据库测试完成,版本: 8.1.0
+2025-12-24 09:59:07 - tornado_bbs.app                - INFO     - 服务器运行在: http://localhost:8888
+2025-12-24 09:59:09 - tornado.access                 - INFO     - 200 GET / (::1) 25.95ms
+2025-12-24 09:59:09 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__4cf53cd7_75ae_413e_bcfc_d57bf98ab8e4__0 (::1) 1.99ms
+2025-12-24 09:59:09 - tornado.access                 - WARNING  - 404 GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__9f1fffa8_07f4_4c27_9c75_1c93a3f89c68__1 (::1) 0.66ms
