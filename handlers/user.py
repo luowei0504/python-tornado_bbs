@@ -7,15 +7,9 @@ from services.post_service import PostService
 class UserHandler(BaseHandler):
     @authenticated
     async def get(self):
-        # 从current_user获取user_id（注意：BaseHandler返回的是bytes类型的user_id）
-        user_id = self.current_user
-        if isinstance(user_id, bytes):
-            user_id = user_id.decode()
-        user_id = int(user_id)
-        
-        # 先通过user_id获取用户信息
-        from services.user_service import UserService
-        user_info = await UserService.get_user_by_id(user_id)
+        # 使用BaseHandler提供的通用方法获取用户ID和用户信息
+        # /c:/data/Tornado_bbs/handlers/user.py#L7-23
+        user_info = await self.get_current_user_info()
         if not user_info:
             self.redirect('/login')
             return
@@ -23,6 +17,7 @@ class UserHandler(BaseHandler):
         username = user_info['username']
         
         # 调用服务层获取用户资料数据
+        from services.user_service import UserService
         profile_data = await UserService.get_user_profile_data(username)
 
         self.render("user/user.html",
@@ -36,15 +31,9 @@ class UserHandler(BaseHandler):
 class UserCommentsHandler(BaseHandler):
     @authenticated
     async def get(self):
-        # 从current_user获取user_id（注意：BaseHandler返回的是bytes类型的user_id）
-        user_id = self.current_user
-        if isinstance(user_id, bytes):
-            user_id = user_id.decode()
-        user_id = int(user_id)
-        
-        # 先通过user_id获取用户信息
-        from services.user_service import UserService
-        user_info = await UserService.get_user_by_id(user_id)
+        # 使用BaseHandler提供的通用方法获取用户ID和用户信息
+        # /c:/data/Tornado_bbs/handlers/user.py#L31-47
+        user_info = await self.get_current_user_info()
         if not user_info:
             self.redirect('/login')
             return
@@ -52,6 +41,7 @@ class UserCommentsHandler(BaseHandler):
         username = user_info['username']
         
         # 调用服务层获取用户资料数据
+        from services.user_service import UserService
         profile_data = await UserService.get_user_profile_data(username)
 
         self.render("user/user_comments.html",
@@ -65,15 +55,9 @@ class UserCommentsHandler(BaseHandler):
 class UserFavoritesHandler(BaseHandler):
     @authenticated
     async def get(self):
-        # 从current_user获取user_id（注意：BaseHandler返回的是bytes类型的user_id）
-        user_id = self.current_user
-        if isinstance(user_id, bytes):
-            user_id = user_id.decode()
-        user_id = int(user_id)
-        
-        # 先通过user_id获取用户信息
-        from services.user_service import UserService
-        user_info = await UserService.get_user_by_id(user_id)
+        # 使用BaseHandler提供的通用方法获取用户ID和用户信息
+        # /c:/data/Tornado_bbs/handlers/user.py#L55-71
+        user_info = await self.get_current_user_info()
         if not user_info:
             self.redirect('/login')
             return
@@ -81,6 +65,7 @@ class UserFavoritesHandler(BaseHandler):
         username = user_info['username']
         
         # 调用服务层获取用户资料数据
+        from services.user_service import UserService
         profile_data = await UserService.get_user_profile_data(username)
 
         self.render("user/user_favorites.html",
@@ -94,15 +79,9 @@ class UserFavoritesHandler(BaseHandler):
 class UserFollowingHandler(BaseHandler):
     @authenticated
     async def get(self):
-        # 从current_user获取user_id（注意：BaseHandler返回的是bytes类型的user_id）
-        user_id = self.current_user
-        if isinstance(user_id, bytes):
-            user_id = user_id.decode()
-        user_id = int(user_id)
-        
-        # 先通过user_id获取用户信息
-        from services.user_service import UserService
-        user_info = await UserService.get_user_by_id(user_id)
+        # 使用BaseHandler提供的通用方法获取用户ID和用户信息
+        # /c:/data/Tornado_bbs/handlers/user.py#L79-95
+        user_info = await self.get_current_user_info()
         if not user_info:
             self.redirect('/login')
             return
@@ -110,6 +89,7 @@ class UserFollowingHandler(BaseHandler):
         username = user_info['username']
         
         # 调用服务层获取用户资料数据
+        from services.user_service import UserService
         profile_data = await UserService.get_user_profile_data(username)
 
         self.render("user/user_following.html",
@@ -122,11 +102,12 @@ class UserFollowingHandler(BaseHandler):
 class UserFollowersHandler(BaseHandler):
     @authenticated
     async def get(self):
-        # 从current_user获取user_id（注意：BaseHandler返回的是bytes类型的user_id）
-        current_user_id = self.current_user
-        if isinstance(current_user_id, bytes):
-            current_user_id = current_user_id.decode()
-        current_user_id = int(current_user_id)
+        # 使用BaseHandler提供的通用方法获取用户ID
+        # /c:/data/Tornado_bbs/handlers/user.py#L102-126
+        current_user_id = self.get_current_user_id()
+        if not current_user_id:
+            self.redirect('/login')
+            return
         
         # 获取分页参数
         page = self.get_argument('page', 1)
@@ -188,16 +169,11 @@ class UserFollowersHandler(BaseHandler):
 # 账号注销
 class AccountDeleteHandler(BaseHandler):
     async def get(self):
-        # 检查用户是否登录
-        user_id = self.get_current_user()
+        # 使用BaseHandler提供的通用方法获取用户ID
+        # /c:/data/Tornado_bbs/handlers/user.py#L188-213
+        user_id = self.get_current_user_id()
         if not user_id:
             self.redirect("/login")
-            return
-
-        try:
-            user_id = int(user_id)
-        except ValueError:
-            self.redirect("/index")
             return
 
         # 执行账号注销操作
@@ -216,15 +192,10 @@ class AccountDeleteHandler(BaseHandler):
 class UserProfileHandler(BaseHandler):
     @authenticated
     async def get(self):
-        # 从current_user获取user_id（注意：BaseHandler返回的是bytes类型的user_id）
-        user_id = self.current_user
-        if isinstance(user_id, bytes):
-            user_id = user_id.decode()
-        user_id = int(user_id)
-        
-        # 获取用户信息
         from services.user_service import UserService
-        user_info = await UserService.get_user_by_id(user_id)
+        # 使用BaseHandler提供的通用方法获取用户ID和用户信息
+        # /c:/data/Tornado_bbs/handlers/user.py#L191-206
+        user_info = await self.get_current_user_info()
         if not user_info:
             self.redirect('/login')
             return
@@ -245,11 +216,12 @@ class UserProfileHandler(BaseHandler):
         import os
         import uuid
         
-        # 从current_user获取user_id（注意：BaseHandler返回的是bytes类型的user_id）
-        user_id = self.current_user
-        if isinstance(user_id, bytes):
-            user_id = user_id.decode()
-        user_id = int(user_id)
+        # 使用BaseHandler提供的通用方法获取用户ID
+        # /c:/data/Tornado_bbs/handlers/user.py#L242-251
+        user_id = self.get_current_user_id()
+        if not user_id:
+            self.redirect('/login')
+            return
         
         # 获取表单数据
         username = self.get_argument("username", "")
@@ -310,7 +282,7 @@ class UserProfileHandler(BaseHandler):
             avatar = os.path.join('images', 'avatars', unique_filename).replace('\\', '/')
         else:
             # 如果没有上传新头像，则保持现有头像
-            avatar = current_user_info.get('avatar')
+            avatar = current_user_info.get('avatar', '')
         
         # 验证数据
         error_msg = ""
@@ -318,6 +290,19 @@ class UserProfileHandler(BaseHandler):
             error_msg = "用户名不能为空"
         elif len(username) < 2 or len(username) > 20:
             error_msg = "用户名长度必须在2-20个字符之间"
+        else:
+            # 检查用户名是否已存在（排除当前用户）
+            from services.user_service import UserService
+            existing_user = await UserService.get_user_by_username(username)
+            if existing_user and existing_user['id'] != user_id:
+                error_msg = "用户名已存在，请使用其他用户名"
+        
+        # 验证邮箱格式
+        import re
+        if email:
+            email_pattern = r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$'
+            if not re.match(email_pattern, email):
+                error_msg = "邮箱格式不正确"
         
         if error_msg:
             # 重新渲染表单，显示错误信息
@@ -343,10 +328,9 @@ class UserProfileHandler(BaseHandler):
             "avatar": avatar
         }
         
-        # 只有当用户表中存在bio字段时，才更新个人简介
-        # 暂时注释掉，因为数据库表中还没有这个字段
-        # if bio:
-        #     updated_data["bio"] = bio
+        # 更新个人简介
+        if bio:
+            updated_data["bio"] = bio
         
         success = await UserService.update_user_profile(user_id, updated_data)
         if success:
@@ -368,11 +352,12 @@ class UserProfileHandler(BaseHandler):
 class CommentEditHandler(BaseHandler):
     @authenticated
     async def get(self, comment_id):
-        # 检查用户是否登录
-        user_id = self.current_user
-        if isinstance(user_id, bytes):
-            user_id = user_id.decode()
-        user_id = int(user_id)
+        # 使用BaseHandler提供的通用方法获取用户ID
+        # /c:/data/Tornado_bbs/handlers/user.py#L367-380
+        user_id = self.get_current_user_id()
+        if not user_id:
+            self.redirect('/login')
+            return
         
         try:
             comment_id = int(comment_id)
@@ -401,11 +386,12 @@ class CommentEditHandler(BaseHandler):
     
     @authenticated
     async def post(self, comment_id):
-        # 检查用户是否登录
-        user_id = self.current_user
-        if isinstance(user_id, bytes):
-            user_id = user_id.decode()
-        user_id = int(user_id)
+        # 使用BaseHandler提供的通用方法获取用户ID
+        # /c:/data/Tornado_bbs/handlers/user.py#L402-412
+        user_id = self.get_current_user_id()
+        if not user_id:
+            self.redirect('/login')
+            return
         
         try:
             comment_id = int(comment_id)
@@ -453,11 +439,12 @@ class CommentEditHandler(BaseHandler):
 class CommentDeleteHandler(BaseHandler):
     @authenticated
     async def get(self, comment_id):
-        # 检查用户是否登录
-        user_id = self.current_user
-        if isinstance(user_id, bytes):
-            user_id = user_id.decode()
-        user_id = int(user_id)
+        # 使用BaseHandler提供的通用方法获取用户ID
+        # /c:/data/Tornado_bbs/handlers/user.py#L453-465
+        user_id = self.get_current_user_id()
+        if not user_id:
+            self.redirect('/login')
+            return
         
         try:
             comment_id = int(comment_id)
@@ -477,11 +464,13 @@ class CommentDeleteHandler(BaseHandler):
 class FollowHandler(BaseHandler):
     @authenticated
     async def post(self):
-        # 检查用户是否登录
-        user_id = self.current_user
-        if isinstance(user_id, bytes):
-            user_id = user_id.decode()
-        user_id = int(user_id)
+        # 使用BaseHandler提供的通用方法获取用户ID
+        # /c:/data/Tornado_bbs/handlers/user.py#L477-484
+        user_id = self.get_current_user_id()
+        if not user_id:
+            self.set_status(401)
+            self.write({"success": False, "message": "用户未登录"})
+            return
         
         # 尝试解析JSON请求体
         try:

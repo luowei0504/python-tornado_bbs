@@ -6,30 +6,7 @@
 {% end %}
 
 {% block extra_js %}
-<script>
-    document.addEventListener('DOMContentLoaded', function() {
-        // 为发布帖子按钮添加确认提示
-        const saveBtn = document.querySelector('.submit-btn');
-        const form = document.querySelector('form');
-        
-        if (saveBtn && form) {
-            saveBtn.addEventListener('click', function(e) {
-                // 阻止默认表单提交
-                e.preventDefault();
-                
-                // 显示统一模态框
-                showUnifiedModal(
-                    '发布帖子',
-                    '是否确认发布此帖子？',
-                    function() {
-                        // 确认后提交表单
-                        form.submit();
-                    }
-                );
-            });
-        }
-    });
-</script>
+<script src="{{ static_url('js/post/post_create.js') }}"></script>
 {% end %}
 
 {% block content %}

@@ -1,6 +1,7 @@
 import logging
 from typing import Dict, List, Optional, Any, Tuple, Union
 from .models import UserStatus, PostStatus, CommentStatus
+from .cache import cache_manager
 
 # 创建日志记录器
 logger = logging.getLogger(__name__)
@@ -23,155 +24,69 @@ class UserQuery:
     # 根据ID获取用户信息
     async def get_user_by_id(self, user_id: int) -> Optional[Dict]:
         """根据ID获取用户信息"""
-        # 获取用户基本信息
+        # 尝试从缓存获取
+        cache_key = f"user:{user_id}"
+        cached_user = await cache_manager.get(cache_key)
+        if cached_user:
+            return cached_user
+            
         sql = """
-        SELECT id, username, email, avatar, score, status,
-               last_login_time, created_at
-        FROM users 
-        WHERE id = %s AND deleted_at IS NULL
+        SELECT u.id, u.username, u.email, u.avatar, u.score, u.status,
+               u.last_login_time, u.created_at,
+               (SELECT COUNT(*) FROM posts p WHERE p.user_id = u.id AND p.status = 0 AND p.deleted_at IS NULL) as post_count,
+               (SELECT COUNT(*) FROM comments c WHERE c.user_id = u.id AND c.status = 0 AND c.deleted_at IS NULL) as comment_count,
+               (SELECT COUNT(*) FROM follows f WHERE f.followed_user_id = u.id) as follower_count,
+               (SELECT COUNT(*) FROM follows f WHERE f.user_id = u.id) as following_count
+        FROM users u 
+        WHERE u.id = %s AND u.deleted_at IS NULL
         """
         user = await self.db.fetchone(sql, (user_id,))
-        if not user:
-            return None
         
-        # 计算用户文章数
-        post_count_sql = """
-        SELECT COUNT(*) as post_count
-        FROM posts 
-        WHERE user_id = %s AND status = 0 AND deleted_at IS NULL
-        """
-        post_count_result = await self.db.fetchone(post_count_sql, (user_id,))
-        user['post_count'] = post_count_result['post_count'] if post_count_result else 0
-        
-        # 计算用户评论数
-        comment_count_sql = """
-        SELECT COUNT(*) as comment_count
-        FROM comments 
-        WHERE user_id = %s AND status = 0 AND deleted_at IS NULL
-        """
-        comment_count_result = await self.db.fetchone(comment_count_sql, (user_id,))
-        user['comment_count'] = comment_count_result['comment_count'] if comment_count_result else 0
-        
-        # 计算用户粉丝数
-        follower_count_sql = """
-        SELECT COUNT(*) as follower_count
-        FROM follows 
-        WHERE followed_user_id = %s
-        """
-        follower_count_result = await self.db.fetchone(follower_count_sql, (user_id,))
-        user['follower_count'] = follower_count_result['follower_count'] if follower_count_result else 0
-        
-        # 计算用户关注数
-        following_count_sql = """
-        SELECT COUNT(*) as following_count
-        FROM follows 
-        WHERE user_id = %s
-        """
-        following_count_result = await self.db.fetchone(following_count_sql, (user_id,))
-        user['following_count'] = following_count_result['following_count'] if following_count_result else 0
-        
+        # 缓存结果
+        if user:
+            await cache_manager.set(cache_key, user, expire=3600)
+            
         return user
 
     # 根据用户名获取用户信息
     async def get_user_by_username(self, username: str) -> Optional[Dict]:
-        # 获取用户基本信息
+        """根据用户名获取用户信息"""
+        # 尝试从缓存获取
+        cache_key = f"user:username:{username}"
+        cached_user = await cache_manager.get(cache_key)
+        if cached_user:
+            return cached_user
+            
         sql = """
-        SELECT id, username, password_hash, email, avatar, score, status
-        FROM users 
-        WHERE username = %s AND deleted_at IS NULL
+        SELECT u.id, u.username, u.password_hash, u.email, u.avatar, u.score, u.status,
+               (SELECT COUNT(*) FROM posts p WHERE p.user_id = u.id AND p.status = 0 AND p.deleted_at IS NULL) as post_count,
+               (SELECT COUNT(*) FROM comments c WHERE c.user_id = u.id AND c.status = 0 AND c.deleted_at IS NULL) as comment_count,
+               (SELECT COUNT(*) FROM follows f WHERE f.followed_user_id = u.id) as follower_count,
+               (SELECT COUNT(*) FROM follows f WHERE f.user_id = u.id) as following_count
+        FROM users u 
+        WHERE u.username = %s AND u.deleted_at IS NULL
         """
         user = await self.db.fetchone(sql, (username,))
-        if not user:
-            return None
         
-        # 计算用户文章数
-        post_count_sql = """
-        SELECT COUNT(*) as post_count
-        FROM posts 
-        WHERE user_id = %s AND status = 0 AND deleted_at IS NULL
-        """
-        post_count_result = await self.db.fetchone(post_count_sql, (user['id'],))
-        user['post_count'] = post_count_result['post_count'] if post_count_result else 0
-        
-        # 计算用户评论数
-        comment_count_sql = """
-        SELECT COUNT(*) as comment_count
-        FROM comments 
-        WHERE user_id = %s AND status = 0 AND deleted_at IS NULL
-        """
-        comment_count_result = await self.db.fetchone(comment_count_sql, (user['id'],))
-        user['comment_count'] = comment_count_result['comment_count'] if comment_count_result else 0
-        
-        # 计算用户粉丝数
-        follower_count_sql = """
-        SELECT COUNT(*) as follower_count
-        FROM follows 
-        WHERE followed_user_id = %s
-        """
-        follower_count_result = await self.db.fetchone(follower_count_sql, (user['id'],))
-        user['follower_count'] = follower_count_result['follower_count'] if follower_count_result else 0
-        
-        # 计算用户关注数
-        following_count_sql = """
-        SELECT COUNT(*) as following_count
-        FROM follows 
-        WHERE user_id = %s
-        """
-        following_count_result = await self.db.fetchone(following_count_sql, (user['id'],))
-        user['following_count'] = following_count_result['following_count'] if following_count_result else 0
-        
+        # 缓存结果
+        if user:
+            await cache_manager.set(cache_key, user, expire=3600)
+            
         return user
 
     # 根据邮箱获取用户信息
     async def get_user_by_email(self, email: str) -> Optional[Dict]:
         """根据邮箱获取用户信息"""
-        # 获取用户基本信息
         sql = """
-        SELECT id, username, password_hash, email, avatar, score, status, bio
-        FROM users 
-        WHERE email = %s AND deleted_at IS NULL
+        SELECT u.id, u.username, u.password_hash, u.email, u.avatar, u.score, u.status, u.bio,
+               (SELECT COUNT(*) FROM posts p WHERE p.user_id = u.id AND p.status = 0 AND p.deleted_at IS NULL) as post_count,
+               (SELECT COUNT(*) FROM comments c WHERE c.user_id = u.id AND c.status = 0 AND c.deleted_at IS NULL) as comment_count,
+               (SELECT COUNT(*) FROM follows f WHERE f.followed_user_id = u.id) as follower_count,
+               (SELECT COUNT(*) FROM follows f WHERE f.user_id = u.id) as following_count
+        FROM users u 
+        WHERE u.email = %s AND u.deleted_at IS NULL
         """
-        user = await self.db.fetchone(sql, (email,))
-        if not user:
-            return None
-        
-        # 计算用户文章数
-        post_count_sql = """
-        SELECT COUNT(*) as post_count
-        FROM posts 
-        WHERE user_id = %s AND status = 0 AND deleted_at IS NULL
-        """
-        post_count_result = await self.db.fetchone(post_count_sql, (user['id'],))
-        user['post_count'] = post_count_result['post_count'] if post_count_result else 0
-        
-        # 计算用户评论数
-        comment_count_sql = """
-        SELECT COUNT(*) as comment_count
-        FROM comments 
-        WHERE user_id = %s AND status = 0 AND deleted_at IS NULL
-        """
-        comment_count_result = await self.db.fetchone(comment_count_sql, (user['id'],))
-        user['comment_count'] = comment_count_result['comment_count'] if comment_count_result else 0
-        
-        # 计算用户粉丝数
-        follower_count_sql = """
-        SELECT COUNT(*) as follower_count
-        FROM follows 
-        WHERE followed_user_id = %s
-        """
-        follower_count_result = await self.db.fetchone(follower_count_sql, (user['id'],))
-        user['follower_count'] = follower_count_result['follower_count'] if follower_count_result else 0
-        
-        # 计算用户关注数
-        following_count_sql = """
-        SELECT COUNT(*) as following_count
-        FROM follows 
-        WHERE user_id = %s
-        """
-        following_count_result = await self.db.fetchone(following_count_sql, (user['id'],))
-        user['following_count'] = following_count_result['following_count'] if following_count_result else 0
-        
-        return user
+        return await self.db.fetchone(sql, (email,))
 
     # 更新用户登录信息
     async def update_user_login_info(self, user_id: int, ip_address: str = None) -> bool:
@@ -463,7 +378,7 @@ class CommentQuery:
         self.db = db
 
     # 获取帖子的评论（分页）
-    async def get_comments_by_post(self, post_id: int, page: int = 1,
+    async def get_comments_by_post(self, post_id: int, page: int = 1, 
                                    page_size: int = 50) -> Dict:
         offset = (page - 1) * page_size
 
@@ -483,20 +398,41 @@ class CommentQuery:
 
         comments = await self.db.fetchall(sql, (post_id, CommentStatus.NORMAL.value, page_size, offset))
 
-        # 获取每个评论的子评论
-        for comment in comments:
-            child_sql = """
+        if comments:
+            # 获取所有顶级评论的ID
+            comment_ids = [comment['id'] for comment in comments]
+            
+            # 一次性获取所有子评论
+            # 动态生成占位符
+            placeholders = ','.join(['%s'] * len(comment_ids))
+            child_sql = f"""
             SELECT c.*, u.username, u.avatar
             FROM comments c
             JOIN users u ON c.user_id = u.id
-            WHERE c.parent_id = %s
+            WHERE c.parent_id IN ({placeholders})
               AND c.status = %s
               AND c.deleted_at IS NULL
               AND u.deleted_at IS NULL
-            ORDER BY c.created_at ASC
+            ORDER BY c.parent_id, c.created_at ASC
             """
-            child_comments = await self.db.fetchall(child_sql, (comment['id'], CommentStatus.NORMAL.value))
-            comment['replies'] = child_comments
+            
+            child_comments = await self.db.fetchall(child_sql, comment_ids + [CommentStatus.NORMAL.value])
+            
+            # 将子评论组织到对应的父评论中
+            child_comments_map = {}
+            for child in child_comments:
+                parent_id = child['parent_id']
+                if parent_id not in child_comments_map:
+                    child_comments_map[parent_id] = []
+                child_comments_map[parent_id].append(child)
+            
+            # 为每个父评论设置子评论
+            for comment in comments:
+                comment['replies'] = child_comments_map.get(comment['id'], [])
+        else:
+            # 如果没有顶级评论，直接设置空列表
+            for comment in comments:
+                comment['replies'] = []
 
         count_sql = """
         SELECT COUNT(*) as total

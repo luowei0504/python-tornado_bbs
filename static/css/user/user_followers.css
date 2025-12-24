@@ -1,0 +1,49 @@
+/* 关注状态样式 */
+.following-status {
+    color: #666;
+    font-size: 12px;
+    margin-top: 2px;
+}
+
+/* 按钮加载状态 */
+.btn-spinner {
+    display: inline-block;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* 通知样式 */
+.notification {
+    position: fixed;
+    top: 80px;
+    right: 20px;
+    padding: 12px 24px;
+    border-radius: 4px;
+    color: white;
+    font-size: 14px;
+    z-index: 1000;
+    opacity: 0;
+    transform: translateY(-20px);
+    transition: opacity 0.3s, transform 0.3s;
+}
+
+.notification.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.notification-success {
+    background-color: #5cb85c;
+}
+
+.notification-error {
+    background-color: #d9534f;
+}
+
+.notification-info {
+    background-color: #5bc0de;
+}

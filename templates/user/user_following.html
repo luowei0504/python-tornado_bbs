@@ -1,5 +1,9 @@
 {% extends '../user/base.html' %}
 
+{% block extra_js %}
+<script src="{{ static_url('js/user/user_following.js') }}"></script>
+{% end %}
+
 {% block main_content %}
 <!-- 我的关注 -->
 <article class="content-card">

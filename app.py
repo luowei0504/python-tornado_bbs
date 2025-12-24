@@ -65,7 +65,7 @@ async def initialize_app(no_init_db: bool = False, apply_migration: bool = False
                          apply_Status: bool = False,apply_rollback: bool = False):
     try:
         # 初始化数据库（包括连接、创建表、初始化数据）
-        if no_init_db:
+        if not no_init_db:
             app_logger.info("正在初始化数据库...")
             await init_database()
             app_logger.info("✅ 数据库初始化完成")
@@ -138,5 +138,5 @@ async def initialize_app(no_init_db: bool = False, apply_migration: bool = False
 
 
 if __name__ == "__main__":
-    asyncio.run(initialize_app(no_init_db=False, apply_migration=True,
+    asyncio.run(initialize_app(no_init_db=False, apply_migration=False,
                                apply_Status=True, apply_rollback=False))

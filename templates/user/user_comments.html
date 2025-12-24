@@ -1,5 +1,15 @@
 {% extends '../user/base.html' %}
 
+{% block extra_css %}
+    <link rel="stylesheet" href="{{ static_url('css/user/user.css') }}">
+    <link rel="stylesheet" href="{{ static_url('css/user/user_comments.css') }}">
+{% end %}
+
+{% block extra_js %}
+    <script src="{{ static_url('js/user/user.js') }}"></script>
+    <script src="{{ static_url('js/user/user_comments.js') }}"></script>
+{% end %}
+
 {% block main_content %}
 <!-- 我的评论 -->
 <article class="content-card">
@@ -11,17 +21,13 @@
             <ul class="comment-list">
                 {% for i, comment in enumerate(my_comments) %}
                     <li class="comment-item fade-in" style="animation-delay: {{ i * 0.1 }}s;" data-comment-id="{{ comment['id'] }}">
-                        <!-- 显示模式 -->
                         <div class="comment-content-view">{{ comment['content'] }}</div>
-                        <!-- 编辑模式 -->
                         <div class="comment-content-edit" style="display: none;">
                             <textarea class="comment-edit-textarea" rows="5">{{ comment['content'] }}</textarea>
                         </div>
                         <div class="comment-actions">
-                            <!-- 显示模式按钮 -->
                             <button class="btn btn-small btn-outline comment-edit-btn">编辑</button>
-                            <a href="/user/comment/delete/{{ comment['id'] }}" class="btn btn-small btn-danger comment-delete-btn" onclick="return confirm('确定要删除这条评论吗？');">删除</a>
-                            <!-- 编辑模式按钮 -->
+                            <a href="/user/comment/delete/{{ comment['id'] }}" class="btn btn-small btn-danger comment-delete-btn">删除</a>
                             <div class="comment-edit-actions" style="display: none;">
                                 <button class="btn btn-small btn-primary comment-save-btn">保存</button>
                                 <button class="btn btn-small btn-secondary comment-cancel-btn">取消</button>
@@ -52,181 +58,4 @@
         {% end %}
     </div>
 </article>
-
-<script>
-    // 点击被删除帖子的评论链接时显示模态框
-    document.addEventListener('DOMContentLoaded', function() {
-        // 点击被删除帖子的评论链接时显示确认模态框
-        var commentLinks = document.querySelectorAll(".comment-post-link");
-        commentLinks.forEach(function(link) {
-            link.addEventListener("click", function(e) {
-                e.preventDefault();
-                const commentId = this.getAttribute("data-comment-id");
-                
-                // 显示统一模态框
-                showUnifiedModal(
-                    '确认删除',
-                    '该帖子已被删除，是否删除该评论？',
-                    function() {
-                        // 确认回调：执行删除评论操作
-                        deleteComment(commentId);
-                    },
-                    0 // 不设置延迟
-                );
-            });
-        });
-        
-        // 更新评论删除按钮，使用统一模态框
-        document.querySelectorAll('.comment-delete-btn').forEach(function(btn) {
-            btn.addEventListener('click', function(e) {
-                e.preventDefault();
-                const commentId = this.closest('.comment-item').dataset.commentId;
-                
-                // 显示统一模态框
-                showUnifiedModal(
-                    '确认删除',
-                    '确定要删除这条评论吗？',
-                    function() {
-                        // 确认回调：执行删除评论操作
-                        deleteComment(commentId);
-                    },
-                    0 // 不设置延迟
-                );
-            });
-        });
-    });
-    
-    // 删除评论的AJAX请求函数
-    function deleteComment(commentId) {
-        // 发送删除评论的请求
-        fetch("/comment/delete/" + commentId, {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json"
-            }
-        }).then(function(response) {
-            if (response.ok) {
-                // 删除成功后刷新页面
-                window.location.reload();
-            } else {
-                // 显示错误提示
-                showUnifiedModal(
-                    '操作失败',
-                    '删除评论失败，请稍后重试。',
-                    null,
-                    0
-                );
-            }
-        }).catch(function(error) {
-            // 显示网络错误提示
-            showUnifiedModal(
-                '网络错误',
-                '网络连接失败，请检查网络后重试。',
-                null,
-                0
-            );
-        });
-    }
-
-    // 评论编辑功能
-    document.addEventListener('DOMContentLoaded', function() {
-        // 编辑按钮点击事件
-        document.querySelectorAll('.comment-edit-btn').forEach(function(btn) {
-            btn.addEventListener('click', function() {
-                const commentItem = this.closest('.comment-item');
-                const commentId = commentItem.dataset.commentId;
-                
-                // 切换到编辑模式
-                const contentView = commentItem.querySelector('.comment-content-view');
-                const contentEdit = commentItem.querySelector('.comment-content-edit');
-                const editBtn = commentItem.querySelector('.comment-edit-btn');
-                const deleteBtn = commentItem.querySelector('.comment-delete-btn');
-                const editActions = commentItem.querySelector('.comment-edit-actions');
-                
-                contentView.style.display = 'none';
-                contentEdit.style.display = 'block';
-                editBtn.style.display = 'none';
-                deleteBtn.style.display = 'none';
-                editActions.style.display = 'inline-block';
-                
-                // 自动聚焦到textarea
-                const textarea = contentEdit.querySelector('.comment-edit-textarea');
-                textarea.focus();
-                // 将光标移动到文本末尾
-                textarea.setSelectionRange(textarea.value.length, textarea.value.length);
-            });
-        });
-        
-        // 取消按钮点击事件
-        document.querySelectorAll('.comment-cancel-btn').forEach(function(btn) {
-            btn.addEventListener('click', function() {
-                const commentItem = this.closest('.comment-item');
-                
-                // 切换回显示模式
-                const contentView = commentItem.querySelector('.comment-content-view');
-                const contentEdit = commentItem.querySelector('.comment-content-edit');
-                const editBtn = commentItem.querySelector('.comment-edit-btn');
-                const deleteBtn = commentItem.querySelector('.comment-delete-btn');
-                const editActions = commentItem.querySelector('.comment-edit-actions');
-                
-                contentView.style.display = 'block';
-                contentEdit.style.display = 'none';
-                editBtn.style.display = 'inline-block';
-                deleteBtn.style.display = 'inline-block';
-                editActions.style.display = 'none';
-            });
-        });
-        
-        // 保存按钮点击事件
-        document.querySelectorAll('.comment-save-btn').forEach(function(btn) {
-            btn.addEventListener('click', function() {
-                const commentItem = this.closest('.comment-item');
-                const commentId = commentItem.dataset.commentId;
-                const textarea = commentItem.querySelector('.comment-edit-textarea');
-                const newContent = textarea.value.trim();
-                
-                // 验证内容不能为空
-                if (!newContent) {
-                    alert('评论内容不能为空');
-                    textarea.focus();
-                    return;
-                }
-                
-                // 发送AJAX请求保存评论
-                fetch(`/user/comment/edit/${commentId}`, {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/x-www-form-urlencoded'
-                    },
-                    body: `content=${encodeURIComponent(newContent)}`
-                })
-                .then(response => {
-                    if (response.ok) {
-                        // 保存成功，更新显示内容并切换回显示模式
-                        const contentView = commentItem.querySelector('.comment-content-view');
-                        contentView.textContent = newContent;
-                        
-                        const contentEdit = commentItem.querySelector('.comment-content-edit');
-                        const editBtn = commentItem.querySelector('.comment-edit-btn');
-                        const deleteBtn = commentItem.querySelector('.comment-delete-btn');
-                        const editActions = commentItem.querySelector('.comment-edit-actions');
-                        
-                        contentView.style.display = 'block';
-                        contentEdit.style.display = 'none';
-                        editBtn.style.display = 'inline-block';
-                        deleteBtn.style.display = 'inline-block';
-                        editActions.style.display = 'none';
-                    } else {
-                        // 保存失败
-                        alert('保存评论失败，请重试');
-                    }
-                })
-                .catch(error => {
-                    console.error('保存评论时发生错误:', error);
-                    alert('保存评论失败，请重试');
-                });
-            });
-        });
-    });
-</script>
 {% end %}

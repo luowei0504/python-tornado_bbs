@@ -2,19 +2,19 @@ from database import db
 import logging
 from typing import Dict, List, Any, Optional
 from services import score_service
+from services.base_service import ServiceBase
 
 # 创建日志记录器
 logger = logging.getLogger(__name__)
 
 # 帖子服务类
-class PostService:
+class PostService(ServiceBase):
 
     # 首页帖子列表
     @staticmethod
     async def get_posts_with_pagination(page: int = 1, page_size: int = 10) -> Dict[str, Any]:
         # 确保数据库查询服务已初始化
-        if db.query is None:
-            await db.connect()
+        await PostService._ensure_db_connected()
         
         # 从数据库获取帖子列表
         posts_data = await db.query.get_posts(page=page, page_size=page_size)
@@ -37,8 +37,7 @@ class PostService:
     @staticmethod
     async def search_posts_with_pagination(keyword: str, page: int = 1, page_size: int = 10) -> Dict[str, Any]:
         # 确保数据库查询服务已初始化
-        if db.query is None:
-            await db.connect()
+        await PostService._ensure_db_connected()
         
         # 从数据库获取搜索结果
         posts_data = await db.query.search_posts(keyword=keyword, page=page, page_size=page_size)
@@ -64,8 +63,7 @@ class PostService:
         """获取热门帖子"""
 
         # 确保数据库查询服务已初始化
-        if db.query is None:
-            await db.connect()
+        await PostService._ensure_db_connected()
         
         hot_posts = await db.query.get_hot_posts(days=days, limit=limit)
         return PostService._format_posts(hot_posts)
@@ -74,8 +72,7 @@ class PostService:
     @staticmethod
     async def get_site_statistics() -> Dict[str, int]:
         # 确保数据库查询服务已初始化
-        if db.query is None:
-            await db.connect()
+        await PostService._ensure_db_connected()
         
         stats_data = await db.query.get_statistics()
         return {
@@ -88,8 +85,7 @@ class PostService:
     @staticmethod
     async def get_hot_tags(limit: int = 10) -> List[Dict]:
         # 确保数据库查询服务已初始化
-        if db.query is None:
-            await db.connect()
+        await PostService._ensure_db_connected()
         
         tags = await db.query.get_all_tags()
         return tags[:limit]  # 取前10个热门标签
@@ -98,8 +94,7 @@ class PostService:
     @staticmethod
     async def get_posts_by_tag(tag_id: int, page: int = 1, page_size: int = 10) -> Dict[str, Any]:
         # 确保数据库查询服务已初始化
-        if db.query is None:
-            await db.connect()
+        await PostService._ensure_db_connected()
         
         # 从数据库获取帖子列表
         posts_data = await db.query.get_posts_by_tag(tag_id=tag_id, page=page, page_size=page_size)
@@ -122,8 +117,7 @@ class PostService:
     @staticmethod
     async def get_tag_by_id(tag_id: int) -> Optional[Dict]:
         # 确保数据库查询服务已初始化
-        if db.query is None:
-            await db.connect()
+        await PostService._ensure_db_connected()
         
         # 从数据库获取所有标签
         tags = await db.query.get_all_tags()
@@ -137,8 +131,7 @@ class PostService:
     @staticmethod
     async def get_post_by_id(post_id: int) -> Optional[Dict]:
         # 确保数据库查询服务已初始化
-        if db.query is None:
-            await db.connect()
+        await PostService._ensure_db_connected()
         
         post = await db.query.get_post_by_id(post_id)
         if post:
@@ -149,8 +142,7 @@ class PostService:
     @staticmethod
     async def increment_post_view_count(post_id: int) -> bool:
         # 确保数据库查询服务已初始化
-        if db.query is None:
-            await db.connect()
+        await PostService._ensure_db_connected()
         
         return await db.query.increment_post_view_count(post_id)
     
@@ -158,8 +150,7 @@ class PostService:
     @staticmethod
     async def is_post_liked(user_id: int, post_id: int) -> bool:
         # 确保数据库查询服务已初始化
-        if db.query is None:
-            await db.connect()
+        await PostService._ensure_db_connected()
         
         return await db.query.is_post_liked(user_id, post_id)
     
@@ -167,8 +158,7 @@ class PostService:
     @staticmethod
     async def toggle_post_like(user_id: int, post_id: int) -> Dict:
         # 确保数据库查询服务已初始化
-        if db.query is None:
-            await db.connect()
+        await PostService._ensure_db_connected()
         
         try:
             # 检查当前点赞状态
@@ -206,8 +196,7 @@ class PostService:
     @staticmethod
     async def toggle_comment_like(user_id: int, comment_id: int) -> Dict:
         # 确保数据库查询服务已初始化
-        if db.query is None:
-            await db.connect()
+        await PostService._ensure_db_connected()
         
         try:
             # 检查当前点赞状态
@@ -259,10 +248,7 @@ class PostService:
                 article['author_name'] = article['username']
             
             # 将datetime对象转换为字符串（避免模板转义错误）
-            if 'created_at' in article and article['created_at']:
-                article['created_at'] = article['created_at'].strftime('%Y-%m-%d %H:%M:%S')
-            if 'updated_at' in article and article['updated_at']:
-                article['updated_at'] = article['updated_at'].strftime('%Y-%m-%d %H:%M:%S')
+            article = PostService._format_datetime_fields(article)
             
             formatted_posts.append(article)
         
@@ -423,8 +409,7 @@ class PostService:
     @staticmethod
     async def get_post_comments(post_id: int, page: int = 1, page_size: int = 50) -> Dict[str, Any]:
         # 确保数据库查询服务已初始化
-        if db.query is None:
-            await db.connect()
+        await PostService._ensure_db_connected()
         
         # 从数据库获取评论列表
         comments_data = await db.query.get_comments_by_post(post_id=post_id, page=page, page_size=page_size)
@@ -475,8 +460,7 @@ class PostService:
     @staticmethod
     async def get_comment_by_id(comment_id: int) -> Optional[Dict]:
         # 确保数据库查询服务已初始化
-        if db.query is None:
-            await db.connect()
+        await PostService._ensure_db_connected()
         
         comment = await db.query.get_comment_by_id(comment_id)
         if comment:
@@ -491,10 +475,7 @@ class PostService:
             formatted_comment = comment.copy()
             
             # 将datetime对象转换为字符串
-            datetime_fields = ['created_at', 'updated_at', 'deleted_at']
-            for field in datetime_fields:
-                if field in formatted_comment and formatted_comment[field]:
-                    formatted_comment[field] = formatted_comment[field].strftime('%Y-%m-%d %H:%M:%S')
+            formatted_comment = PostService._format_datetime_fields(formatted_comment)
             
             # 处理子评论
             if 'replies' in formatted_comment:

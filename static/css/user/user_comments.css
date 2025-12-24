@@ -1,0 +1,275 @@
+/* 评论列表样式 */
+.comment-list {
+    list-style: none;
+    animation: fadeInUp 0.6s ease-out 0.1s both;
+}
+
+.comment-item {
+    padding: 18px 0;
+    border-bottom: 1px solid var(--border-color);
+    transition: var(--transition);
+}
+
+.comment-item:last-child {
+    border-bottom: none;
+}
+
+.comment-item:hover {
+    padding-left: 12px;
+    background-color: rgba(30, 136, 229, 0.02);
+}
+
+/* 评论内容样式 */
+.comment-content-view {
+    font-size: 15px;
+    color: var(--text-primary);
+    line-height: 1.7;
+    margin-bottom: 10px;
+    padding: 12px;
+    background-color: var(--bg-light);
+    border-radius: var(--radius-sm);
+    border-left: 3px solid var(--primary-color);
+}
+
+.comment-content-edit {
+    margin-bottom: 12px;
+}
+
+/* 评论操作按钮 */
+.comment-actions {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 12px;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    padding: 8px 0;
+}
+
+.comment-actions .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    min-width: 60px;
+    justify-content: center;
+    font-size: 13px;
+    padding: 7px 16px;
+    border-radius: 24px;
+    box-shadow: var(--shadow-sm);
+    border: none;
+    position: relative;
+    overflow: hidden;
+}
+
+.comment-edit-actions {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    padding: 4px 0;
+}
+
+/* 按钮样式优化 */
+.comment-actions .btn-small.btn-outline {
+    border: 1px solid var(--primary-light);
+    color: var(--primary-color);
+    background-color: rgba(30, 136, 229, 0.05);
+}
+
+.comment-actions .btn-small.btn-outline:hover {
+    background-color: var(--primary-color);
+    color: white;
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-md);
+    border-color: var(--primary-color);
+}
+
+.comment-actions .btn-small.btn-danger {
+    background-color: var(--danger-color);
+    color: white;
+}
+
+.comment-actions .btn-small.btn-danger:hover {
+    background-color: #c82333;
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-md);
+}
+
+.comment-actions .btn-small.btn-primary {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.comment-actions .btn-small.btn-primary:hover {
+    background-color: var(--primary-hover);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-md);
+}
+
+.comment-actions .btn-small.btn-secondary {
+    background-color: var(--light-color);
+    color: var(--dark-color);
+    border: 1px solid #dee2e6;
+}
+
+.comment-actions .btn-small.btn-secondary:hover {
+    background-color: #e9ecef;
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-md);
+}
+
+/* 按钮动画效果 */
+.comment-actions .btn-small {
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    will-change: transform, box-shadow;
+}
+
+.comment-actions .btn-small:active {
+    transform: translateY(1px) scale(0.98);
+    box-shadow: var(--shadow-sm);
+}
+
+/* 按钮悬停效果增强 */
+.comment-actions .btn-small::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+    z-index: 0;
+}
+
+.comment-actions .btn-small:hover::before {
+    width: 300px;
+    height: 300px;
+}
+
+.comment-actions .btn-small span {
+    position: relative;
+    z-index: 1;
+}
+
+/* 评论容器整体优化 */
+.comment-item {
+    padding: 20px;
+    border-bottom: 1px solid var(--border-color);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    background: var(--bg-primary);
+    border-radius: 8px;
+    margin-bottom: 12px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+}
+
+.comment-item:last-child {
+    margin-bottom: 0;
+}
+
+.comment-item:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+    border-color: rgba(30, 136, 229, 0.1);
+    padding-left: 20px;
+    background: linear-gradient(135deg, rgba(30, 136, 229, 0.02), rgba(255, 255, 255, 0.95));
+    border-left: 3px solid var(--primary-light);
+}
+
+/* 编辑模式下的textarea样式 */
+.comment-edit-textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #dee2e6;
+    border-radius: 4px;
+    font-size: 15px;
+    line-height: 1.7;
+    resize: vertical;
+    min-height: 100px;
+    margin-bottom: 12px;
+}
+
+.comment-edit-textarea:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 2px rgba(102, 126, 234, 0.1);
+}
+
+/* 统一小型按钮样式 */
+.btn-small {
+    padding: 6px 12px;
+    font-size: 0.85rem;
+    border-radius: 20px;
+    min-width: 60px;
+}
+
+/* 评论元信息 */
+.comment-meta {
+    font-size: 13px;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.comment-meta a {
+    color: var(--primary-color);
+    text-decoration: none;
+    transition: var(--transition);
+}
+
+.comment-meta a:hover {
+    text-decoration: underline;
+}
+
+/* 空状态样式 */
+.empty-state.empty-comments {
+    text-align: center;
+    padding: 40px 0;
+    color: var(--text-muted);
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .comment-actions {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+    
+    .comment-actions .btn {
+        width: 100%;
+        max-width: 120px;
+    }
+    
+    .comment-edit-actions {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+        width: 100%;
+    }
+    
+    .comment-edit-actions .btn {
+        width: 100%;
+        max-width: 120px;
+    }
+}
+
+/* 入场动画 */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

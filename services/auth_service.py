@@ -1,15 +1,19 @@
 
 import re
-from multiprocessing import AuthenticationError
+from typing import Dict, Any, Optional
 from database import db
-from typing import Dict, Any
 from utils.password import hash_password, verify_password
 
-# 登录验证
+# 自定义认证异常类，替代multiprocessing的AuthenticationError
+class AuthenticationError(Exception):
+    """认证相关错误"""
+    pass
+
+# 登录验证服务
 class AuthService:
 
     # 验证用户名密码(如果验证成功，需要更新登录状态)
-    async def login(self, username, password):
+    async def login(self, username: str, password: str) -> Dict[str, Any]:
         # 查询用户
         user = await db.fetchone("SELECT * FROM users WHERE username = %s", (username,))
         # 验证用户是否存在
@@ -30,62 +34,93 @@ class AuthService:
         return user
     
     # 更新登录状态(给本类使用)
-    async def update_login_stats(self, user_id):
+    async def update_login_stats(self, user_id: int) -> None:
         # 更新表数据 last_login_time(最近登录时间), updated_at(表更新时间)
         await db.execute("UPDATE users SET last_login_time = NOW(), updated_at = NOW() WHERE id = %s", (user_id,))
     
+    # 验证用户名格式
+    def _validate_username(self, username: str) -> Optional[str]:
+        if not username:
+            return '用户名不能为空'
+        if len(username) > 10:
+            return '用户名长度不能超过10个字符'
+        if not username.isalnum():
+            return '用户名只能包含字母和数字'
+        return None
+    
+    # 验证邮箱格式
+    def _validate_email(self, email: str) -> Optional[str]:
+        if not email:
+            return '邮箱不能为空'
+        if not re.match(r'^\d+@[a-zA-Z]+\.com$', email):
+            return '邮箱格式不正确，必须为数字@英文.com格式'
+        return None
+    
+    # 验证密码格式
+    def _validate_password(self, password: str) -> Optional[str]:
+        if not password:
+            return '密码不能为空'
+        if len(password) < 6 or len(password) > 20:
+            return '密码长度必须在6-20个字符之间'
+        if not password.isalnum():
+            return '密码只能包含字母和数字'
+        return None
+    
+    # 验证确认密码
+    def _validate_confirm_password(self, password: str, confirm_password: str) -> Optional[str]:
+        if not confirm_password:
+            return '请确认密码'
+        if password != confirm_password:
+            return '两次输入的密码不一致'
+        return None
+    
+    # 验证验证码
+    def _validate_captcha(self, captcha: str) -> Optional[str]:
+        if not captcha:
+            return '请输入验证码'
+        return None
+    
+    # 检查用户名和邮箱是否已存在
+    async def _check_user_exists(self, username: str, email: str) -> Dict[str, str]:
+        # 合并查询，减少数据库交互
+        result = await db.fetchone(
+            "SELECT "
+            "    EXISTS(SELECT 1 FROM users WHERE username = %s) as username_exists, "
+            "    EXISTS(SELECT 1 FROM users WHERE email = %s) as email_exists "
+            "WHERE "
+            "    EXISTS(SELECT 1 FROM users WHERE username = %s OR email = %s)",
+            (username, email, username, email)
+        )
+        
+        errors = {}
+        if result and result['username_exists']:
+            errors['username'] = '用户名已存在'
+        if result and result['email_exists']:
+            errors['email'] = '邮箱已被注册'
+        
+        return errors
+    
     # 注册用户
     async def register(self, username: str, email: str, password: str, confirm_password: str, captcha: str) -> Dict[str, Any]:
-        # 表单验证
         errors = []
-        # 验证用户名 - 基本格式验证
-        if not username:
-            errors.append('用户名不能为空')
-        elif len(username) > 10:
-            errors.append('用户名长度不能超过10个字符')
-        elif not username.isalnum():
-            errors.append('用户名只能包含字母和数字')
-        #elif not re.match(r'^[\u4e00-\u9fa5a-zA-Z0-9_]+$', username):
-        #errors.append('用户名只能包含汉字、字母、数字和下划线')
         
-        # 验证邮箱
-        if not email:
-            errors.append('邮箱不能为空')
-        elif not re.match(r'^\d+@[a-zA-Z]+\.com$', email):
-            errors.append('邮箱格式不正确，必须为数字@英文.com格式')
+        # 验证表单字段
+        if error := self._validate_username(username):
+            errors.append(error)
+        if error := self._validate_email(email):
+            errors.append(error)
+        if error := self._validate_password(password):
+            errors.append(error)
+        if error := self._validate_confirm_password(password, confirm_password):
+            errors.append(error)
+        if error := self._validate_captcha(captcha):
+            errors.append(error)
         
-        # 验证用户名-是否已存在
+        # 检查用户名和邮箱是否已存在
         if not errors:
-            existing_user = await db.fetchone("SELECT * FROM users WHERE username = %s", (username,))
-            if existing_user:
-                errors.append('用户名已存在')
-                return {'success': False, 'errors': errors}
-        
-        # 验证邮箱-是否已存在
-        if not errors:
-            existing_email = await db.fetchone("SELECT * FROM users WHERE email = %s", (email,))
-            if existing_email:
-                errors.append('邮箱已被注册')
-                return {'success': False, 'errors': errors}
-        
-        # 验证密码
-        if not password:
-            errors.append('密码不能为空')
-        elif len(password) < 6 or len(password) > 20:
-            errors.append('密码长度必须在6-20个字符之间')
-        elif not password.isalnum():
-            errors.append('密码只能包含字母和数字')
-        
-        # 验证确认密码
-        if not confirm_password:
-            errors.append('请确认密码')
-        elif password != confirm_password:
-            errors.append('两次输入的密码不一致')
-        
-        # 验证验证码
-        if not captcha:
-            errors.append('请输入验证码')
-        # 注意：验证码的实际验证应该在RegisterHandler中完成，这里只做基本检查
+            exists_errors = await self._check_user_exists(username, email)
+            if exists_errors:
+                errors.extend(exists_errors.values())
         
         if errors:
             return {'success': False, 'errors': errors}

@@ -23,7 +23,7 @@
                             <span class="meta-item">评论: {{ post['comments'] }}</span>
                             <span class="meta-item">点赞: {{ post['likes'] }}</span>
                             <a href="/post/edit/{{ post['id'] }}" class="btn btn-outline btn-sm">编辑</a>
-                            <button type="button" class="btn btn-danger btn-sm" onclick="showPostDeleteModal({{ post['id'] }})">删除</button>
+                            <button type="button" class="btn btn-danger btn-sm" data-post-id="{{ post['id'] }}">删除</button>
                         </div>
                     </li>
                 {% end %}

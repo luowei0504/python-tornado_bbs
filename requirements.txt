@@ -1,5 +1,7 @@
-﻿tornado>=6.0
+tornado>=6.0
 captcha>=0.4
 aiomysql>=0.1.1
 bcrypt>=4.0.1
 Pillow>=10.0.0  # captcha依赖的图片处理库
+psutil>=5.9.0  # 系统性能监控
+aioredis>=2.0.0  # Redis异步客户端

@@ -11,6 +11,7 @@ from .delete import DatabaseDelete
 from .update import DatabaseUpdate
 from .migration import DatabaseMigration, migrate_database, rollback_database, show_migration_status
 from .maintenance import DatabaseMaintenance
+from .cache import cache_manager
 from database.test.data_generator import TestDataGenerator
 # 创建日志记录器
 logger = logging.getLogger('tornado_bbs.database.core')
@@ -122,19 +123,10 @@ class Database:
             self.pool.release(conn)
     #在事务中执行SQL
     async def execute_in_transaction(self, sql: str, args: tuple = None):
-        conn = await self.pool.acquire()
-        try:
-            await conn.begin()
+        async with self.transaction() as conn:
             async with conn.cursor() as cursor:
                 await cursor.execute(sql, args or ())
-                post_id = cursor.lastrowid
-            await conn.commit()
-            return post_id
-        except Exception as e:
-            await conn.rollback()
-            raise e
-        finally:
-            self.pool.release(conn)
+                return cursor.lastrowid
 
     # 执行SQL语句（增删改）
     async def execute(self, sql: str, args: tuple = None) -> int:
@@ -144,18 +136,48 @@ class Database:
                 await conn.commit()
                 return cursor.rowcount
 
-    #查询单条记录
-    async def fetchone(self, sql: str, args: tuple = None) -> Optional[Dict]:
+    # 上下文管理器获取连接
+    @contextlib.asynccontextmanager
+    async def acquire(self):
+        conn = await self.pool.acquire()
+        try:
+            yield conn
+        finally:
+            self.pool.release(conn)
+
+    # 查询单条记录
+    async def fetchone(self, sql: str, args: tuple = None, conn=None) -> Optional[Dict]:
+        if conn:
+            async with conn.cursor(aiomysql.DictCursor) as cursor:
+                await cursor.execute(sql, args or ())
+                return await cursor.fetchone()
         async with self.pool.acquire() as conn:
             async with conn.cursor(aiomysql.DictCursor) as cursor:
                 await cursor.execute(sql, args or ())
                 return await cursor.fetchone()
     #查询多条记录
-    async def fetchall(self, sql: str, args: tuple = None) -> List[Dict]:
+    async def fetchall(self, sql: str, args: tuple = None, conn=None) -> List[Dict]:
+        if conn:
+            async with conn.cursor(aiomysql.DictCursor) as cursor:
+                await cursor.execute(sql, args or ())
+                return await cursor.fetchall()
         async with self.pool.acquire() as conn:
             async with conn.cursor(aiomysql.DictCursor) as cursor:
                 await cursor.execute(sql, args or ())
                 return await cursor.fetchall()
+    # 执行SQL语句（增删改）
+    async def execute(self, sql: str, args: tuple = None, conn=None) -> int:
+        if conn:
+            async with conn.cursor() as cursor:
+                await cursor.execute(sql, args or ())
+                if conn.autocommit:
+                    await conn.commit()
+                return cursor.rowcount
+        async with self.pool.acquire() as conn:
+            async with conn.cursor() as cursor:
+                await cursor.execute(sql, args or ())
+                await conn.commit()
+                return cursor.rowcount
 
 # 创建全局数据库实例
 db = Database()
@@ -164,6 +186,9 @@ db = Database()
 # 初始化数据库
 async def init_database():
     await db.connect()
+    # 初始化缓存管理器
+    await cache_manager.init_pool()
+    logger.info("✅ 缓存管理器初始化成功")
     # 创建表（如果不存在）
     #await db.create.create_all_tables()
     #重置表
@@ -176,6 +201,9 @@ async def init_database():
 # 关闭数据库连接
 async def close_database():
     await db.close()
+    # 关闭缓存管理器
+    await cache_manager.close()
+    logger.info("✅ 缓存管理器已关闭")
 
 # 导出测试函数
 async def test_database():

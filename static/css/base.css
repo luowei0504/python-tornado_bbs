@@ -10,19 +10,39 @@
 :root {
     --primary-color: #667eea;
     --primary-hover: #5a6fd8;
+    --primary-light: rgba(102, 126, 234, 0.1);
+    --primary-lighter: rgba(102, 126, 234, 0.05);
     --secondary-color: #764ba2;
     --secondary-hover: #68429a;
     --success-color: #28a745;
+    --success-light: rgba(40, 167, 69, 0.1);
     --danger-color: #dc3545;
+    --danger-hover: #c82333;
     --warning-color: #ffc107;
+    --warning-hover: #e0a800;
     --info-color: #17a2b8;
     --light-color: #f8f9fa;
+    --light-hover: #e9ecef;
     --dark-color: #343a40;
     --bg-primary: #ffffff;
     --bg-light: #f5f7fa;
+    --bg-white: #ffffff;
+    --text-primary: #333333;
+    --text-secondary: #666666;
+    --text-muted: #999999;
+    --border-color: #e0e0e0;
+    --radius-sm: 4px;
+    --radius-md: 8px;
+    --radius-lg: 12px;
+    --radius-full: 50%;
+    --radius-pill: 20px;
+    --transition: all 0.3s ease;
+    --transition-normal: all 0.3s ease;
+    --transition-fast: all 0.2s ease;
     --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.05);
     --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08);
     --shadow-lg: 0 10px 30px rgba(0, 0, 0, 0.12);
+    --shadow-xl: 0 20px 40px rgba(0, 0, 0, 0.15);
 }
 
 body {

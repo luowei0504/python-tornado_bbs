@@ -30,7 +30,19 @@ function showPostDeleteModal(postId) {
     );
 }
 
+// 初始化帖子删除按钮
+function initPostDeleteButtons() {
+    const deleteButtons = document.querySelectorAll('.btn-danger[data-post-id]:not(.btn-unfavorite)');
+    deleteButtons.forEach(button => {
+        button.addEventListener('click', function() {
+            const postId = this.getAttribute('data-post-id');
+            showPostDeleteModal(postId);
+        });
+    });
+}
+
 // 页面加载完成后初始化
 window.addEventListener('DOMContentLoaded', function() {
     initDeleteAccountButton();
+    initPostDeleteButtons();
 });

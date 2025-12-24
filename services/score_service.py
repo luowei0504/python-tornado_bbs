@@ -2,6 +2,7 @@ from typing import Dict, List, Any, Optional, Union
 import logging
 from database import db
 from datetime import datetime, timedelta
+from services.base_service import ServiceBase
 
 # 创建日志记录器
 logger = logging.getLogger(__name__)
@@ -23,7 +24,7 @@ SCORE_SOURCE_TYPES = {
     "SYSTEM": "system"
 }
 
-class ScoreService:
+class ScoreService(ServiceBase):
     """
     积分服务类，负责处理所有积分相关的业务逻辑
     """
@@ -40,8 +41,7 @@ class ScoreService:
         """
         try:
             # 确保数据库查询服务已初始化
-            if db.query is None:
-                await db.connect()
+            await ScoreService._ensure_db_connected()
             
             # 添加积分记录
             success = await db.query.score.add_score_record(user_id, score, source_type, source_id)

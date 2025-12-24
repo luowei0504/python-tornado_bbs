@@ -37,4 +37,18 @@ class MYSQL_Config:
     "maxsize": 50,
     "connect_timeout": 30,
     }
+
+#Redis配置
+class Redis_Config:
+    config = {
+    "host": 'localhost',
+    "port": 6379,
+    "password": '',
+    "db": 0,
+    "encoding": 'utf-8',
+    "decode_responses": True,
+    "minsize": 5,
+    "maxsize": 20,
+    "connect_timeout": 30,
+    }
    

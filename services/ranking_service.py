@@ -1,9 +1,10 @@
 from typing import Dict, List, Any
 import datetime
 from database import db
+from services.base_service import ServiceBase
 
 # 排行榜服务类
-class RankingService:
+class RankingService(ServiceBase):
 
     # 获取热门帖子排行榜
     @staticmethod

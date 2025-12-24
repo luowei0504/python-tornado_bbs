@@ -1,6 +1,7 @@
 import logging
 from typing import Dict, List, Optional, Any, Tuple
 from .models import UserStatus, PostStatus, CommentStatus
+from .cache import cache_manager
 
 logger = logging.getLogger(__name__)
 
@@ -44,6 +45,12 @@ class DatabaseUpdate:
         
         try:
             affected = await self.db.execute(sql, tuple(values))
+            if affected > 0:
+                # 清除用户缓存
+                await cache_manager.delete(f"user:{user_id}")
+                # 如果更新了用户名，也清除用户名缓存
+                if 'username' in kwargs:
+                    await cache_manager.delete(f"user:username:{kwargs['username']}")
             return affected > 0
         except Exception as e:
             logger.error(f"❌ 更新用户信息失败: {e}")
@@ -58,7 +65,9 @@ class DatabaseUpdate:
         """
         try:
             affected = await self.db.execute(sql, (password_hash, user_id))
-            logger.info(f"✅ 更新用户密码成功: {user_id}")
+            if affected > 0:
+                await cache_manager.delete(f"user:{user_id}")
+                logger.info(f"✅ 更新用户密码成功: {user_id}")
             return affected > 0
         except Exception as e:
             logger.error(f"❌ 更新用户密码失败: {e}")
@@ -73,7 +82,9 @@ class DatabaseUpdate:
         """
         try:
             affected = await self.db.execute(sql, (status.value, user_id))
-            logger.info(f"✅ 更新用户状态成功: {user_id} -> {status.name}")
+            if affected > 0:
+                await cache_manager.delete(f"user:{user_id}")
+                logger.info(f"✅ 更新用户状态成功: {user_id} -> {status.name}")
             return affected > 0
         except Exception as e:
             logger.error(f"❌ 更新用户状态失败: {e}")
@@ -88,7 +99,9 @@ class DatabaseUpdate:
         """
         try:
             affected = await self.db.execute(sql, (avatar_url, user_id))
-            logger.info(f"✅ 更新用户头像成功: {user_id}")
+            if affected > 0:
+                await cache_manager.delete(f"user:{user_id}")
+                logger.info(f"✅ 更新用户头像成功: {user_id}")
             return affected > 0
         except Exception as e:
             logger.error(f"❌ 更新用户头像失败: {e}")
@@ -103,6 +116,8 @@ class DatabaseUpdate:
         """
         try:
             affected = await self.db.execute(sql, (score, user_id))
+            if affected > 0:
+                await cache_manager.delete(f"user:{user_id}")
             return affected > 0
         except Exception as e:
             logger.error(f"❌ 更新用户积分失败: {e}")
@@ -117,6 +132,8 @@ class DatabaseUpdate:
         """
         try:
             affected = await self.db.execute(sql, (increment, user_id))
+            if affected > 0:
+                await cache_manager.delete(f"user:{user_id}")
             return affected > 0
         except Exception as e:
             logger.error(f"❌ 增加用户积分失败: {e}")

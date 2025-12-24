@@ -134,6 +134,8 @@ class PostsTable(BaseTable):
             INDEX `idx_created_at` (`created_at`),
             INDEX `idx_comment_count` (`comment_count`),
             INDEX `idx_deleted_at` (`deleted_at`),
+            INDEX `idx_user_status_deleted` (`user_id`, `status`, `deleted_at`),
+            INDEX `idx_created_deleted_passed` (`created_at`, `deleted_at`, `is_passed`),
             FULLTEXT INDEX `ft_title_content` (`title`, `content`),
 
             CONSTRAINT `fk_posts_user_id`
@@ -217,6 +219,7 @@ class CommentsTable(BaseTable):
             INDEX `idx_created_at` (`created_at`),
             INDEX `idx_deleted_at` (`deleted_at`),
             INDEX `idx_post_created` (`post_id`, `created_at`),
+            INDEX `idx_parent_status_deleted` (`parent_id`, `status`, `deleted_at`),
 
             CONSTRAINT `fk_comments_user_id`
                 FOREIGN KEY (`user_id`)
@@ -280,6 +283,8 @@ class FavoritesTable(BaseTable):
             UNIQUE KEY `uk_user_post` (`user_id`, `post_id`),
             INDEX `idx_user_id` (`user_id`),
             INDEX `idx_post_id` (`post_id`),
+            INDEX `idx_user_created` (`user_id`, `created_at`),
+            INDEX `idx_post_created` (`post_id`, `created_at`),
 
             CONSTRAINT `fk_favorites_user_id`
                 FOREIGN KEY (`user_id`)
@@ -313,6 +318,9 @@ class LikesTable(BaseTable):
             INDEX `idx_user_id` (`user_id`),
             INDEX `idx_post_id` (`post_id`),
             INDEX `idx_comment_id` (`comment_id`),
+            INDEX `idx_post_user` (`post_id`, `user_id`),
+            INDEX `idx_comment_user` (`comment_id`, `user_id`),
+            INDEX `idx_user_created` (`user_id`, `created_at`),
 
             CONSTRAINT `fk_likes_user_id`
                 FOREIGN KEY (`user_id`)
@@ -349,6 +357,8 @@ class FollowsTable(BaseTable):
             UNIQUE KEY `uk_user_followed` (`user_id`, `followed_user_id`),
             INDEX `idx_user_id` (`user_id`),
             INDEX `idx_followed_user_id` (`followed_user_id`),
+            INDEX `idx_user_created` (`user_id`, `created_at`),
+            INDEX `idx_followed_created` (`followed_user_id`, `created_at`),
             INDEX `idx_user_followed_created` (`user_id`, `followed_user_id`, `created_at`),
 
             CONSTRAINT `fk_follows_user_id`
