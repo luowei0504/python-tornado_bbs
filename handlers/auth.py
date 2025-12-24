@@ -130,7 +130,8 @@ class RegisterHandler(BaseHandler):
             form_data['username'], 
             form_data['email'], 
             password, 
-            confirm_password
+            confirm_password,
+            form_data['captcha']
         )
         
         if not result['success']:

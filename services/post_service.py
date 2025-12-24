@@ -3,6 +3,7 @@ import logging
 from typing import Dict, List, Any, Optional
 from services import score_service
 from services.base_service import ServiceBase
+from services.notification_service import NotificationService
 
 # 创建日志记录器
 logger = logging.getLogger(__name__)
@@ -424,6 +425,51 @@ class PostService(ServiceBase):
             'page_size': comments_data['page_size']
         }
     
+    # 发送评论通知（内部使用）
+    @staticmethod
+    async def _send_comment_notifications(sender_id: int, post_id: int, comment_id: int, parent_id: int = None) -> None:
+        try:
+            # 获取发送者的用户名
+            sender = await db.query.user.get_user_by_id(sender_id)
+            if not sender:
+                return
+            sender_username = sender['username']
+            
+            # 如果是回复评论
+            if parent_id:
+                # 获取被回复的评论信息
+                parent_comment = await db.query.comment.get_comment_by_id(parent_id)
+                if parent_comment and parent_comment['user_id'] != sender_id:  # 不要通知自己
+                    # 构建通知内容
+                    content = f"用户 {sender_username} 回复了你的评论"
+                    # 创建通知
+                    await NotificationService.create_notification(
+                        user_id=parent_comment['user_id'],
+                        sender_id=sender_id,
+                        notification_type='comment_reply',
+                        content=content,
+                        related_id=comment_id,
+                        related_type='comment'
+                    )
+            
+            # 获取帖子的作者信息（无论是顶级评论还是回复，都需要通知帖子作者）
+            post = await db.query.post.get_post_by_id(post_id)
+            if post and post['user_id'] != sender_id:  # 不要通知自己
+                # 构建通知内容
+                content = f"用户 {sender_username} 评论了你的帖子"
+                # 创建通知
+                await NotificationService.create_notification(
+                    user_id=post['user_id'],
+                    sender_id=sender_id,
+                    notification_type='post_comment',
+                    content=content,
+                    related_id=comment_id,
+                    related_type='comment'
+                )
+        except Exception as e:
+            logger.error(f"发送评论通知失败: {e}")
+            return
+
     # 创建评论
     @staticmethod
     async def create_comment(user_id: int, post_id: int, content: str, parent_id: int = None) -> Optional[Dict]:
@@ -448,6 +494,9 @@ class PostService(ServiceBase):
                 import asyncio
                 asyncio.create_task(score_service.ScoreService.award_comment_score(user_id, comment_id, post_id))
                 asyncio.create_task(score_service.ScoreService.award_post_commented_score(post_id, user_id))
+                
+                # 异步创建通知
+                asyncio.create_task(PostService._send_comment_notifications(user_id, post_id, comment_id, parent_id))
                 
                 # 返回创建的评论信息
                 return await PostService.get_comment_by_id(comment_id)

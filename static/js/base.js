@@ -163,4 +163,130 @@ document.addEventListener('DOMContentLoaded', function() {
             closeUnifiedModal();
         }
     });
+    
+    // 初始化通知系统
+    initNotificationSystem();
 });
+
+// 通知系统逻辑
+let notificationContainer;
+
+// 初始化通知系统
+function initNotificationSystem() {
+    notificationContainer = document.getElementById('notification-container');
+    
+    // 只有当用户登录并且通知容器存在时才启动长轮询
+    if (notificationContainer && isUserLoggedIn()) {
+        startNotificationPolling();
+    }
+}
+
+// 检查用户是否登录
+function isUserLoggedIn() {
+    // 检查是否存在用户相关的DOM元素，比如个人中心链接
+    return document.querySelector('a[href="/user"]') !== null;
+}
+
+// 启动通知长轮询
+function startNotificationPolling() {
+    if (!notificationContainer) return;
+    
+    // 立即执行一次轮询
+    pollNotifications();
+}
+
+// 轮询获取通知
+async function pollNotifications() {
+    try {
+        const response = await fetch('/api/notifications', {
+            method: 'GET',
+            credentials: 'include',
+            headers: {
+                'Content-Type': 'application/json'
+            }
+        });
+        
+        if (response.ok) {
+            const data = await response.json();
+            if (data.notifications && data.notifications.length > 0) {
+                // 显示新通知
+                data.notifications.forEach(notification => {
+                    showNotification(notification.content);
+                });
+            }
+        }
+    } catch (error) {
+        console.error('获取通知失败:', error);
+    } finally {
+        // 无论成功失败，都继续下一次轮询（延迟1秒避免过于频繁）
+        setTimeout(pollNotifications, 1000);
+    }
+}
+
+// 显示通知
+function showNotification(content) {
+    if (!notificationContainer) return;
+    
+    // 创建通知元素
+    const notificationElement = document.createElement('div');
+    notificationElement.className = 'notification-item';
+    
+    // 创建通知标题
+    const titleElement = document.createElement('div');
+    titleElement.className = 'notification-title';
+    titleElement.textContent = '新通知';
+    
+    // 创建通知内容
+    const contentElement = document.createElement('div');
+    contentElement.className = 'notification-content';
+    contentElement.textContent = content;
+    
+    // 创建通知时间
+    const timeElement = document.createElement('div');
+    timeElement.className = 'notification-time';
+    timeElement.textContent = getCurrentTime();
+    
+    // 创建关闭按钮
+    const closeButton = document.createElement('button');
+    closeButton.className = 'notification-close';
+    closeButton.innerHTML = '&times;';
+    closeButton.addEventListener('click', function(e) {
+        e.stopPropagation();
+        closeNotification(notificationElement);
+    });
+    
+    // 组装通知元素
+    notificationElement.appendChild(titleElement);
+    notificationElement.appendChild(contentElement);
+    notificationElement.appendChild(timeElement);
+    notificationElement.appendChild(closeButton);
+    
+    // 添加点击事件（可选，点击通知可以跳转到相关页面）
+    notificationElement.addEventListener('click', function() {
+        // 可以在这里添加点击通知后的跳转逻辑
+        console.log('通知被点击');
+    });
+    
+    // 添加到容器
+    notificationContainer.appendChild(notificationElement);
+    
+    // 5秒后自动移除通知（与CSS动画配合）
+    setTimeout(function() {
+        closeNotification(notificationElement);
+    }, 5000);
+}
+
+// 关闭通知
+function closeNotification(notificationElement) {
+    if (notificationElement && notificationElement.parentNode) {
+        notificationElement.parentNode.removeChild(notificationElement);
+    }
+}
+
+// 获取当前时间
+function getCurrentTime() {
+    const now = new Date();
+    const hours = String(now.getHours()).padStart(2, '0');
+    const minutes = String(now.getMinutes()).padStart(2, '0');
+    return `${hours}:${minutes}`;
+}

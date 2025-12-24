@@ -138,5 +138,5 @@ async def initialize_app(no_init_db: bool = False, apply_migration: bool = False
 
 
 if __name__ == "__main__":
-    asyncio.run(initialize_app(no_init_db=False, apply_migration=False,
-                               apply_Status=True, apply_rollback=False))
+    asyncio.run(initialize_app(no_init_db=True, apply_migration=False,
+                               apply_Status=False, apply_rollback=False))

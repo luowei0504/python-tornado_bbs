@@ -5,6 +5,7 @@ from handlers.post import PostDetailHandler, PostCreateHandler, PostEditHandler,
 from handlers.ranking import RankHandler,ScoreRulesHandler
 from handlers.tag import TagHandler
 from handlers.about import ProfileHandler, ContactHandler
+from handlers.notification_handler import NotificationHandler, NotificationAPIHandler
 class URLPatterns:
     urlpatterns = [
         # 首页
@@ -76,6 +77,12 @@ class URLPatterns:
         (r"/api/user/unfollow", FollowHandler),
         # 获取用户资料API
         (r"/api/user/(\d+)/profile", UserProfileAPIHandler),
+        # 通知长轮询API
+        (r"/api/notifications", NotificationHandler),
+        # 通知API
+        (r"/api/notifications/unread", NotificationAPIHandler),
+        (r"/api/notifications/(\d+)/read", NotificationAPIHandler),
+        (r"/api/notifications/read_all", NotificationAPIHandler),
         # 标签页面
         (r"/tags/(\d+)", TagHandler)
     ]

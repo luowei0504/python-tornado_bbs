@@ -1,5 +1,5 @@
 # 迁移文件: 001_initial - 创建初始表结构
-            # 自动生成时间: 2025-12-24 09:59:07
+            # 自动生成时间: 2025-12-24 14:41:25
 
 from typing import List
 from database.migration import MigrationVersion, MigrationOperation, CreateTableOperation
@@ -266,6 +266,39 @@ def get_operations() -> List[MigrationOperation]:
                 ON DELETE CASCADE
                 ON UPDATE CASCADE
         ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT=\'关注表\';
+        '''))
+    # 创建表 notifications
+    operations.append(CreateTableOperation('notifications', '''
+        CREATE TABLE IF NOT EXISTS `notifications` (
+            `id` INT UNSIGNED NOT NULL AUTO_INCREMENT COMMENT \'通知ID\',
+            `user_id` INT UNSIGNED NOT NULL COMMENT \'接收用户ID\',
+            `sender_id` INT UNSIGNED NOT NULL COMMENT \'发送用户ID\',
+            `type` VARCHAR(50) NOT NULL COMMENT \'通知类型\',
+            `content` VARCHAR(255) NOT NULL COMMENT \'通知内容\',
+            `related_id` INT UNSIGNED DEFAULT NULL COMMENT \'关联ID（帖子或评论ID）\',
+            `related_type` VARCHAR(50) DEFAULT NULL COMMENT \'关联类型（post或comment）\',
+            `is_read` BOOLEAN NOT NULL DEFAULT FALSE COMMENT \'是否已读\',
+            `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT \'创建时间\',
+            `updated_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT \'更新时间\',
+
+            PRIMARY KEY (`id`),
+            INDEX `idx_user_id` (`user_id`),
+            INDEX `idx_user_is_read` (`user_id`, `is_read`),
+            INDEX `idx_created_at` (`created_at`),
+            INDEX `idx_sender_id` (`sender_id`),
+
+            CONSTRAINT `fk_notifications_user_id`
+                FOREIGN KEY (`user_id`)
+                REFERENCES `users` (`id`)
+                ON DELETE CASCADE
+                ON UPDATE CASCADE,
+
+            CONSTRAINT `fk_notifications_sender_id`
+                FOREIGN KEY (`sender_id`)
+                REFERENCES `users` (`id`)
+                ON DELETE CASCADE
+                ON UPDATE CASCADE
+        ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT=\'通知表\';
         '''))
 
     return operations

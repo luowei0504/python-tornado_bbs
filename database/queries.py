@@ -1,5 +1,6 @@
 import logging
 from typing import Dict, List, Optional, Any, Tuple, Union
+from datetime import datetime
 from .models import UserStatus, PostStatus, CommentStatus
 from .cache import cache_manager
 
@@ -912,6 +913,105 @@ class LikeQuery:
             logger.error(f"移除评论点赞失败: {e}")
             return False
 
+# 通知相关查询类
+class NotificationQuery:
+    def __init__(self, db):
+        self.db = db
+
+    # 创建通知
+    async def create_notification(self, user_id: int, sender_id: int, notification_type: str, content: str, related_id: int = None, related_type: str = None) -> int:
+        sql = """
+        INSERT INTO notifications (user_id, sender_id, type, content, related_id, related_type)
+        VALUES (%s, %s, %s, %s, %s, %s)
+        """
+        try:
+            notification_id = await self.db.execute(sql, (user_id, sender_id, notification_type, content, related_id, related_type))
+            return notification_id
+        except Exception as e:
+            logger.error(f"创建通知失败: {e}")
+            raise e
+
+    # 获取用户的未读通知
+    async def get_unread_notifications(self, user_id: int, limit: int = 10) -> List[Dict]:
+        sql = """
+        SELECT n.*, u.username as sender_name, u.avatar as sender_avatar
+        FROM notifications n
+        JOIN users u ON n.sender_id = u.id
+        WHERE n.user_id = %s AND n.is_read = 0
+        ORDER BY n.created_at DESC
+        LIMIT %s
+        """
+        return await self.db.fetchall(sql, (user_id, limit))
+
+    # 获取用户的所有通知
+    async def get_notifications(self, user_id: int, page: int = 1, page_size: int = 20) -> Dict:
+        offset = (page - 1) * page_size
+        sql = """
+        SELECT n.*, u.username as sender_name, u.avatar as sender_avatar
+        FROM notifications n
+        JOIN users u ON n.sender_id = u.id
+        WHERE n.user_id = %s
+        ORDER BY n.created_at DESC
+        LIMIT %s OFFSET %s
+        """
+        notifications = await self.db.fetchall(sql, (user_id, page_size, offset))
+
+        count_sql = "SELECT COUNT(*) as total FROM notifications WHERE user_id = %s"
+        total_result = await self.db.fetchone(count_sql, (user_id,))
+        total = total_result['total'] if total_result else 0
+
+        return {
+            'notifications': notifications,
+            'total': total,
+            'page': page,
+            'page_size': page_size
+        }
+
+    # 将通知标记为已读
+    async def mark_notification_as_read(self, notification_id: int, user_id: int) -> bool:
+        sql = """
+        UPDATE notifications
+        SET is_read = 1, updated_at = NOW()
+        WHERE id = %s AND user_id = %s
+        """
+        try:
+            affected = await self.db.execute(sql, (notification_id, user_id))
+            return affected > 0
+        except Exception as e:
+            logger.error(f"标记通知为已读失败: {e}")
+            return False
+
+    # 将用户的所有通知标记为已读
+    async def mark_all_notifications_as_read(self, user_id: int) -> bool:
+        sql = """
+        UPDATE notifications
+        SET is_read = 1, updated_at = NOW()
+        WHERE user_id = %s
+        """
+        try:
+            affected = await self.db.execute(sql, (user_id,))
+            return affected > 0
+        except Exception as e:
+            logger.error(f"标记所有通知为已读失败: {e}")
+            return False
+
+    # 获取用户的未读通知数量
+    async def get_unread_notification_count(self, user_id: int) -> int:
+        sql = "SELECT COUNT(*) as count FROM notifications WHERE user_id = %s AND is_read = 0"
+        result = await self.db.fetchone(sql, (user_id,))
+        return result['count'] if result else 0
+
+    # 获取用户的最新通知（用于长轮询）
+    async def get_latest_notifications(self, user_id: int, last_check_time: datetime) -> List[Dict]:
+        sql = """
+        SELECT n.*, u.username as sender_name, u.avatar as sender_avatar
+        FROM notifications n
+        JOIN users u ON n.sender_id = u.id
+        WHERE n.user_id = %s AND n.created_at > %s
+        ORDER BY n.created_at DESC
+        """
+        return await self.db.fetchall(sql, (user_id, last_check_time))
+
 # 统计相关查询类
 class StatisticsQuery:
     def __init__(self, db):
@@ -1014,6 +1114,7 @@ class DatabaseQuery:
         self.like = LikeQuery(db)
         self.follow = FollowQuery(db)
         self.statistics = StatisticsQuery(db)
+        self.notification = NotificationQuery(db)
 
     # 检查帖子是否收藏
     async def is_post_favorited(self, user_id: int, post_id: int) -> bool:
@@ -1070,6 +1171,28 @@ class DatabaseQuery:
     # 评论相关方法
     async def get_comments_by_user(self, user_id: int, page: int = 1, page_size: int = 20) -> Dict:
         return await self.comment.get_comments_by_user(user_id, page=page, page_size=page_size)
+    
+    # 通知相关方法
+    async def create_notification(self, user_id: int, sender_id: int, notification_type: str, content: str, related_id: int = None, related_type: str = None) -> int:
+        return await self.notification.create_notification(user_id, sender_id, notification_type, content, related_id, related_type)
+    
+    async def get_unread_notifications(self, user_id: int, limit: int = 10) -> List[Dict]:
+        return await self.notification.get_unread_notifications(user_id, limit)
+    
+    async def get_notifications(self, user_id: int, page: int = 1, page_size: int = 20) -> Dict:
+        return await self.notification.get_notifications(user_id, page, page_size)
+    
+    async def mark_notification_as_read(self, notification_id: int, user_id: int) -> bool:
+        return await self.notification.mark_notification_as_read(notification_id, user_id)
+    
+    async def mark_all_notifications_as_read(self, user_id: int) -> bool:
+        return await self.notification.mark_all_notifications_as_read(user_id)
+    
+    async def get_unread_notification_count(self, user_id: int) -> int:
+        return await self.notification.get_unread_notification_count(user_id)
+    
+    async def get_latest_notifications(self, user_id: int, last_check_time: datetime) -> List[Dict]:
+        return await self.notification.get_latest_notifications(user_id, last_check_time)
     
     # 增加帖子浏览量
     async def increment_post_view_count(self, post_id: int) -> bool:
