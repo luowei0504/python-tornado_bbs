@@ -213,7 +213,7 @@ class UserService(ServiceBase):
 
         # 检查目标用户是否存在
         target_user = await UserService._execute_with_logging(
-            lambda: db.query.user.get_user_by_id(followed_user_id),
+            lambda *args, **kwargs: db.query.user.get_user_by_id(followed_user_id),
             "获取目标用户信息"
         )
         if not target_user:
@@ -221,26 +221,30 @@ class UserService(ServiceBase):
 
         # 添加关注
         success = await UserService._execute_with_logging(
-            lambda: db.query.add_follow(user_id, followed_user_id),
+            lambda *args, **kwargs: db.query.add_follow(user_id, followed_user_id),
             "添加关注关系"
         )
         
-        # 如果关注成功，更新用户的关注数和被关注用户的粉丝数
+        # 如果关注成功，清除相关用户的信息缓存（下次查询会重新计算关注数）
         if success:
-            async def update_counts():
-                # 更新当前用户的关注数
-                await db.execute(
-                    "UPDATE users SET following_count = following_count + 1 WHERE id = %s",
-                    (user_id,)
-                )
-                
-                # 更新被关注用户的粉丝数
-                await db.execute(
-                    "UPDATE users SET follower_count = follower_count + 1 WHERE id = %s",
-                    (followed_user_id,)
-                )
+            # 清除相关用户的信息缓存
+            from database.cache import cache_manager
             
-            await UserService._execute_with_logging(update_counts, "更新关注计数")
+            # 直接查询数据库获取用户名，避免使用缓存
+            user = await db.fetchone("SELECT username FROM users WHERE id = %s", (user_id,))
+            user_username = user.get('username') if user else None
+            
+            followed_user = await db.fetchone("SELECT username FROM users WHERE id = %s", (followed_user_id,))
+            followed_username = followed_user.get('username') if followed_user else None
+            
+            # 清除所有相关缓存
+            await cache_manager.delete(f"user:{user_id}")
+            await cache_manager.delete(f"user:{followed_user_id}")
+            
+            if user_username:
+                await cache_manager.delete(f"user:username:{user_username}")
+            if followed_username:
+                await cache_manager.delete(f"user:username:{followed_username}")
         
         return success
 
@@ -252,26 +256,30 @@ class UserService(ServiceBase):
         
         # 取消关注
         success = await UserService._execute_with_logging(
-            lambda: db.query.follow.remove_follow(user_id, followed_user_id),
+            lambda *args, **kwargs: db.query.follow.remove_follow(user_id, followed_user_id),
             "取消关注关系"
         )
         
-        # 如果取消关注成功，更新用户的关注数和被关注用户的粉丝数
+        # 如果取消关注成功，清除相关用户的信息缓存（下次查询会重新计算关注数）
         if success:
-            async def update_counts():
-                # 更新当前用户的关注数
-                await db.execute(
-                    "UPDATE users SET following_count = GREATEST(following_count - 1, 0) WHERE id = %s",
-                    (user_id,)
-                )
-                
-                # 更新被关注用户的粉丝数
-                await db.execute(
-                    "UPDATE users SET follower_count = GREATEST(follower_count - 1, 0) WHERE id = %s",
-                    (followed_user_id,)
-                )
+            # 清除相关用户的信息缓存
+            from database.cache import cache_manager
             
-            await UserService._execute_with_logging(update_counts, "更新关注计数")
+            # 直接查询数据库获取用户名，避免使用缓存
+            user = await db.fetchone("SELECT username FROM users WHERE id = %s", (user_id,))
+            user_username = user.get('username') if user else None
+            
+            followed_user = await db.fetchone("SELECT username FROM users WHERE id = %s", (followed_user_id,))
+            followed_username = followed_user.get('username') if followed_user else None
+            
+            # 清除所有相关缓存
+            await cache_manager.delete(f"user:{user_id}")
+            await cache_manager.delete(f"user:{followed_user_id}")
+            
+            if user_username:
+                await cache_manager.delete(f"user:username:{user_username}")
+            if followed_username:
+                await cache_manager.delete(f"user:username:{followed_username}")
         
         return success
 
@@ -370,7 +378,7 @@ class UserService(ServiceBase):
         await UserService._ensure_db_connected()
         
         return await UserService._execute_with_logging(
-            lambda: db.deletion.soft_delete_user(user_id),
+            lambda *args, **kwargs: db.deletion.soft_delete_user(user_id),
             "账号注销操作",
             default_return=False
         )
@@ -382,6 +390,10 @@ class UserService(ServiceBase):
         await UserService._ensure_db_connected()
         
         async def update_profile():
+            # 在更新数据库之前获取旧的用户信息
+            from database.cache import cache_manager
+            old_user = await db.query.get_user_by_id(user_id)
+            
             # 构建更新SQL
             set_clauses = []
             values = []
@@ -414,7 +426,18 @@ class UserService(ServiceBase):
             sql = f"UPDATE users SET {', '.join(set_clauses)} WHERE id = %s"
             row_count = await db.execute(sql, tuple(values))
             
-            # 如果更新成功，应该影响至少一行
+            # 如果更新成功，清除用户缓存
+            if row_count > 0:
+                # 清除用户ID缓存
+                await cache_manager.delete(f"user:{user_id}")
+                # 如果更新了用户名，清除新旧用户名缓存
+                if 'username' in updated_data:
+                    # 清除新用户名缓存（如果存在）
+                    await cache_manager.delete(f"user:username:{updated_data['username']}")
+                    # 清除旧用户名缓存
+                    if old_user and old_user['username'] != updated_data.get('username'):
+                        await cache_manager.delete(f"user:username:{old_user['username']}")
+            
             return row_count > 0
         
         return await UserService._execute_with_logging(

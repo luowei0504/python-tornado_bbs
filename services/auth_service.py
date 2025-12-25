@@ -1,4 +1,3 @@
-
 import re
 from typing import Dict, Any, Optional
 from database import db
@@ -6,12 +5,10 @@ from utils.password import hash_password, verify_password
 
 # 自定义认证异常类，替代multiprocessing的AuthenticationError
 class AuthenticationError(Exception):
-    """认证相关错误"""
     pass
 
 # 登录验证服务
 class AuthService:
-
     # 验证用户名密码(如果验证成功，需要更新登录状态)
     async def login(self, username: str, password: str) -> Dict[str, Any]:
         # 查询用户
@@ -19,7 +16,7 @@ class AuthService:
         # 验证用户是否存在
         if not user:
             raise AuthenticationError("用户名不存在，请注册！")
-        # 验证密码和用户状态
+        # 验证密码和用户状态-verify_password为哈希验证
         if not verify_password(password, user['password_hash']):
             raise AuthenticationError("用户名或密码错误")
         
@@ -103,7 +100,6 @@ class AuthService:
     # 注册用户
     async def register(self, username: str, email: str, password: str, confirm_password: str, captcha: str) -> Dict[str, Any]:
         errors = []
-        
         # 验证表单字段
         if error := self._validate_username(username):
             errors.append(error)
@@ -115,19 +111,15 @@ class AuthService:
             errors.append(error)
         if error := self._validate_captcha(captcha):
             errors.append(error)
-        
         # 检查用户名和邮箱是否已存在
         if not errors:
             exists_errors = await self._check_user_exists(username, email)
             if exists_errors:
                 errors.extend(exists_errors.values())
-        
         if errors:
             return {'success': False, 'errors': errors}
-        
         # 生成密码哈希
         password_hash = hash_password(password)
-        
         # 创建用户
         try:
             # 使用事务进行插入操作来确保数据一致性
@@ -135,10 +127,8 @@ class AuthService:
                 "INSERT INTO users (username, email, password_hash, created_at) VALUES (%s, %s, %s, NOW())",
                 (username, email, password_hash)
             )
-            
             # 直接返回包含用户名和user_id的字典，避免查询数据库
             new_user = {'id': user_id, 'username': username}
-            
             return {'success': True, 'user': new_user}
         except Exception as e:
             return {'success': False, 'errors': [f'注册失败: {str(e)}']}

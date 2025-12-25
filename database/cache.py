@@ -1,15 +1,24 @@
 import json
 import logging
+import datetime
 from typing import Any, Optional
 from config import Redis_Config
+
+
+# 自定义JSON编码器，处理datetime对象
+class DateTimeEncoder(json.JSONEncoder):
+    def default(self, obj):
+        if isinstance(obj, datetime.datetime):
+            return obj.isoformat()
+        return json.JSONEncoder.default(self, obj)
 
 logger = logging.getLogger(__name__)
 
 class CacheManager:
     _instance = None
-    _pool = None
+    _redis = None
     _enabled = True
-    _aioredis = None
+    _redis_module = None
 
     def __new__(cls):
         if cls._instance is None:
@@ -20,89 +29,119 @@ class CacheManager:
         if not self._enabled:
             return None
             
-        if self._pool is None:
+        if self._redis is None:
             try:
-                # 动态导入aioredis，使其成为可选依赖
-                import aioredis
-                self._aioredis = aioredis
+                # 动态导入redis，使其成为可选依赖
+                from redis import asyncio as aioredis
+                self._redis_module = aioredis
                 
-                self._pool = await self._aioredis.create_pool(
-                    (Redis_Config.config['host'], Redis_Config.config['port']),
+                # 创建Redis客户端
+                self._redis = aioredis.from_url(
+                    f"redis://{Redis_Config.config['host']}:{Redis_Config.config['port']}",
                     password=Redis_Config.config['password'],
                     db=Redis_Config.config['db'],
-                    minsize=Redis_Config.config['minsize'],
-                    maxsize=Redis_Config.config['maxsize'],
                     encoding=Redis_Config.config['encoding'],
                     decode_responses=Redis_Config.config['decode_responses'],
+                    max_connections=Redis_Config.config['maxsize'],
                 )
-                logger.info("✅ Redis缓存连接池初始化成功")
+                logger.info("✅ Redis缓存客户端初始化成功")
             except ImportError as e:
                 logger.warning(f"⚠️ Redis模块导入失败: {e}，将禁用缓存功能")
                 self._enabled = False
-                self._pool = None
+                self._redis = None
             except Exception as e:
                 logger.warning(f"⚠️ Redis缓存初始化失败: {e}，将禁用缓存功能")
                 self._enabled = False
-                self._pool = None
-        return self._pool
+                self._redis = None
+        return self._redis
 
     async def close(self):
-        if self._pool:
-            self._pool.close()
-            await self._pool.wait_closed()
-            self._pool = None
+        if self._redis:
+            await self._redis.close()
+            self._redis = None
 
     async def get(self, key: str) -> Optional[Any]:
-        if not self._enabled or not self._pool:
+        if not self._enabled or not self._redis:
             return None
         try:
-            async with self._pool.acquire() as conn:
-                data = await conn.get(key)
-                if data:
-                    return json.loads(data)
-                return None
+            data = await self._redis.get(key)
+            if data:
+                return json.loads(data)
+            return None
         except Exception as e:
             logger.warning(f"⚠️ Redis get操作失败: {e}")
             return None
 
     async def set(self, key: str, value: Any, expire: int = 3600) -> None:
-        if not self._enabled or not self._pool:
+        if not self._enabled or not self._redis:
             return
         try:
-            async with self._pool.acquire() as conn:
-                await conn.set(key, json.dumps(value), expire=expire)
+            await self._redis.set(key, json.dumps(value, cls=DateTimeEncoder), ex=expire)
         except Exception as e:
             logger.warning(f"⚠️ Redis set操作失败: {e}")
 
     async def delete(self, key: str) -> None:
-        if not self._enabled or not self._pool:
+        if not self._enabled or not self._redis:
             return
         try:
-            async with self._pool.acquire() as conn:
-                await conn.delete(key)
+            await self._redis.delete(key)
         except Exception as e:
             logger.warning(f"⚠️ Redis delete操作失败: {e}")
 
     async def delete_pattern(self, pattern: str) -> None:
-        if not self._enabled or not self._pool:
+        if not self._enabled or not self._redis:
             return
         try:
-            async with self._pool.acquire() as conn:
-                keys = await conn.keys(pattern)
-                if keys:
-                    await conn.delete(*keys)
+            keys = await self._redis.keys(pattern)
+            if keys:
+                await self._redis.delete(*keys)
         except Exception as e:
             logger.warning(f"⚠️ Redis delete_pattern操作失败: {e}")
 
     async def exists(self, key: str) -> bool:
-        if not self._enabled or not self._pool:
+        if not self._enabled or not self._redis:
             return False
         try:
-            async with self._pool.acquire() as conn:
-                return await conn.exists(key) > 0
+            return await self._redis.exists(key) > 0
         except Exception as e:
             logger.warning(f"⚠️ Redis exists操作失败: {e}")
             return False
+
+    # 新增方法：支持Redis有序集合操作
+    async def zadd(self, key: str, score: float, member: str) -> None:
+        if not self._enabled or not self._redis:
+            return
+        try:
+            await self._redis.zadd(key, {member: score})
+        except Exception as e:
+            logger.warning(f"⚠️ Redis zadd操作失败: {e}")
+
+    async def zrevrange(self, key: str, start: int, stop: int, withscores: bool = False) -> Any:
+        if not self._enabled or not self._redis:
+            return []
+        try:
+            return await self._redis.zrevrange(key, start, stop, withscores=withscores)
+        except Exception as e:
+            logger.warning(f"⚠️ Redis zrevrange操作失败: {e}")
+            return []
+
+    async def zrevrank(self, key: str, member: str) -> Optional[int]:
+        if not self._enabled or not self._redis:
+            return None
+        try:
+            return await self._redis.zrevrank(key, member)
+        except Exception as e:
+            logger.warning(f"⚠️ Redis zrevrank操作失败: {e}")
+            return None
+
+    async def zcard(self, key: str) -> int:
+        if not self._enabled or not self._redis:
+            return 0
+        try:
+            return await self._redis.zcard(key)
+        except Exception as e:
+            logger.warning(f"⚠️ Redis zcard操作失败: {e}")
+            return 0
 
 
 cache_manager = CacheManager()

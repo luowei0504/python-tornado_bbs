@@ -122,7 +122,6 @@ class DatabaseUpdate:
         except Exception as e:
             logger.error(f"❌ 更新用户积分失败: {e}")
             return False
-
     # 增加用户积分
     async def increment_user_score(self, user_id: int, increment: int) -> bool:
         sql = """

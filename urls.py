@@ -5,7 +5,7 @@ from handlers.post import PostDetailHandler, PostCreateHandler, PostEditHandler,
 from handlers.ranking import RankHandler,ScoreRulesHandler
 from handlers.tag import TagHandler
 from handlers.about import ProfileHandler, ContactHandler
-from handlers.notification_handler import NotificationHandler, NotificationAPIHandler
+from handlers.notificationr import NotificationHandler, NotificationAPIHandler
 class URLPatterns:
     urlpatterns = [
         # 首页

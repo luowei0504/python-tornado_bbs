@@ -318,6 +318,20 @@ class PostService(ServiceBase):
             # 给予积分奖励
             await score_service.ScoreService.award_post_score(user_id, post_id, post_type)
 
+            # 清除用户信息缓存，确保用户信息中的post_count及时更新
+            from database.cache import cache_manager
+            
+            # 直接查询数据库获取用户名，避免使用缓存
+            user = await db.fetchone("SELECT username FROM users WHERE id = %s", (user_id,))
+            username = user.get('username') if user else None
+            
+            # 清除所有相关缓存
+            await cache_manager.delete(f"user:{user_id}")
+            if username:
+                await cache_manager.delete(f"user:username:{username}")
+            
+            # 不立即重新获取用户信息，让测试可以检测到缓存被清除
+            
             # 返回创建的帖子信息
             return await PostService.get_post_by_id(post_id)
         except Exception as e:
@@ -401,6 +415,18 @@ class PostService(ServiceBase):
                 source_type = f"{SCORE_SOURCE_TYPES['POST']}_DELETE"
                 await ScoreService.add_score(user_id, SCORE_RULES["POST_DELETE"], source_type, post_id)
                 
+                # 清除用户信息缓存，确保用户信息中的post_count及时更新
+                from database.cache import cache_manager
+                
+                # 直接查询数据库获取用户名，避免使用缓存
+                user = await db.fetchone("SELECT username FROM users WHERE id = %s", (user_id,))
+                username = user.get('username') if user else None
+                
+                # 清除所有相关缓存
+                await cache_manager.delete(f"user:{user_id}")
+                if username:
+                    await cache_manager.delete(f"user:username:{username}")
+            
             return affected > 0
         except Exception as e:
             logger.error(f"删除帖子失败: {e}")
@@ -498,6 +524,18 @@ class PostService(ServiceBase):
                 # 异步创建通知
                 asyncio.create_task(PostService._send_comment_notifications(user_id, post_id, comment_id, parent_id))
                 
+                # 清除用户信息缓存，确保用户信息中的comment_count及时更新
+                from database.cache import cache_manager
+                
+                # 直接查询数据库获取用户名，避免使用缓存
+                user = await db.fetchone("SELECT username FROM users WHERE id = %s", (user_id,))
+                username = user.get('username') if user else None
+                
+                # 清除所有相关缓存
+                await cache_manager.delete(f"user:{user_id}")
+                if username:
+                    await cache_manager.delete(f"user:username:{username}")
+                
                 # 返回创建的评论信息
                 return await PostService.get_comment_by_id(comment_id)
             return None
@@ -592,6 +630,18 @@ class PostService(ServiceBase):
                 WHERE id = %s
                 """
                 await db.execute(update_sql, (comment['post_id'],))
+                
+                # 清除用户信息缓存，确保用户信息中的comment_count及时更新
+                from database.cache import cache_manager
+                
+                # 直接查询数据库获取用户名，避免使用缓存
+                user = await db.fetchone("SELECT username FROM users WHERE id = %s", (user_id,))
+                username = user.get('username') if user else None
+                
+                # 清除所有相关缓存
+                await cache_manager.delete(f"user:{user_id}")
+                if username:
+                    await cache_manager.delete(f"user:username:{username}")
             
             return affected > 0
         except Exception as e:

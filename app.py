@@ -5,6 +5,8 @@ import os
 from urls import URLPatterns
 from config import APP_Config
 from database import init_database, close_database, test_database, db
+# 导入定时任务调度器
+from database.schedule import scheduler, setup_default_tasks
 # 配置日志系统
 import logging.handlers
 
@@ -23,7 +25,7 @@ logging.basicConfig(
 file_handler = logging.handlers.RotatingFileHandler(
     'logs/app.log',
     maxBytes=10*1024*1024,  # 10MB
-    backupCount=5,           # 保留5个备份文件
+    backupCount=5,
     encoding='utf-8'
 )
 file_handler.setLevel(logging.INFO)
@@ -105,7 +107,13 @@ async def initialize_app(no_init_db: bool = False, apply_migration: bool = False
         
         # 创建应用
         app = make_app()
-        app.listen(8888)
+        app.listen(8888, "localhost")
+        
+        # 初始化并启动定时任务调度器-redis获取数据库mysql
+        if await scheduler.init():
+            setup_default_tasks()
+            # 在后台运行定时任务
+            asyncio.create_task(scheduler.run())
         
         # 打印所有命名路由
         print("=== 应用路由列表 ===")
@@ -117,16 +125,19 @@ async def initialize_app(no_init_db: bool = False, apply_migration: bool = False
                 print(f"路径={handler[0]}, 处理器={handler[1]}")
             else:
                 print(f"其他类型: {handler}")
-        
         print(f"服务器运行在: http://localhost:8888")
+
         app_logger.info(f"服务器运行在: http://localhost:8888")
 
         # 保持事件循环运行
         try:
-            # 使用asyncio.Future来保持服务器运行
-            await asyncio.Future()  # 无限期等待，保持服务器运行
+            # 使用asyncio.Future来保持服务器运行 5.0+开始和asyncio库进行联合
+            #不使用tornado.ioloop.IOLoop.current().start()是因为它会阻塞事件循环，导致定时任务无法运行
+            await asyncio.Future()
         except KeyboardInterrupt:
             app_logger.info("接收到中断信号，正在关闭服务器...")
+            # 停止定时任务调度器
+            scheduler.stop()
         except Exception as e:
             app_logger.error(f"服务器运行时发生错误: {e}")
             raise

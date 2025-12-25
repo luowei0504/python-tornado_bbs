@@ -1,16 +1,12 @@
-# 导入自定义的AuthenticationError，替代multiprocessing的AuthenticationError
 from services.auth_service import AuthenticationError
-import tornado.web
 from handlers.base import BaseHandler
 from services.auth_service import auth_service
 from utils.captcha import captcha_service
-
 
 # 登录处理器
 class LoginHandler(BaseHandler):
     def get(self):
         # 获取表单数据和消息参数
-        # /c:/data/Tornado_bbs/handlers/auth.py#L10-35
         form_data = {
             'username': self.get_argument('username', '')
         }
@@ -38,7 +34,6 @@ class LoginHandler(BaseHandler):
 
     async def post(self):
         # 处理登录请求
-        # /c:/data/Tornado_bbs/handlers/auth.py#L38-57
         username = self.get_argument('username')
         password = self.get_argument('password')
 
@@ -61,8 +56,6 @@ class LoginHandler(BaseHandler):
 class RegisterHandler(BaseHandler):
     def get(self):
         # 生成验证码并渲染注册页面
-        # /c:/data/Tornado_bbs/handlers/auth.py#L60-99
-        # 生成新的验证码
         captcha_text = captcha_service.generate_captcha_text()
         image_bytes, _ = captcha_service.generate_captcha_image(captcha_text)
         captcha_base64 = captcha_service.captcha_to_base64(image_bytes)
@@ -80,19 +73,15 @@ class RegisterHandler(BaseHandler):
         # 处理消息和错误
         messages = []
         error_messages = []
-        
         error = self.get_argument('error', '')
         success = self.get_argument('success', '')
         captcha_error = self.get_argument('captcha_error', '')
-        
         if error:
             messages.append(('error', error))
         elif success:
             messages.append(('success', '注册成功，请登录'))
-        
         if captcha_error:
             error_messages.append('验证码错误')
-
         self.render(
             'auth/register.html',
             form_data=form_data,
@@ -103,29 +92,22 @@ class RegisterHandler(BaseHandler):
 
     async def post(self):
         # 处理注册请求
-        # /c:/data/Tornado_bbs/handlers/auth.py#L101-153
         form_data = {
             'username': self.get_argument('username', ''),
             'email': self.get_argument('email', ''),
             'captcha': self.get_argument('captcha', '')
         }
-        
         password = self.get_argument('password', '')
         confirm_password = self.get_argument('confirm_password', '')
-        
-        # 1. 验证验证码
+        # 验证验证码
         stored_captcha = self.get_secure_cookie("captcha_text")
         if not stored_captcha:
-            # 验证码已过期，重新生成
             return await self._render_register_with_errors(form_data, ['验证码已过期，请重新获取'])
-            
         stored_captcha = stored_captcha.decode('utf-8')
         is_valid = form_data['captcha'].upper() == stored_captcha.upper()
-        
         if not is_valid:
             return await self._render_register_with_errors(form_data, ['验证码错误'])
-        
-        # 2. 调用service层处理注册逻辑
+        # 调用service层处理注册逻辑
         result = await auth_service.register(
             form_data['username'], 
             form_data['email'], 
@@ -133,13 +115,10 @@ class RegisterHandler(BaseHandler):
             confirm_password,
             form_data['captcha']
         )
-        
         if not result['success']:
             return await self._render_register_with_errors(form_data, result['errors'])
-        
-        # 3. 注册成功后的处理
+        #注册成功后的处理
         self.clear_cookie("captcha_text")
-        
         # 注册成功后重定向到登录页，并传递成功信息
         self.redirect(self.reverse_url('login') + f'?success=1&success_username={result["user"]["username"]}')
     

@@ -1143,7 +1143,7 @@ class DatabaseQuery:
     # 用户相关方法
     async def get_user_by_id(self, user_id: int) -> Optional[Dict]:
         return await self.user.get_user_by_id(user_id)
-        
+    # 根据用户名获取用户信息
     async def get_user_by_username(self, username: str) -> Optional[Dict]:
         return await self.user.get_user_by_username(username)
 
@@ -1181,16 +1181,16 @@ class DatabaseQuery:
     
     async def get_notifications(self, user_id: int, page: int = 1, page_size: int = 20) -> Dict:
         return await self.notification.get_notifications(user_id, page, page_size)
-    
+    # 标记通知为已读
     async def mark_notification_as_read(self, notification_id: int, user_id: int) -> bool:
         return await self.notification.mark_notification_as_read(notification_id, user_id)
-    
+    # 标记所有通知为已读
     async def mark_all_notifications_as_read(self, user_id: int) -> bool:
         return await self.notification.mark_all_notifications_as_read(user_id)
-    
+    # 获取未读通知数量
     async def get_unread_notification_count(self, user_id: int) -> int:
         return await self.notification.get_unread_notification_count(user_id)
-    
+    # 获取最新通知
     async def get_latest_notifications(self, user_id: int, last_check_time: datetime) -> List[Dict]:
         return await self.notification.get_latest_notifications(user_id, last_check_time)
     
@@ -1201,26 +1201,26 @@ class DatabaseQuery:
     # 点赞相关方法
     async def is_post_liked(self, user_id: int, post_id: int) -> bool:
         return await self.like.is_post_liked(user_id, post_id)
-    
+    # 点赞帖子
     async def add_post_like(self, user_id: int, post_id: int) -> bool:
         return await self.like.add_post_like(user_id, post_id)
-    
+    # 取消点赞
     async def remove_post_like(self, user_id: int, post_id: int) -> bool:
         return await self.like.remove_post_like(user_id, post_id)
     
     # 关注相关方法
     async def is_following(self, user_id: int, followed_user_id: int) -> bool:
         return await self.follow.is_following(user_id, followed_user_id)
-    
+    # 关注用户
     async def add_follow(self, user_id: int, followed_user_id: int) -> bool:
         return await self.follow.add_follow(user_id, followed_user_id)
-    
+    # 取消关注
     async def remove_follow(self, user_id: int, followed_user_id: int) -> bool:
         return await self.follow.remove_follow(user_id, followed_user_id)
-    
+    # 获取用户关注的用户
     async def get_user_following(self, user_id: int, page: int = 1, page_size: int = 20) -> Dict:
         return await self.follow.get_user_following(user_id, page, page_size)
-    
+    # 获取用户粉丝
     async def get_user_followers(self, user_id: int, page: int = 1, page_size: int = 20) -> Dict:
         return await self.follow.get_user_followers(user_id, page, page_size)
     
