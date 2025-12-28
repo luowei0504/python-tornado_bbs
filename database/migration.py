@@ -468,13 +468,21 @@ def get_operations() -> List[MigrationOperation]:
 
         return applied_count, failed_count
     # 回滚迁移
-    async def rollback(self, steps: int = 1) -> Tuple[int, int]:
+    async def rollback(self, steps: int = 1, target_version: str = None) -> Tuple[int, int]:
         applied_versions = await self.get_applied_versions()
         rollback_count = 0
         failed_count = 0
 
         # 按应用顺序的逆序回滚
-        for version in reversed(applied_versions[:steps]):
+        for version in reversed(applied_versions):
+            # 如果指定了目标版本且当前版本已经小于或等于目标版本，则停止回滚
+            if target_version and version <= target_version:
+                break
+                
+            # 如果使用步数回滚，且已经回滚了足够的步数，则停止
+            if not target_version and rollback_count >= steps:
+                break
+                
             for migration in self.migrations:
                 if migration.version_id == version:
                     if await migration.rollback(self.db):
@@ -503,9 +511,9 @@ class DatabaseMigration:
     # 运行迁移（参数：目标版本号）
     async def run_migrations(self, target_version: str = None) -> Tuple[int, int]:
         return await self.migration_manager.migrate(target_version)
-    # 回滚迁移(参数：回滚次数)
-    async def rollback_migrations(self, steps: int = 1) -> Tuple[int, int]:
-        return await self.migration_manager.rollback(steps)
+    # 回滚迁移(参数：回滚次数或目标版本)
+    async def rollback_migrations(self, steps: int = 1, target_version: str = None) -> Tuple[int, int]:
+        return await self.migration_manager.rollback(steps, target_version)
 
     # 获取迁移状态
     async def get_migration_status(self):
@@ -520,9 +528,9 @@ async def migrate_database(db, target_version: str = None) -> bool:
 
 
 # 快捷函数：回滚数据库
-async def rollback_database(db, steps: int = 1) -> bool:
+async def rollback_database(db, steps: int = 1, target_version: str = None) -> bool:
     migration = DatabaseMigration(db)
-    rolled_back_count, failed_count = await migration.rollback_migrations(steps)
+    rolled_back_count, failed_count = await migration.rollback_migrations(steps, target_version)
     return failed_count == 0
 
 # 快捷函数：显示迁移状态

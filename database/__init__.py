@@ -218,7 +218,7 @@ async def init_database():
     logger.info("✅ 缓存管理器初始化成功")
     # 创建表（如果不存在）
     await db.create.create_all_tables()
-    #重置表
+    #重置表（内容）
     await DatabaseUpdate(db).reset_all_tables()
     # 初始化默认数据+测试用户
     await DatabaseCreate(db).init_default_data()
@@ -281,7 +281,7 @@ async def database_migrate(target_version: str = None) -> bool:
     return success
 
 # 数据库回滚功能
-async def database_rollback(steps: int = 1) -> bool:
+async def database_rollback(steps: int = 1, target_version: str = None) -> bool:
     from .migration import rollback_database
     
     # 确保数据库连接已建立
@@ -290,7 +290,7 @@ async def database_rollback(steps: int = 1) -> bool:
         await db.connect()
     
     print("🔄 开始回滚迁移...")
-    success = await rollback_database(db, steps)
+    success = await rollback_database(db, steps, target_version)
     if success:
         print("✅ 迁移回滚成功")
     else:

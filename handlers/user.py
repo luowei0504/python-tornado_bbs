@@ -233,7 +233,7 @@ class UserProfileHandler(BaseHandler):
         
         self.render("user/user_profile.html",
                     user=user_info,
-                    activities=profile_data['activities'],
+                    activities=profile_data['activities'],  # 传递完整的分页字典
                     error_msg="",
                     success_msg="",
                     active_tab="profile")

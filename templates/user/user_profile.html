@@ -159,19 +159,25 @@
                 </header>
                 <div class="card-body">
                     {% if activities %}
-                        <ul class="activity-list">
-                            {% for activity in activities[:5] %}
-                                <li class="activity-item">
-                                    <div class="activity-icon">📌</div>
-                                    <div class="activity-content">
-                                        {{ activity['content'] }}
-                                        <span class="activity-time">({{ activity['time'] }})</span>
-                                    </div>
-                                </li>
+                        {% if activities['activities'] %}
+                            <ul class="activity-list">
+                                {% for activity in activities['activities'][:5] %}
+                                    <li class="activity-item">
+                                        <div class="activity-icon">📌</div>
+                                        <div class="activity-content">
+                                            {{ activity['content'] }}
+                                            <span class="activity-time">({{ activity['time'] }})</span>
+                                        </div>
+                                    </li>
+                                {% end %}
+                            </ul>
+                            {% if len(activities['activities']) > 5 %}
+                                <a href="/user/activities" class="see-more">查看更多</a>
                             {% end %}
-                        </ul>
-                        {% if len(activities) > 5 %}
-                            <a href="/user/activities" class="see-more">查看更多</a>
+                        {% else %}
+                            <div class="empty-state empty-activities">
+                                <p>最近没有活动记录</p>
+                            </div>
                         {% end %}
                     {% else %}
                         <div class="empty-state empty-activities">
