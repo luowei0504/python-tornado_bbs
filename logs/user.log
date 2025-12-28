@@ -1,3 +1,7 @@
-2025-12-28 16:42:59 - INFO - 用户注册成功：用户名 luowei11，邮箱 90160255@qq.com，用户ID 713
-2025-12-28 16:43:08 - INFO - 用户登录成功：用户名 luowei11，用户ID 713
-2025-12-28 17:08:43 - WARNING - 用户登录失败：用户名 test 不存在
+2025-12-28 20:38:13 - user - WARNING - [auth_service:26] - 用户登录失败：用户名 admin 密码错误
+2025-12-28 20:38:35 - user - INFO - [auth:170] - 用户注销：用户名 未知用户，用户ID 713
+2025-12-28 20:39:49 - user - INFO - [auth_service:38] - 用户登录成功：用户名 admin，用户ID 1
+2025-12-28 20:56:26 - user - INFO - [auth_service:38] - 用户登录成功：用户名 admin，用户ID 1
+2025-12-28 20:56:39 - user - INFO - [auth:170] - 用户注销：用户名 admin，用户ID 1
+2025-12-28 20:56:47 - user - WARNING - [auth_service:22] - 用户登录失败：用户名 test 不存在
+2025-12-28 20:56:56 - user - INFO - [auth_service:38] - 用户登录成功：用户名 test1，用户ID 2

@@ -245,8 +245,8 @@ async function pollNotifications() {
     } catch (error) {
         console.error('获取通知失败:', error);
     } finally {
-        // 无论成功失败，都立即开始下一次轮询（因为服务器会进行长轮询）
-        pollNotifications();
+        // 使用setTimeout添加延迟，避免连续请求
+        setTimeout(pollNotifications, 5000); // 5秒后再次轮询
     }
 }
 

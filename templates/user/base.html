@@ -113,17 +113,97 @@
                 </header>
                 <div class="card-body">
                     {% if activities %}
-                        <ul class="activity-list">
-                            {% for activity in activities %}
-                                <li class="activity-item">
-                                    <div class="activity-icon">📌</div>
-                                    <div class="activity-content">
-                                        {{ activity['content'] }}
-                                        <span class="activity-time">({{ activity['time'] }})</span>
-                                    </div>
-                                </li>
+                        {% if activities['activities'] %}
+                            <ul class="activity-list">
+                                {% for activity in activities['activities'] %}
+                                    <li class="activity-item">
+                                        <!-- 根据活动类型显示不同的图标 -->
+                                        <div class="activity-icon">
+                                            {% if activity['type'] == 'post' %}
+                                                {% if activity['action'] == 'created' %}📝{% elif activity['action'] == 'updated' %}✏️{% elif activity['action'] == 'deleted' %}🗑️{% end %}
+                                            {% elif activity['type'] == 'comment' %}
+                                                {% if activity['action'] == 'created' %}💬{% elif activity['action'] == 'updated' %}✏️{% elif activity['action'] == 'deleted' %}🗑️{% end %}
+                                            {% elif activity['type'] == 'favorite' %}⭐
+                                            {% elif activity['type'] == 'like' %}👍
+                                            {% end %}
+                                        </div>
+                                        <div class="activity-content">
+                                            <!-- 根据活动类型和动作显示不同的描述 -->
+                                            {% if activity['type'] == 'post' %}
+                                                {% if activity['action'] == 'created' %}发布了文章：
+                                                {% elif activity['action'] == 'updated' %}更新了文章：
+                                                {% elif activity['action'] == 'deleted' %}删除了文章：
+                                                {% end %}
+                                                <a href="/post/{{ activity['target_id'] }}">{{ activity['content'] }}</a>
+                                            {% elif activity['type'] == 'comment' %}
+                                                {% if activity['action'] == 'created' %}发布了评论：
+                                                {% elif activity['action'] == 'updated' %}更新了评论：
+                                                {% elif activity['action'] == 'deleted' %}删除了评论：
+                                                {% end %}
+                                                {{ activity['content'] }}
+                                                <a href="/post/{{ activity['related_post_id'] }}">查看原文</a>
+                                            {% elif activity['type'] == 'favorite' %}
+                                                收藏了文章：
+                                                <a href="/post/{{ activity['target_id'] }}">{{ activity['content'] }}</a>
+                                            {% elif activity['type'] == 'like' %}
+                                                点赞了{% if activity['target_type'] == 'post' %}文章{% else %}评论{% end %}：
+                                                <a href="{% if activity['target_type'] == 'post' %}/post/{{ activity['target_id'] }}{% else %}/post/{{ activity['related_post_id'] }}#comment-{{ activity['target_id'] }}{% end %}">{{ activity['content'] }}</a>
+                                            {% end %}
+                                            <span class="activity-time">{{ activity['time_str'] }}</span>
+                                        </div>
+                                    </li>
+                                {% end %}
+                            </ul>
+                            
+                            <!-- 分页控件 -->
+                            {% if activities['pages'] > 1 %}
+                                <div class="pagination">
+                                    <!-- 上一页 -->
+                                    {% if activities['page'] > 1 %}
+                                        <a href="?page={{ activities['page'] - 1 }}" class="pagination-link prev-page">上一页</a>
+                                    {% else %}
+                                        <span class="pagination-link prev-page disabled">上一页</span>
+                                    {% end %}
+                                    
+                                    <!-- 页码 -->
+                                    {% set start_page = max(1, activities['page'] - 2) %}
+                                    {% set end_page = min(activities['pages'], activities['page'] + 2) %}
+                                    
+                                    {% if start_page > 1 %}
+                                        <a href="?page=1" class="pagination-link">1</a>
+                                        {% if start_page > 2 %}
+                                            <span class="pagination-ellipsis">...</span>
+                                        {% end %}
+                                    {% end %}
+                                    
+                                    {% for page_num in range(start_page, end_page + 1) %}
+                                        {% if page_num == activities['page'] %}
+                                            <span class="pagination-link current">{{ page_num }}</span>
+                                        {% else %}
+                                            <a href="?page={{ page_num }}" class="pagination-link">{{ page_num }}</a>
+                                        {% end %}
+                                    {% end %}
+                                    
+                                    {% if end_page < activities['pages'] %}
+                                        {% if end_page < activities['pages'] - 1 %}
+                                            <span class="pagination-ellipsis">...</span>
+                                        {% end %}
+                                        <a href="?page={{ activities['pages'] }}" class="pagination-link">{{ activities['pages'] }}</a>
+                                    {% end %}
+                                    
+                                    <!-- 下一页 -->
+                                    {% if activities['page'] < activities['pages'] %}
+                                        <a href="?page={{ activities['page'] + 1 }}" class="pagination-link next-page">下一页</a>
+                                    {% else %}
+                                        <span class="pagination-link next-page disabled">下一页</span>
+                                    {% end %}
+                                </div>
                             {% end %}
-                        </ul>
+                        {% else %}
+                            <div class="empty-state empty-activities">
+                                <p>最近没有活动记录</p>
+                            </div>
+                        {% end %}
                     {% else %}
                         <div class="empty-state empty-activities">
                             <p>最近没有活动记录</p>

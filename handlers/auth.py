@@ -158,12 +158,16 @@ class CaptchaHandler(BaseHandler):
 
 # 退出登录
 class LogoutHandler(BaseHandler):
-    def get(self):
+    async def get(self):
         # 获取当前登录用户ID
         user_id = self.get_secure_cookie("user_id")
         if user_id:
             user_id = user_id.decode('utf-8')
-            user_logger.info(f"用户注销：用户ID {user_id}")
+            # 获取用户名
+            from database import db
+            user = await db.fetchone("SELECT username FROM users WHERE id = %s", (user_id,))
+            username = user['username'] if user else "未知用户"
+            user_logger.info(f"用户注销：用户名 {username}，用户ID {user_id}")
         else:
             user_logger.info(f"用户注销：未登录用户尝试注销")
         

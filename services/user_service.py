@@ -283,9 +283,217 @@ class UserService(ServiceBase):
         
         return success
 
+    # 获取用户最近活动
+    @staticmethod
+    async def get_user_recent_activities(user_id: int, days: int = 3, page: int = 1, page_size: int = 3) -> Dict[str, Any]:
+        # 确保数据库查询服务已初始化
+        await UserService._ensure_db_connected()
+        
+        # 计算时间范围
+        from datetime import datetime, timedelta
+        since_time = datetime.now() - timedelta(days=days)
+        
+        # 获取用户发布的帖子
+        posts_sql = """
+        SELECT p.id, p.title, p.created_at, p.updated_at, p.deleted_at,
+               'post' as activity_type
+        FROM posts p
+        WHERE p.user_id = %s
+          AND p.created_at >= %s
+          AND p.deleted_at IS NULL
+        """
+        posts = await db.fetchall(posts_sql, (user_id, since_time))
+        
+        # 获取用户的评论
+        comments_sql = """
+        SELECT c.id, c.content, c.created_at, c.updated_at, c.deleted_at, c.post_id,
+               p.title as post_title,
+               'comment' as activity_type
+        FROM comments c
+        JOIN posts p ON c.post_id = p.id
+        WHERE c.user_id = %s
+          AND c.created_at >= %s
+          AND c.deleted_at IS NULL
+          AND p.deleted_at IS NULL
+        """
+        comments = await db.fetchall(comments_sql, (user_id, since_time))
+        
+        # 获取用户的收藏
+        favorites_sql = """
+        SELECT f.post_id, f.created_at,
+               p.title,
+               'favorite' as activity_type
+        FROM favorites f
+        JOIN posts p ON f.post_id = p.id
+        WHERE f.user_id = %s
+          AND f.created_at >= %s
+          AND p.deleted_at IS NULL
+        """
+        favorites = await db.fetchall(favorites_sql, (user_id, since_time))
+        
+        # 获取用户的点赞
+        likes_sql = """
+        SELECT l.id, l.created_at,
+               CASE
+                   WHEN l.post_id IS NOT NULL THEN 'post'
+                   WHEN l.comment_id IS NOT NULL THEN 'comment'
+               END as target_type,
+               l.post_id, l.comment_id,
+               COALESCE(p.title, '') as post_title,
+               COALESCE(c.content, '') as comment_content,
+               COALESCE(c.post_id, p.id) as related_post_id,
+               'like' as activity_type
+        FROM likes l
+        LEFT JOIN posts p ON l.post_id = p.id
+        LEFT JOIN comments c ON l.comment_id = c.id
+        WHERE l.user_id = %s
+          AND l.created_at >= %s
+        """
+        likes = await db.fetchall(likes_sql, (user_id, since_time))
+        
+        # 整合所有活动
+        all_activities = []
+        
+        # 处理帖子活动
+        for post in posts:
+            activity = {
+                "type": "post",
+                "action": "created",
+                "content": post.get("title", "无标题"),
+                "time": post["created_at"],
+                "target_id": post["id"],
+                "target_type": "post"
+            }
+            all_activities.append(activity)
+            
+            # 如果帖子有更新，也添加更新活动
+            if post.get("updated_at") and post["updated_at"] > post["created_at"]:
+                update_activity = {
+                    "type": "post",
+                    "action": "updated",
+                    "content": post.get("title", "无标题"),
+                    "time": post["updated_at"],
+                    "target_id": post["id"],
+                    "target_type": "post"
+                }
+                all_activities.append(update_activity)
+            
+            # 如果帖子已删除，添加删除活动
+            if post.get("deleted_at"):
+                delete_activity = {
+                    "type": "post",
+                    "action": "deleted",
+                    "content": post.get("title", "无标题"),
+                    "time": post["deleted_at"],
+                    "target_id": post["id"],
+                    "target_type": "post"
+                }
+                all_activities.append(delete_activity)
+        
+        # 处理评论活动
+        for comment in comments:
+            activity = {
+                "type": "comment",
+                "action": "created",
+                "content": comment.get("content", ""),
+                "time": comment["created_at"],
+                "target_id": comment["id"],
+                "target_type": "comment",
+                "related_post_id": comment["post_id"],
+                "related_post_title": comment.get("post_title", "无标题")
+            }
+            all_activities.append(activity)
+            
+            # 如果评论有更新，也添加更新活动
+            if comment.get("updated_at") and comment["updated_at"] > comment["created_at"]:
+                update_activity = {
+                    "type": "comment",
+                    "action": "updated",
+                    "content": comment.get("content", ""),
+                    "time": comment["updated_at"],
+                    "target_id": comment["id"],
+                    "target_type": "comment",
+                    "related_post_id": comment["post_id"],
+                    "related_post_title": comment.get("post_title", "无标题")
+                }
+                all_activities.append(update_activity)
+            
+            # 如果评论已删除，添加删除活动
+            if comment.get("deleted_at"):
+                delete_activity = {
+                    "type": "comment",
+                    "action": "deleted",
+                    "content": comment.get("content", ""),
+                    "time": comment["deleted_at"],
+                    "target_id": comment["id"],
+                    "target_type": "comment",
+                    "related_post_id": comment["post_id"],
+                    "related_post_title": comment.get("post_title", "无标题")
+                }
+                all_activities.append(delete_activity)
+        
+        # 处理收藏活动
+        for favorite in favorites:
+            activity = {
+                "type": "favorite",
+                "action": "created",
+                "content": favorite.get("title", "无标题"),
+                "time": favorite["created_at"],
+                "target_id": favorite["post_id"],
+                "target_type": "post"
+            }
+            all_activities.append(activity)
+        
+        # 处理点赞活动
+        for like in likes:
+            if like.get("target_type") == "post":
+                activity = {
+                    "type": "like",
+                    "action": "created",
+                    "content": like.get("post_title", "无标题"),
+                    "time": like["created_at"],
+                    "target_id": like["post_id"],
+                    "target_type": "post",
+                    "related_post_id": like.get("related_post_id")
+                }
+            else:
+                activity = {
+                    "type": "like",
+                    "action": "created",
+                    "content": like.get("comment_content", ""),
+                    "time": like["created_at"],
+                    "target_id": like["comment_id"],
+                    "target_type": "comment",
+                    "related_post_id": like.get("related_post_id")
+                }
+            all_activities.append(activity)
+        
+        # 按时间排序
+        all_activities.sort(key=lambda x: x["time"], reverse=True)
+        
+        # 格式化时间
+        from utils.time import format_time_diff
+        for activity in all_activities:
+            activity["time_str"] = format_time_diff(activity["time"])
+        
+        # 计算分页偏移量
+        start = (page - 1) * page_size
+        end = start + page_size
+        
+        # 分页
+        paginated_activities = all_activities[start:end]
+        
+        return {
+            "activities": paginated_activities,
+            "total": len(all_activities),
+            "page": page,
+            "page_size": page_size,
+            "pages": (len(all_activities) + page_size - 1) // page_size
+        }
+
     # 获取用户收藏的帖子、关注的用户、发布的帖子、用户的评论
     @staticmethod
-    async def get_user_profile_data(username: str) -> Dict[str, Any]:
+    async def get_user_profile_data(username: str, page: int = 1, page_size: int = 3) -> Dict[str, Any]:
         user = await UserService.get_user_profile(username)
         # 收藏的帖子
         favorites = await UserService.get_user_favorites(username)
@@ -295,27 +503,9 @@ class UserService(ServiceBase):
         my_posts = await UserService.get_user_posts(username)
         # 用户的评论
         my_comments = await UserService.get_user_comments(username)
-
-
-        # 添加模拟活动数据
-        activities = [
-            {
-                "content": "发布了文章《Python学习笔记》",
-                "time": "2小时前"
-            },
-            {
-                "content": "评论了文章《Tornado框架详解》",
-                "time": "5小时前"
-            },
-            {
-                "content": "收藏了文章《异步编程指南》",
-                "time": "1天前"
-            },
-            {
-                "content": "获得了'积极参与者'成就",
-                "time": "3天前"
-            }
-        ]
+        
+        # 获取用户最近活动
+        activities_result = await UserService.get_user_recent_activities(user["id"], page=page, page_size=page_size)
 
         return {
             "user": user,
@@ -323,7 +513,7 @@ class UserService(ServiceBase):
             "following": following,
             "my_posts": my_posts,
             "my_comments": my_comments,
-            "activities": activities,
+            "activities": activities_result,
         }
 
     # 获取用户完整个人资料（包含等级、积分）

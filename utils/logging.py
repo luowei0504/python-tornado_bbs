@@ -14,12 +14,12 @@ def configure_logging():
     # 配置根日志为WARNING级别，避免过多日志输出
     logging.basicConfig(
         level=logging.WARNING,
-        format='%(asctime)s - %(name)s - %(levelname)s - %(message)s',
+        format='%(asctime)s - %(name)s - %(levelname)s - [%(module)s:%(lineno)d] - %(message)s',
         datefmt='%Y-%m-%d %H:%M:%S'
     )
 
-    # 创建简化的日志格式
-    SIMPLE_FORMAT = '%(asctime)s - %(levelname)s - %(message)s'
+    # 创建企业级日志格式
+    ENTERPRISE_FORMAT = '%(asctime)s - %(name)s - %(levelname)s - [%(module)s:%(lineno)d] - %(message)s'
 
     # 配置三个独立的日志器
     # 1. 服务器日志器
@@ -29,7 +29,7 @@ def configure_logging():
 
     # 2. 数据库日志器
     db_logger = logging.getLogger('database')
-    db_logger.setLevel(logging.INFO)
+    db_logger.setLevel(logging.WARNING)
     db_logger.propagate = False
 
     # 3. 用户操作日志器
@@ -45,7 +45,7 @@ def configure_logging():
         backupCount=5,
         encoding='utf-8'
     )
-    server_handler.setFormatter(logging.Formatter(SIMPLE_FORMAT, datefmt='%Y-%m-%d %H:%M:%S'))
+    server_handler.setFormatter(logging.Formatter(ENTERPRISE_FORMAT, datefmt='%Y-%m-%d %H:%M:%S'))
     server_logger.addHandler(server_handler)
 
     # 数据库日志处理器
@@ -55,7 +55,7 @@ def configure_logging():
         backupCount=5,
         encoding='utf-8'
     )
-    db_handler.setFormatter(logging.Formatter(SIMPLE_FORMAT, datefmt='%Y-%m-%d %H:%M:%S'))
+    db_handler.setFormatter(logging.Formatter(ENTERPRISE_FORMAT, datefmt='%Y-%m-%d %H:%M:%S'))
     db_logger.addHandler(db_handler)
 
     # 用户操作日志处理器
@@ -65,13 +65,13 @@ def configure_logging():
         backupCount=5,
         encoding='utf-8'
     )
-    user_handler.setFormatter(logging.Formatter(SIMPLE_FORMAT, datefmt='%Y-%m-%d %H:%M:%S'))
+    user_handler.setFormatter(logging.Formatter(ENTERPRISE_FORMAT, datefmt='%Y-%m-%d %H:%M:%S'))
     user_logger.addHandler(user_handler)
 
     # 配置控制台日志（可选，用于开发调试）
     console_handler = logging.StreamHandler()
     console_handler.setLevel(logging.INFO)
-    console_handler.setFormatter(logging.Formatter(SIMPLE_FORMAT, datefmt='%Y-%m-%d %H:%M:%S'))
+    console_handler.setFormatter(logging.Formatter(ENTERPRISE_FORMAT, datefmt='%Y-%m-%d %H:%M:%S'))
 
     # 将控制台处理器添加到所有日志器
     server_logger.addHandler(console_handler)

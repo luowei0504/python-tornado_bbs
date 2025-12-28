@@ -66,13 +66,7 @@ async def initialize_app(no_init_db: bool = False, apply_migration: bool = False
         
         # 创建应用
         app = make_app()
-        app.listen(8000, "localhost")
-        
-        # 初始化并启动定时任务调度器-redis获取数据库mysql
-        if await scheduler.init():
-            setup_default_tasks()
-            # 在后台运行定时任务
-            await asyncio.create_task(scheduler.run())
+        app.listen(8889, "localhost")
         
         # 打印所有命名路由
         print("=== 应用路由列表 ===")
@@ -84,9 +78,9 @@ async def initialize_app(no_init_db: bool = False, apply_migration: bool = False
                 print(f"路径={handler[0]}, 处理器={handler[1]}")
             else:
                 print(f"其他类型: {handler}")
-        print(f"服务器运行在: http://localhost:8000")
-
-        app_logger.info(f"服务器运行在: http://localhost:8000")
+        # 修正服务器地址输出
+        print(f"服务器运行在: http://localhost:8889")
+        app_logger.info(f"服务器运行在: http://localhost:8889")
 
         # 保持事件循环运行
         try:

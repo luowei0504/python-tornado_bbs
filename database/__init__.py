@@ -128,14 +128,6 @@ class Database:
                 await cursor.execute(sql, args or ())
                 return cursor.lastrowid
 
-    # 执行SQL语句（增删改）
-    async def execute(self, sql: str, args: tuple = None) -> int:
-        async with self.pool.acquire() as conn:
-            async with conn.cursor() as cursor:
-                await cursor.execute(sql, args or ())
-                await conn.commit()
-                return cursor.rowcount
-
     # 上下文管理器获取连接
     @contextlib.asynccontextmanager
     async def acquire(self):
@@ -147,37 +139,72 @@ class Database:
 
     # 查询单条记录
     async def fetchone(self, sql: str, args: tuple = None, conn=None) -> Optional[Dict]:
-        if conn:
-            async with conn.cursor(aiomysql.DictCursor) as cursor:
-                await cursor.execute(sql, args or ())
-                return await cursor.fetchone()
-        async with self.pool.acquire() as conn:
-            async with conn.cursor(aiomysql.DictCursor) as cursor:
-                await cursor.execute(sql, args or ())
-                return await cursor.fetchone()
+        import time
+        start_time = time.time()
+        try:
+            if conn:
+                async with conn.cursor(aiomysql.DictCursor) as cursor:
+                    await cursor.execute(sql, args or ())
+                    result = await cursor.fetchone()
+            else:
+                async with self.pool.acquire() as conn:
+                    async with conn.cursor(aiomysql.DictCursor) as cursor:
+                        await cursor.execute(sql, args or ())
+                        result = await cursor.fetchone()
+            execution_time = time.time() - start_time
+            logger.info(f"数据库查询 (单条): {sql[:100]}..., 参数: {args}, 耗时: {execution_time:.3f}秒, 结果: {'找到' if result else '未找到'}")
+            return result
+        except Exception as e:
+            execution_time = time.time() - start_time
+            logger.error(f"数据库查询 (单条) 失败: {sql[:100]}..., 参数: {args}, 耗时: {execution_time:.3f}秒, 错误: {e}")
+            raise
+    
     #查询多条记录
     async def fetchall(self, sql: str, args: tuple = None, conn=None) -> List[Dict]:
-        if conn:
-            async with conn.cursor(aiomysql.DictCursor) as cursor:
-                await cursor.execute(sql, args or ())
-                return await cursor.fetchall()
-        async with self.pool.acquire() as conn:
-            async with conn.cursor(aiomysql.DictCursor) as cursor:
-                await cursor.execute(sql, args or ())
-                return await cursor.fetchall()
+        import time
+        start_time = time.time()
+        try:
+            if conn:
+                async with conn.cursor(aiomysql.DictCursor) as cursor:
+                    await cursor.execute(sql, args or ())
+                    result = await cursor.fetchall()
+            else:
+                async with self.pool.acquire() as conn:
+                    async with conn.cursor(aiomysql.DictCursor) as cursor:
+                        await cursor.execute(sql, args or ())
+                        result = await cursor.fetchall()
+            execution_time = time.time() - start_time
+            logger.info(f"数据库查询 (多条): {sql[:100]}..., 参数: {args}, 耗时: {execution_time:.3f}秒, 结果数: {len(result)}")
+            return result
+        except Exception as e:
+            execution_time = time.time() - start_time
+            logger.error(f"数据库查询 (多条) 失败: {sql[:100]}..., 参数: {args}, 耗时: {execution_time:.3f}秒, 错误: {e}")
+            raise
+    
     # 执行SQL语句（增删改）
     async def execute(self, sql: str, args: tuple = None, conn=None) -> int:
-        if conn:
-            async with conn.cursor() as cursor:
-                await cursor.execute(sql, args or ())
-                if conn.autocommit:
-                    await conn.commit()
-                return cursor.rowcount
-        async with self.pool.acquire() as conn:
-            async with conn.cursor() as cursor:
-                await cursor.execute(sql, args or ())
-                await conn.commit()
-                return cursor.rowcount
+        import time
+        start_time = time.time()
+        try:
+            if conn:
+                async with conn.cursor() as cursor:
+                    await cursor.execute(sql, args or ())
+                    if conn.autocommit:
+                        await conn.commit()
+                    rowcount = cursor.rowcount
+            else:
+                async with self.pool.acquire() as conn:
+                    async with conn.cursor() as cursor:
+                        await cursor.execute(sql, args or ())
+                        await conn.commit()
+                        rowcount = cursor.rowcount
+            execution_time = time.time() - start_time
+            logger.info(f"数据库执行 (增删改): {sql[:100]}..., 参数: {args}, 耗时: {execution_time:.3f}秒, 影响行数: {rowcount}")
+            return rowcount
+        except Exception as e:
+            execution_time = time.time() - start_time
+            logger.error(f"数据库执行 (增删改) 失败: {sql[:100]}..., 参数: {args}, 耗时: {execution_time:.3f}秒, 错误: {e}")
+            raise
 
 # 创建全局数据库实例
 db = Database()
@@ -192,7 +219,7 @@ async def init_database():
     # 创建表（如果不存在）
     await db.create.create_all_tables()
     #重置表
-    #await DatabaseUpdate(db).reset_all_tables()
+    await DatabaseUpdate(db).reset_all_tables()
     # 初始化默认数据+测试用户
     await DatabaseCreate(db).init_default_data()
 

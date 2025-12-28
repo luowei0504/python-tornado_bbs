@@ -1,6 +1,27 @@
 import tornado
+from utils.logging import get_server_logger
+
+# 获取服务器日志器
+server_logger = get_server_logger()
 
 class BaseHandler(tornado.web.RequestHandler):
+    def initialize(self):
+        # 初始化时记录连接信息
+        server_logger.info(f"新连接：客户端IP {self.request.remote_ip}, 用户代理 {self.request.headers.get('User-Agent', '未知')}")
+        
+    def prepare(self):
+        # 处理请求前记录请求信息
+        self.request_start_time = tornado.ioloop.IOLoop.current().time()
+        server_logger.info(f"请求开始：{self.request.method} {self.request.uri}, 客户端IP {self.request.remote_ip}")
+        
+    def on_finish(self):
+        # 请求处理完成后记录响应信息
+        request_time = tornado.ioloop.IOLoop.current().time() - self.request_start_time
+        server_logger.info(f"请求结束：{self.request.method} {self.request.uri}, 状态码 {self.get_status()}, 处理时间 {request_time:.3f}秒")
+        
+    def on_connection_close(self):
+        # 连接关闭时记录
+        server_logger.info(f"连接断开：客户端IP {self.request.remote_ip}")
     #handler 中获取当前用户ID（整数类型转换为字符串类型）
     def get_current_user(self):
         user_id = self.get_secure_cookie("user_id")

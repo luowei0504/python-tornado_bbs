@@ -296,7 +296,7 @@ body {
     margin: 0 auto;
     padding: 0 24px;
     display: grid;
-    grid-template-columns: 3fr 1fr;
+    grid-template-columns: 2fr 2fr;
     gap: 24px;
 }
 
@@ -346,6 +346,8 @@ body {
 
 .card-body {
     padding: 24px;
+    min-width: 0;
+    overflow-x: auto;
 }
 
 /* 按钮样式 */
@@ -743,6 +745,63 @@ body {
     margin-left: 8px;
     display: block;
     margin-top: 4px;
+}
+
+/* 分页样式 */
+.sidebar-card .pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    margin-top: 20px;
+    padding: 6px;
+    background-color: var(--bg-primary);
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-color);
+    flex-wrap: nowrap;
+    width: 100%;
+    box-sizing: border-box;
+    overflow-x: auto;
+}
+
+.sidebar-card .pagination-link {
+    display: inline-block;
+    padding: 4px 8px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--primary-color);
+    text-decoration: none;
+    border-radius: var(--radius-sm);
+    transition: all var(--transition-fast);
+    border: 1px solid transparent;
+    min-width: 30px;
+    text-align: center;
+}
+
+.sidebar-card .pagination-link:hover:not(.disabled) {
+    background-color: var(--primary-light);
+    border-color: var(--primary-color);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-sm);
+}
+
+.sidebar-card .pagination-link.current {
+    background-color: var(--primary-color);
+    color: var(--bg-white);
+    border-color: var(--primary-color);
+    cursor: default;
+}
+
+.sidebar-card .pagination-link.disabled {
+    color: var(--text-muted);
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+.sidebar-card .pagination-ellipsis {
+    font-size: 14px;
+    color: var(--text-muted);
+    padding: 0 4px;
 }
 
 /* 关注列表样式 */
@@ -1541,10 +1600,18 @@ body {
 
 .pagination {
     display: flex;
-    flex-direction: column;
+    flex-direction: row;
     align-items: center;
-    gap: 12px;
+    justify-content: center;
+    gap: 6px;
     width: 100%;
+    margin-top: 20px;
+    padding: 8px;
+    background-color: var(--bg-primary);
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-color);
+    flex-wrap: nowrap;
+    box-sizing: border-box;
 }
 
 .pagination-list {

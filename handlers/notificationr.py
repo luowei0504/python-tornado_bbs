@@ -32,10 +32,12 @@ class NotificationHandler(BaseHandler):
         self.set_header("Content-Type", "application/json")
         # 长轮询的等待时间（秒）
         timeout = 30
+        # 轮询间隔（秒）
+        poll_interval = 5
         # 开始长轮询
         try:
             # 等待新通知
-            for i in range(timeout):
+            for i in range(0, timeout, poll_interval):
                 # 获取最新通知
                 notifications = await NotificationService.get_latest_notifications(user_id, last_check_time)
                 
@@ -43,8 +45,8 @@ class NotificationHandler(BaseHandler):
                     # 有新通知，立即返回
                     self.write(json.dumps({"notifications": notifications, "last_check_time": datetime.now().strftime("%Y-%m-%d %H:%M:%S")}))
                     return
-                # 没有新通知，等待1秒后再次检查
-                await tornado.gen.sleep(1)
+                # 没有新通知，等待指定间隔后再次检查
+                await tornado.gen.sleep(poll_interval)
             # 超时，返回空列表
             self.write(json.dumps({"notifications": [], "last_check_time": datetime.now().strftime("%Y-%m-%d %H:%M:%S")}))
         except Exception as e:

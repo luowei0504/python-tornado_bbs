@@ -14,9 +14,18 @@ class UserHandler(BaseHandler):
             return
         username = user_info['username']
         
+        # 获取分页参数
+        page = self.get_argument('page', 1)
+        try:
+            page = int(page)
+            if page < 1:
+                page = 1
+        except ValueError:
+            page = 1
+        
         # 调用服务层获取用户资料数据
         from services.user_service import UserService
-        profile_data = await UserService.get_user_profile_data(username)
+        profile_data = await UserService.get_user_profile_data(username, page=page)
 
         self.render("user/user.html",
                     user=profile_data['user'],
@@ -36,9 +45,18 @@ class UserCommentsHandler(BaseHandler):
         
         username = user_info['username']
         
+        # 获取分页参数
+        page = self.get_argument('page', 1)
+        try:
+            page = int(page)
+            if page < 1:
+                page = 1
+        except ValueError:
+            page = 1
+        
         # 调用服务层获取用户资料数据
         from services.user_service import UserService
-        profile_data = await UserService.get_user_profile_data(username)
+        profile_data = await UserService.get_user_profile_data(username, page=page)
 
         self.render("user/user_comments.html",
                     user=profile_data['user'],
@@ -59,9 +77,18 @@ class UserFavoritesHandler(BaseHandler):
         
         username = user_info['username']
         
+        # 获取分页参数
+        page = self.get_argument('page', 1)
+        try:
+            page = int(page)
+            if page < 1:
+                page = 1
+        except ValueError:
+            page = 1
+        
         # 调用服务层获取用户资料数据
         from services.user_service import UserService
-        profile_data = await UserService.get_user_profile_data(username)
+        profile_data = await UserService.get_user_profile_data(username, page=page)
 
         self.render("user/user_favorites.html",
                     user=profile_data['user'],
@@ -82,9 +109,18 @@ class UserFollowingHandler(BaseHandler):
         
         username = user_info['username']
         
+        # 获取分页参数
+        page = self.get_argument('page', 1)
+        try:
+            page = int(page)
+            if page < 1:
+                page = 1
+        except ValueError:
+            page = 1
+        
         # 调用服务层获取用户资料数据
         from services.user_service import UserService
-        profile_data = await UserService.get_user_profile_data(username)
+        profile_data = await UserService.get_user_profile_data(username, page=page)
 
         self.render("user/user_following.html",
                     user=profile_data['user'],
@@ -123,7 +159,7 @@ class UserFollowersHandler(BaseHandler):
         username = user_info['username']
         
         # 调用服务层获取用户资料数据
-        profile_data = await UserService.get_user_profile_data(username)
+        profile_data = await UserService.get_user_profile_data(username, page=page)
         
         # 获取粉丝列表（带分页）
         from database import db
