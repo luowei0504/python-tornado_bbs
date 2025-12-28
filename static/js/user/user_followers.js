@@ -25,12 +25,12 @@ document.addEventListener('DOMContentLoaded', function() {
                     button.classList.remove('btn-primary', 'follow-btn');
                     button.classList.add('btn-secondary', 'following-btn');
                     button.dataset.action = 'unfollow';
-                    button.textContent = '已回关';
+                    button.textContent = '已关注';
                 } else {
                     button.classList.remove('btn-secondary', 'following-btn');
                     button.classList.add('btn-primary', 'follow-btn');
                     button.dataset.action = 'follow';
-                    button.textContent = '关注';
+                    button.textContent = '回关';
                 }
                 
                 // 显示成功提示

@@ -1,58 +1,17 @@
 import tornado.ioloop
 import tornado.web
 import asyncio
-import os
 from urls import URLPatterns
 from config import APP_Config
-from database import init_database, close_database, test_database, db
-# 导入定时任务调度器
+from database import init_database,test_database,db
 from database.schedule import scheduler, setup_default_tasks
+from utils.logging import configure_logging, get_server_logger
+
 # 配置日志系统
-import logging.handlers
+configure_logging()
 
-# 创建logs目录
-if not os.path.exists('logs'):
-    os.makedirs('logs')
-
-# 配置根日志
-logging.basicConfig(
-    level=logging.INFO,
-    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s',
-    datefmt='%Y-%m-%d %H:%M:%S'
-)
-
-# 配置滚动文件日志处理器
-file_handler = logging.handlers.RotatingFileHandler(
-    'logs/app.log',
-    maxBytes=10*1024*1024,  # 10MB
-    backupCount=5,
-    encoding='utf-8'
-)
-file_handler.setLevel(logging.INFO)
-file_handler.setFormatter(logging.Formatter(
-    '%(asctime)s - %(name)-30s - %(levelname)-8s - %(message)s',
-    datefmt='%Y-%m-%d %H:%M:%S'
-))
-
-# 为关键模块配置独立日志
-app_logger = logging.getLogger('tornado_bbs.app')
-db_logger = logging.getLogger('tornado_bbs.database')
-web_logger = logging.getLogger('tornado_bbs.web')
-
-# 配置数据库模块的日志级别
-db_logger.setLevel(logging.INFO)
-
-# 将文件处理器添加到根日志
-logging.getLogger('').addHandler(file_handler)
-
-# 配置控制台日志格式
-console_handler = logging.StreamHandler()
-console_handler.setLevel(logging.INFO)
-console_handler.setFormatter(logging.Formatter(
-    '%(asctime)s - %(name)-20s - %(levelname)-8s - %(message)s',
-    datefmt='%Y-%m-%d %H:%M:%S'
-))
-logging.getLogger('').addHandler(console_handler)
+# 获取服务器日志器
+app_logger = get_server_logger()
 
 
 # 应用工厂函数(定义路由、设置、数据库连接池等)
@@ -107,13 +66,13 @@ async def initialize_app(no_init_db: bool = False, apply_migration: bool = False
         
         # 创建应用
         app = make_app()
-        app.listen(8888, "localhost")
+        app.listen(8000, "localhost")
         
         # 初始化并启动定时任务调度器-redis获取数据库mysql
         if await scheduler.init():
             setup_default_tasks()
             # 在后台运行定时任务
-            asyncio.create_task(scheduler.run())
+            await asyncio.create_task(scheduler.run())
         
         # 打印所有命名路由
         print("=== 应用路由列表 ===")
@@ -125,9 +84,9 @@ async def initialize_app(no_init_db: bool = False, apply_migration: bool = False
                 print(f"路径={handler[0]}, 处理器={handler[1]}")
             else:
                 print(f"其他类型: {handler}")
-        print(f"服务器运行在: http://localhost:8888")
+        print(f"服务器运行在: http://localhost:8000")
 
-        app_logger.info(f"服务器运行在: http://localhost:8888")
+        app_logger.info(f"服务器运行在: http://localhost:8000")
 
         # 保持事件循环运行
         try:
@@ -145,8 +104,6 @@ async def initialize_app(no_init_db: bool = False, apply_migration: bool = False
     except Exception as e:
         app_logger.error(f"应用初始化失败: {e}")
         raise
-
-
 
 if __name__ == "__main__":
     asyncio.run(initialize_app(no_init_db=True, apply_migration=False,

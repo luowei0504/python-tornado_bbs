@@ -8,12 +8,10 @@ class UserHandler(BaseHandler):
     @authenticated
     async def get(self):
         # 使用BaseHandler提供的通用方法获取用户ID和用户信息
-        # /c:/data/Tornado_bbs/handlers/user.py#L7-23
         user_info = await self.get_current_user_info()
         if not user_info:
             self.redirect('/login')
             return
-        
         username = user_info['username']
         
         # 调用服务层获取用户资料数据
@@ -29,10 +27,8 @@ class UserHandler(BaseHandler):
 
 # 个人中心 - 评论页面
 class UserCommentsHandler(BaseHandler):
-    @authenticated
     async def get(self):
         # 使用BaseHandler提供的通用方法获取用户ID和用户信息
-        # /c:/data/Tornado_bbs/handlers/user.py#L31-47
         user_info = await self.get_current_user_info()
         if not user_info:
             self.redirect('/login')
@@ -56,7 +52,6 @@ class UserFavoritesHandler(BaseHandler):
     @authenticated
     async def get(self):
         # 使用BaseHandler提供的通用方法获取用户ID和用户信息
-        # /c:/data/Tornado_bbs/handlers/user.py#L55-71
         user_info = await self.get_current_user_info()
         if not user_info:
             self.redirect('/login')
@@ -80,7 +75,6 @@ class UserFollowingHandler(BaseHandler):
     @authenticated
     async def get(self):
         # 使用BaseHandler提供的通用方法获取用户ID和用户信息
-        # /c:/data/Tornado_bbs/handlers/user.py#L79-95
         user_info = await self.get_current_user_info()
         if not user_info:
             self.redirect('/login')
@@ -103,7 +97,6 @@ class UserFollowersHandler(BaseHandler):
     @authenticated
     async def get(self):
         # 使用BaseHandler提供的通用方法获取用户ID
-        # /c:/data/Tornado_bbs/handlers/user.py#L102-126
         current_user_id = self.get_current_user_id()
         if not current_user_id:
             self.redirect('/login')
@@ -170,7 +163,6 @@ class UserFollowersHandler(BaseHandler):
 class AccountDeleteHandler(BaseHandler):
     async def get(self):
         # 使用BaseHandler提供的通用方法获取用户ID
-        # /c:/data/Tornado_bbs/handlers/user.py#L188-213
         user_id = self.get_current_user_id()
         if not user_id:
             self.redirect("/login")
@@ -194,7 +186,6 @@ class UserProfileHandler(BaseHandler):
     async def get(self):
         from services.user_service import UserService
         # 使用BaseHandler提供的通用方法获取用户ID和用户信息
-        # /c:/data/Tornado_bbs/handlers/user.py#L191-206
         user_info = await self.get_current_user_info()
         if not user_info:
             self.redirect('/login')
@@ -217,7 +208,6 @@ class UserProfileHandler(BaseHandler):
         import uuid
         
         # 使用BaseHandler提供的通用方法获取用户ID
-        # /c:/data/Tornado_bbs/handlers/user.py#L242-251
         user_id = self.get_current_user_id()
         if not user_id:
             self.redirect('/login')
@@ -353,7 +343,6 @@ class CommentEditHandler(BaseHandler):
     @authenticated
     async def get(self, comment_id):
         # 使用BaseHandler提供的通用方法获取用户ID
-        # /c:/data/Tornado_bbs/handlers/user.py#L367-380
         user_id = self.get_current_user_id()
         if not user_id:
             self.redirect('/login')
@@ -387,7 +376,6 @@ class CommentEditHandler(BaseHandler):
     @authenticated
     async def post(self, comment_id):
         # 使用BaseHandler提供的通用方法获取用户ID
-        # /c:/data/Tornado_bbs/handlers/user.py#L402-412
         user_id = self.get_current_user_id()
         if not user_id:
             self.redirect('/login')
@@ -440,7 +428,6 @@ class CommentDeleteHandler(BaseHandler):
     @authenticated
     async def get(self, comment_id):
         # 使用BaseHandler提供的通用方法获取用户ID
-        # /c:/data/Tornado_bbs/handlers/user.py#L453-465
         user_id = self.get_current_user_id()
         if not user_id:
             self.redirect('/login')
@@ -462,10 +449,8 @@ class CommentDeleteHandler(BaseHandler):
 
 # 关注/取消关注处理器
 class FollowHandler(BaseHandler):
-    @authenticated
     async def post(self):
         # 使用BaseHandler提供的通用方法获取用户ID
-        # /c:/data/Tornado_bbs/handlers/user.py#L477-484
         user_id = self.get_current_user_id()
         if not user_id:
             self.set_status(401)
@@ -533,13 +518,13 @@ class FollowHandler(BaseHandler):
             self.set_status(400)
             self.write({"success": False, "message": "无效的操作类型"})
     
-    @authenticated
     async def get(self):
-        # 检查用户是否登录
-        user_id = self.current_user
-        if isinstance(user_id, bytes):
-            user_id = user_id.decode()
-        user_id = int(user_id)
+        # 使用BaseHandler提供的通用方法获取用户ID
+        user_id = self.get_current_user_id()
+        if not user_id:
+            self.set_status(401)
+            self.write({"success": False, "message": "用户未登录"})
+            return
         
         # 获取目标用户ID
         target_user_id = self.get_argument('target_user_id', '')

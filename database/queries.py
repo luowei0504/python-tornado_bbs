@@ -1004,7 +1004,12 @@ class NotificationQuery:
     # 获取用户的最新通知（用于长轮询）
     async def get_latest_notifications(self, user_id: int, last_check_time: datetime) -> List[Dict]:
         sql = """
-        SELECT n.*, u.username as sender_name, u.avatar as sender_avatar
+        SELECT n.*, u.username as sender_name, u.avatar as sender_avatar, 
+               CASE 
+                   WHEN n.related_type = 'comment' THEN 
+                       (SELECT post_id FROM comments WHERE id = n.related_id) 
+                   ELSE NULL 
+               END as post_id
         FROM notifications n
         JOIN users u ON n.sender_id = u.id
         WHERE n.user_id = %s AND n.created_at > %s

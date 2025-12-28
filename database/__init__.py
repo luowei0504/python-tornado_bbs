@@ -1,5 +1,4 @@
 import aiomysql
-import logging
 import contextlib
 import asyncio
 from typing import Dict, List, Optional, Tuple
@@ -13,8 +12,9 @@ from .migration import DatabaseMigration, migrate_database, rollback_database, s
 from .maintenance import DatabaseMaintenance
 from .cache import cache_manager
 from database.test.data_generator import TestDataGenerator
+from utils.logging import get_database_logger
 # 创建日志记录器
-logger = logging.getLogger('tornado_bbs.database.core')
+logger = get_database_logger()
 
 # 数据库连接管理器-只包含核心功能：连接、关闭、事务管理、SQL执行
 class Database:

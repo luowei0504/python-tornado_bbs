@@ -2,6 +2,10 @@ import re
 from typing import Dict, Any, Optional
 from database import db
 from utils.password import hash_password, verify_password
+from utils.logging import get_user_logger
+
+# 获取用户操作日志器
+user_logger = get_user_logger()
 
 # 自定义认证异常类，替代multiprocessing的AuthenticationError
 class AuthenticationError(Exception):
@@ -15,18 +19,23 @@ class AuthService:
         user = await db.fetchone("SELECT * FROM users WHERE username = %s", (username,))
         # 验证用户是否存在
         if not user:
+            user_logger.warning(f"用户登录失败：用户名 {username} 不存在")
             raise AuthenticationError("用户名不存在，请注册！")
         # 验证密码和用户状态-verify_password为哈希验证
         if not verify_password(password, user['password_hash']):
+            user_logger.warning(f"用户登录失败：用户名 {username} 密码错误")
             raise AuthenticationError("用户名或密码错误")
         
         # 检查用户是否已注销
         from database.models import UserStatus
         if user['status'] == UserStatus.DELETED.value:
+            user_logger.warning(f"用户登录失败：用户名 {username} 账号已注销")
             raise AuthenticationError("该账号已注销，无法登录")
 
         # 更新登录状态
         await self.update_login_stats(user['id'])
+        
+        user_logger.info(f"用户登录成功：用户名 {username}，用户ID {user['id']}")
 
         return user
     
@@ -117,6 +126,7 @@ class AuthService:
             if exists_errors:
                 errors.extend(exists_errors.values())
         if errors:
+            user_logger.warning(f"用户注册失败：用户名 {username}，错误信息：{', '.join(errors)}")
             return {'success': False, 'errors': errors}
         # 生成密码哈希
         password_hash = hash_password(password)
@@ -129,9 +139,14 @@ class AuthService:
             )
             # 直接返回包含用户名和user_id的字典，避免查询数据库
             new_user = {'id': user_id, 'username': username}
+            
+            user_logger.info(f"用户注册成功：用户名 {username}，邮箱 {email}，用户ID {user_id}")
+            
             return {'success': True, 'user': new_user}
         except Exception as e:
-            return {'success': False, 'errors': [f'注册失败: {str(e)}']}
+            error_msg = f'注册失败: {str(e)}'
+            user_logger.error(f"用户注册失败：用户名 {username}，邮箱 {email}，错误：{error_msg}")
+            return {'success': False, 'errors': [error_msg]}
 
 #创建实例
 auth_service = AuthService()

@@ -170,10 +170,15 @@ document.addEventListener('DOMContentLoaded', function() {
 
 // 通知系统逻辑
 let notificationContainer;
+let lastCheckTime = null;
+let displayedNotifications = new Set(); // 用于记录已显示的通知ID
 
 // 初始化通知系统
 function initNotificationSystem() {
     notificationContainer = document.getElementById('notification-container');
+    
+    // 从SessionStorage加载已显示的通知ID
+    loadDisplayedNotificationsFromStorage();
     
     // 只有当用户登录并且通知容器存在时才启动长轮询
     if (notificationContainer && isUserLoggedIn()) {
@@ -191,6 +196,12 @@ function isUserLoggedIn() {
 function startNotificationPolling() {
     if (!notificationContainer) return;
     
+    // 从SessionStorage加载上一次的检查时间，如果没有则设置为当前时间
+    lastCheckTime = sessionStorage.getItem('lastCheckTime');
+    if (!lastCheckTime) {
+        lastCheckTime = new Date().toISOString().slice(0, 19).replace('T', ' ');
+    }
+    
     // 立即执行一次轮询
     pollNotifications();
 }
@@ -198,7 +209,10 @@ function startNotificationPolling() {
 // 轮询获取通知
 async function pollNotifications() {
     try {
-        const response = await fetch('/api/notifications', {
+        // 构建请求URL，包含last_check_time参数
+        const url = `/api/notifications?last_check_time=${encodeURIComponent(lastCheckTime)}`;
+        
+        const response = await fetch(url, {
             method: 'GET',
             credentials: 'include',
             headers: {
@@ -208,24 +222,59 @@ async function pollNotifications() {
         
         if (response.ok) {
             const data = await response.json();
+            
+            // 更新最后检查时间并保存到SessionStorage
+            if (data.last_check_time) {
+                lastCheckTime = data.last_check_time;
+                sessionStorage.setItem('lastCheckTime', lastCheckTime);
+            }
+            
             if (data.notifications && data.notifications.length > 0) {
-                // 显示新通知
+                // 显示新通知，过滤已显示的通知
                 data.notifications.forEach(notification => {
-                    showNotification(notification.content);
+                    // 使用notification.id作为唯一标识，确保每个通知只显示一次
+                    if (notification.id && !displayedNotifications.has(notification.id)) {
+                        showNotification(notification);
+                        displayedNotifications.add(notification.id);
+                        // 保存到SessionStorage
+                        saveDisplayedNotificationsToStorage();
+                    }
                 });
             }
         }
     } catch (error) {
         console.error('获取通知失败:', error);
     } finally {
-        // 无论成功失败，都继续下一次轮询（延迟1秒避免过于频繁）
-        setTimeout(pollNotifications, 1000);
+        // 无论成功失败，都立即开始下一次轮询（因为服务器会进行长轮询）
+        pollNotifications();
+    }
+}
+
+// 从SessionStorage加载已显示的通知ID
+function loadDisplayedNotificationsFromStorage() {
+    try {
+        const stored = sessionStorage.getItem('displayedNotifications');
+        if (stored) {
+            const ids = JSON.parse(stored);
+            ids.forEach(id => displayedNotifications.add(id));
+        }
+    } catch (error) {
+        console.error('从SessionStorage加载已显示通知失败:', error);
+    }
+}
+
+// 保存已显示的通知ID到SessionStorage
+function saveDisplayedNotificationsToStorage() {
+    try {
+        sessionStorage.setItem('displayedNotifications', JSON.stringify([...displayedNotifications]));
+    } catch (error) {
+        console.error('保存已显示通知到SessionStorage失败:', error);
     }
 }
 
 // 显示通知
-function showNotification(content) {
-    if (!notificationContainer) return;
+function showNotification(notification) {
+    if (!notificationContainer || !notification.content) return;
     
     // 创建通知元素
     const notificationElement = document.createElement('div');
@@ -239,7 +288,7 @@ function showNotification(content) {
     // 创建通知内容
     const contentElement = document.createElement('div');
     contentElement.className = 'notification-content';
-    contentElement.textContent = content;
+    contentElement.textContent = notification.content;
     
     // 创建通知时间
     const timeElement = document.createElement('div');
@@ -261,10 +310,23 @@ function showNotification(content) {
     notificationElement.appendChild(timeElement);
     notificationElement.appendChild(closeButton);
     
-    // 添加点击事件（可选，点击通知可以跳转到相关页面）
+    // 添加点击事件，跳转到相关的评论位置
     notificationElement.addEventListener('click', function() {
-        // 可以在这里添加点击通知后的跳转逻辑
-        console.log('通知被点击');
+        if (notification.related_id && notification.related_type) {
+            // 构建跳转URL
+            let url;
+            if (notification.related_type === 'comment') {
+                // 对于评论类型的通知，需要先获取评论所属的帖子ID
+                // 这里我们假设可以直接构建URL，实际情况可能需要额外的API调用
+                url = `/post/${notification.post_id}#comment-${notification.related_id}`;
+            } else if (notification.related_type === 'post') {
+                url = `/post/${notification.related_id}`;
+            }
+            
+            if (url) {
+                window.location.href = url;
+            }
+        }
     });
     
     // 添加到容器

@@ -2,6 +2,10 @@ from services.auth_service import AuthenticationError
 from handlers.base import BaseHandler
 from services.auth_service import auth_service
 from utils.captcha import captcha_service
+from utils.logging import get_user_logger
+
+# 获取用户操作日志器
+user_logger = get_user_logger()
 
 # 登录处理器
 class LoginHandler(BaseHandler):
@@ -31,7 +35,6 @@ class LoginHandler(BaseHandler):
             success_username=success_username,
             user_id=None
         )
-
     async def post(self):
         # 处理登录请求
         username = self.get_argument('username')
@@ -89,7 +92,6 @@ class RegisterHandler(BaseHandler):
             error_messages=error_messages,
             captcha_image=captcha_base64
         )
-
     async def post(self):
         # 处理注册请求
         form_data = {
@@ -121,10 +123,8 @@ class RegisterHandler(BaseHandler):
         self.clear_cookie("captcha_text")
         # 注册成功后重定向到登录页，并传递成功信息
         self.redirect(self.reverse_url('login') + f'?success=1&success_username={result["user"]["username"]}')
-    
     async def _render_register_with_errors(self, form_data, error_messages):
         # 生成新验证码并渲染带有错误信息的注册页面
-        # /c:/data/Tornado_bbs/handlers/auth.py#L155-168
         captcha_text = captcha_service.generate_captcha_text()
         image_bytes, _ = captcha_service.generate_captcha_image(captcha_text)
         captcha_base64 = captcha_service.captcha_to_base64(image_bytes)
@@ -159,6 +159,14 @@ class CaptchaHandler(BaseHandler):
 # 退出登录
 class LogoutHandler(BaseHandler):
     def get(self):
+        # 获取当前登录用户ID
+        user_id = self.get_secure_cookie("user_id")
+        if user_id:
+            user_id = user_id.decode('utf-8')
+            user_logger.info(f"用户注销：用户ID {user_id}")
+        else:
+            user_logger.info(f"用户注销：未登录用户尝试注销")
+        
         # 清除用户登录状态cookie
         self.clear_cookie("user_id")
         # 重定向到登录页面或首页

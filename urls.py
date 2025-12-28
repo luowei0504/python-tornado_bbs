@@ -69,7 +69,7 @@ class URLPatterns:
         (r"/api/post/comment", PostCommentHandler),
         # 评论点赞
         (r"/api/comment/like", CommentLikeHandler),
-        # 删除评论 (API方式和页面方式)
+        # 删除评论
         (r"/api/comment/delete/(\d+)", PostCommentDeleteHandler),
         (r"/comment/delete/(\d+)", PostCommentDeleteHandler),
         # 关注/取消关注

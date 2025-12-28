@@ -1,24 +1,35 @@
 {% extends '../base.html' %}
 
-{% block title %}好记星{% end %}
+<!-- 页面标题块 - 设置浏览器标签页显示的标题 -->
+{% block title %}MC论坛{% end %}
 
+<!-- 额外CSS样式块 - 引入首页专用的CSS样式文件 -->
 {% block extra_css %}
 <link rel="stylesheet" href="{{ static_url('css/index.css') }}">
 {% end %}
 
+<!-- 主要内容块 - 定义页面的主体内容 -->
 {% block content %}
+
+<!-- 页面头部区域 - 显示欢迎信息和用户名 -->
 <div class="header">
     <h1>欢迎来到MC</h1>
+    <!-- 如果用户已登录，显示个性化欢迎信息 -->
     <p>探索你的MC{% if current_user_info %}, {{ escape(current_user_info['username']) }}{% end %}！</p>
 </div>
 
+
+<!-- 主要内容容器 - 包含侧边栏和文章列表 -->
 <div class="main-content container">
+    <!-- 侧边栏区域 - 包含热门标签和热门文章 -->
     <div class="sidebar">
-        <!-- 热门标签 -->
+        <!-- 热门标签组件 -->
         <div class="widget fade-in" style="animation-delay: 0.2s;">
             <h3>热门标签</h3>
+            <!-- 标签云容器 - 显示热门标签及其文章数量 -->
             <div class="tag-cloud">
                 {% if hot_tags %}
+                    <!-- 遍历热门标签列表 -->
                     {% for tag in hot_tags %}
                         <a href="/tags/{{ tag['id'] }}" class="tag-item">
                             {{ escape(tag['name']) }}
@@ -26,65 +37,86 @@
                         </a>
                     {% end %}
                 {% else %}
+                    <!-- 如果没有热门标签，显示提示信息 -->
                     <p>暂无标签</p>
                 {% end %}
             </div>
         </div>
 
-        <!-- 热门文章 -->
+        <!-- 热门文章组件 -->
         <div class="widget fade-in" style="animation-delay: 0.4s;">
             <h3>热门文章</h3>
+            <!-- 热门文章列表 -->
             <ul class="hot-posts-list">
                 {% if hot_posts %}
+                    <!-- 遍历热门文章列表，添加渐进动画效果 -->
                     {% for index, post in enumerate(hot_posts) %}
                         <li class="hot-post-item fade-in" style="animation-delay: {{ (index + 1) * 0.1 }}s;">
                             <a href="/post/{{ post['id'] }}" class="hot-post-title">
                                 {{ escape(post['title']) }}
                             </a>
+                            <!-- 显示文章浏览量和评论数 -->
                             <p class="hot-post-meta">
                                 浏览: {{ post['view_count'] }} | 评论: {{ post['comment_count'] }}
                             </p>
                         </li>
                     {% end %}
                 {% else %}
+                    <!-- 如果没有热门文章，显示提示信息 -->
                     <p>暂无热门文章</p>
                 {% end %}
             </ul>
         </div>
     </div>
+    
+    <!-- 主内容区域 - 显示文章列表和搜索功能 -->
     <div class="content">
+        <!-- 内容头部区域 - 包含标题、搜索框和发布文章按钮 -->
         <div class="content-header">
+                <!-- 根据当前状态显示不同的标题 -->
                 <h2>{% if search_keyword %}搜索结果: "{{ escape(search_keyword) }}"{% elif tag_info %}标签: "{{ escape(tag_info['name']) }}"{% else %}最新消息{% end %}</h2>
+                
+                <!-- 搜索表单 - 允许用户搜索帖子 -->
                 <div class="search-form">
                     <form action="/" method="get">
                         <input type="text" name="q" placeholder="搜索帖子..." value="{{ escape(search_keyword) if search_keyword else '' }}">
                         <button type="submit" class="btn btn-secondary">搜索</button>
                     </form>
                 </div>
+                
+                <!-- 发布文章按钮 - 链接到文章创建页面 -->
                 <a href="/post/create" class="btn btn-primary">+ 去写文章</a>
             </div>
 
+            <!-- 文章列表区域 - 显示所有文章或搜索结果 -->
             <div class="blog-list">
                 {% if articles %}
+                    <!-- 遍历文章列表，添加渐进动画效果 -->
                     {% for index, article in enumerate(articles) %}
                     <div class="blog-card fade-in" style="animation-delay: {{ (index + 1) * 0.1 }}s;">
+                        <!-- 文章标题 - 链接到文章详情页 -->
                         <h3>
                             <a href="/post/{{ article['id'] }}">
                                 {{ escape(article['title']) }}
                             </a>
                         </h3>
+                        <!-- 文章元信息 - 显示作者和发布时间 -->
                         <p class="meta">
                             作者: {{ escape(article['author_name']) }} | {{ escape(article['created_at']) }}
                         </p>
+                        <!-- 文章摘要 - 显示文章内容预览 -->
                         <p class="excerpt">{{ escape(article.get('summary', '')) }}</p>
+                        <!-- 阅读全文链接 -->
                         <div class="read-more">
                             <a href="/post/{{ article['id'] }}">阅读全文→</a>
                         </div>
                     </div>
                     {% end %}
                 {% else %}
+                    <!-- 如果没有文章，显示空状态提示 -->
                     <div class="no-articles empty-state fade-in">
                         <p>还没有发布的文章，成为第一个发表文章的人吧！</p>
+                        <!-- 根据用户登录状态显示不同的按钮 -->
                         {% if current_user %}
                         <a href="/post/create" class="btn btn-primary">开始写作</a>
                         {% else %}
@@ -94,7 +126,9 @@
                 {% end %}
         </div>
     </div>
+
 </div>
+
     <!-- 分页 -->
     {% if pagination and pagination['pages'] > 1 %}
     <nav class="pagination-container fade-in" style="animation-delay: 0.6s;">
@@ -164,4 +198,5 @@
         </div>
     </nav>
     {% end %}
+
 {% end %}

@@ -25,9 +25,9 @@
                             </div>
                             <div class="following-action">
                                 {% if follower['is_following'] %}
-                                    <button class="btn btn-sm btn-outline following-btn" data-user-id="{{ follower['id'] }}">已回关</button>
+                                    <button class="btn btn-sm btn-outline following-btn" data-user-id="{{ follower['id'] }}" data-action="unfollow">已关注</button>
                                 {% else %}
-                                    <button class="btn btn-sm btn-outline follow-btn" data-user-id="{{ follower['id'] }}">关注</button>
+                                    <button class="btn btn-sm btn-outline follow-btn" data-user-id="{{ follower['id'] }}" data-action="follow">回关</button>
                                 {% end %}
                             </div>
                         </a>

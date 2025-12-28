@@ -213,7 +213,7 @@ class UserService(ServiceBase):
 
         # 检查目标用户是否存在
         target_user = await UserService._execute_with_logging(
-            lambda *args, **kwargs: db.query.user.get_user_by_id(followed_user_id),
+            lambda *args, **kwargs: db.query.get_user_by_id(followed_user_id),
             "获取目标用户信息"
         )
         if not target_user:
@@ -256,7 +256,7 @@ class UserService(ServiceBase):
         
         # 取消关注
         success = await UserService._execute_with_logging(
-            lambda *args, **kwargs: db.query.follow.remove_follow(user_id, followed_user_id),
+            lambda *args, **kwargs: db.query.remove_follow(user_id, followed_user_id),
             "取消关注关系"
         )
         

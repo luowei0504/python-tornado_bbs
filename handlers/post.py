@@ -1,8 +1,6 @@
 from handlers.base import BaseHandler
-from tornado.web import authenticated
 from tornado import escape
 from services.post_service import PostService
-
 
 # 文章详情页
 class PostDetailHandler(BaseHandler):
@@ -65,7 +63,6 @@ class PostDetailHandler(BaseHandler):
         # 渲染文章详情页
         self.render("post/post_detail.html", article=article, referer=referer, 
                    is_liked=is_liked, is_following=is_following, is_favorited=is_favorited, comments=comments)
-
 
 # 创建帖子
 class PostCreateHandler(BaseHandler):
@@ -137,7 +134,6 @@ class PostCreateHandler(BaseHandler):
             referer = self.request.headers.get('Referer', '/user')
             errors.append("创建帖子失败，请重试")
             self.render("post/post_create.html", tags=tags, errors=errors, title=title, content=content, referer=referer)
-
 
 # 编辑帖子
 class PostEditHandler(BaseHandler):
@@ -234,7 +230,6 @@ class PostEditHandler(BaseHandler):
             errors.append("更新帖子失败，请重试")
             self.render("post/post_edit.html", post=post, tags=tags, errors=errors, title=title, content=content, referer=referer)
 
-
 # 删除帖子
 class PostDeleteHandler(BaseHandler):
     async def get(self, post_id):
@@ -257,7 +252,6 @@ class PostDeleteHandler(BaseHandler):
         else:
             self.set_status(403)
             self.render("403.html")
-
 
 # 点赞/取消点赞帖子
 class PostLikeHandler(BaseHandler):
@@ -342,7 +336,6 @@ class PostFavoriteHandler(BaseHandler):
         except Exception as e:
             self.write({"success": False, "message": "服务器错误"})
 
-
 # 点赞/取消点赞评论
 class CommentLikeHandler(BaseHandler):
     async def post(self):
@@ -379,7 +372,6 @@ class CommentLikeHandler(BaseHandler):
             self.write(result)
         except Exception as e:
             self.write({"success": False, "message": "服务器错误"})
-
 
 # 提交评论
 class PostCommentHandler(BaseHandler):
@@ -440,7 +432,6 @@ class PostCommentHandler(BaseHandler):
             logging.error(f"PostCommentHandler创建评论异常: {e}")
             logging.error(f"异常堆栈信息: {traceback.format_exc()}")
             self.write({"success": False, "message": "服务器错误"})
-
 
 # 删除评论
 class CommentDeleteHandler(BaseHandler):

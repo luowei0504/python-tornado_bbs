@@ -1,6 +1,5 @@
 import tornado
 
-
 class BaseHandler(tornado.web.RequestHandler):
     #handler 中获取当前用户ID（整数类型转换为字符串类型）
     def get_current_user(self):
@@ -26,7 +25,6 @@ class BaseHandler(tornado.web.RequestHandler):
         user_id = self.get_current_user_id()
         if not user_id:
             return None
-        
         from services.user_service import UserService
         return await UserService.get_user_by_id(user_id)
     #handler 中检查用户是否登录（同步）
