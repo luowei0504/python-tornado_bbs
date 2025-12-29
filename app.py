@@ -4,7 +4,6 @@ import asyncio
 from urls import URLPatterns
 from config import APP_Config
 from database import init_database,test_database,db
-from database.schedule import scheduler, setup_default_tasks
 from utils.logging import configure_logging, get_server_logger
 
 # 配置日志系统

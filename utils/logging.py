@@ -41,7 +41,7 @@ def configure_logging():
     # 服务器日志处理器
     server_handler = logging.handlers.RotatingFileHandler(
         'logs/server.log',
-        maxBytes=10*1024*1024,  # 10MB
+        maxBytes=100*1024*1024,  # 100MB
         backupCount=5,
         encoding='utf-8'
     )
@@ -51,7 +51,7 @@ def configure_logging():
     # 数据库日志处理器
     db_handler = logging.handlers.RotatingFileHandler(
         'logs/database.log',
-        maxBytes=10*1024*1024,  # 10MB
+        maxBytes=100*1024*1024,  # 100MB
         backupCount=5,
         encoding='utf-8'
     )
@@ -61,7 +61,7 @@ def configure_logging():
     # 用户操作日志处理器
     user_handler = logging.handlers.RotatingFileHandler(
         'logs/user.log',
-        maxBytes=10*1024*1024,  # 10MB
+        maxBytes=100*1024*1024,  # 100MB
         backupCount=5,
         encoding='utf-8'
     )

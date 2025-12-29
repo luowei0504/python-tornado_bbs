@@ -34,7 +34,7 @@ class MYSQL_Config:
     "charset": 'utf8mb4',
     "autocommit": True,  
     "minsize": 5,
-    "maxsize": 50,
+    "maxsize": 100,
     "connect_timeout": 30,
     "auth_plugin": "mysql_native_password",
     }
@@ -49,7 +49,7 @@ class Redis_Config:
     "encoding": 'utf-8',
     "decode_responses": True,
     "minsize": 5,
-    "maxsize": 20,
+    "maxsize": 100,
     "connect_timeout": 30,
     }
    

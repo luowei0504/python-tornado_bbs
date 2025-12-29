@@ -25,21 +25,11 @@ SCORE_SOURCE_TYPES = {
     "SYSTEM": "system"
 }
 
+# 积分服务类
 class ScoreService(ServiceBase):
-    """
-    积分服务类，负责处理所有积分相关的业务逻辑
-    """
-    
+    # 给用户添加积分
     @staticmethod
     async def add_score(user_id: int, score: int, source_type: str, source_id: Optional[int] = None) -> bool:
-        """
-        给用户添加积分
-        :param user_id: 用户ID
-        :param score: 积分值
-        :param source_type: 积分来源类型
-        :param source_id: 来源记录ID（可选）
-        :return: 是否添加成功
-        """
         try:
             # 确保数据库查询服务已初始化
             await ScoreService._ensure_db_connected()
@@ -58,14 +48,9 @@ class ScoreService(ServiceBase):
         except Exception as e:
             logger.error(f"给用户{user_id}添加积分失败: {e}")
             return False
-    
+    # 获取用户积分信息
     @staticmethod
     async def get_user_score(user_id: int) -> Optional[Dict]:
-        """
-        获取用户积分信息
-        :param user_id: 用户ID
-        :return: 用户积分信息
-        """
         try:
             if db.query is None:
                 await db.connect()
@@ -74,16 +59,9 @@ class ScoreService(ServiceBase):
         except Exception as e:
             logger.error(f"获取用户{user_id}积分失败: {e}")
             return None
-    
+    # 获取用户积分记录
     @staticmethod
     async def get_user_score_records(user_id: int, page: int = 1, page_size: int = 20) -> Dict:
-        """
-        获取用户积分记录
-        :param user_id: 用户ID
-        :param page: 页码
-        :param page_size: 每页记录数
-        :return: 积分记录列表及分页信息
-        """
         try:
             if db.query is None:
                 await db.connect()
@@ -92,16 +70,9 @@ class ScoreService(ServiceBase):
         except Exception as e:
             logger.error(f"获取用户{user_id}积分记录失败: {e}")
             return {"records": [], "total": 0, "page": page, "page_size": page_size}
-    
+    # 奖励发布文章积分
     @staticmethod
     async def award_post_score(user_id: int, post_id: int, post_type: str) -> bool:
-        """
-        奖励发布文章积分
-        :param user_id: 用户ID
-        :param post_id: 文章ID
-        :param post_type: 文章类型（original/translation/reprint）
-        :return: 是否奖励成功
-        """
         # 确定积分值
         if post_type == "original":
             score = SCORE_RULES["POST_ORIGINAL"]
@@ -116,15 +87,9 @@ class ScoreService(ServiceBase):
         # 添加积分
         source_type = f"{SCORE_SOURCE_TYPES['POST']}_{post_type.upper()}"
         return await ScoreService.add_score(user_id, score, source_type, post_id)
-    
+    # 检查评论积分限制
     @staticmethod
     async def check_comment_score_limit(user_id: int, post_id: int) -> bool:
-        """
-        检查评论积分限制（同一用户对同一篇文章的多次评论仅计一次积分）
-        :param user_id: 用户ID
-        :param post_id: 文章ID
-        :return: 是否可以获得积分
-        """
         try:
             if db.query is None:
                 await db.connect()
@@ -143,15 +108,9 @@ class ScoreService(ServiceBase):
         except Exception as e:
             logger.error(f"检查评论积分限制失败: {e}")
             return False
-    
+    # 检查文章被评论积分限制
     @staticmethod
     async def check_post_commented_score_limit(post_id: int, comment_user_id: int) -> bool:
-        """
-        检查文章被评论积分限制（同一用户对同一篇文章的多次评论仅计一次积分）
-        :param post_id: 文章ID
-        :param comment_user_id: 评论用户ID
-        :return: 是否可以获得积分
-        """
         try:
             if db.query is None:
                 await db.connect()
@@ -177,16 +136,9 @@ class ScoreService(ServiceBase):
         except Exception as e:
             logger.error(f"检查文章被评论积分限制失败: {e}")
             return False
-    
+    # 奖励发表评论积分
     @staticmethod
     async def award_comment_score(user_id: int, comment_id: int, post_id: int) -> bool:
-        """
-        奖励发表评论积分
-        :param user_id: 用户ID
-        :param comment_id: 评论ID
-        :param post_id: 文章ID
-        :return: 是否奖励成功
-        """
         try:
             # 检查是否可以获得积分
             can_get_score = await ScoreService.check_comment_score_limit(user_id, post_id)
@@ -199,15 +151,9 @@ class ScoreService(ServiceBase):
         except Exception as e:
             logger.error(f"奖励评论积分失败: {e}")
             return False
-    
+    # 奖励文章被评论积分
     @staticmethod
     async def award_post_commented_score(post_id: int, comment_user_id: int) -> bool:
-        """
-        奖励文章被评论积分
-        :param post_id: 文章ID
-        :param comment_user_id: 评论用户ID
-        :return: 是否奖励成功
-        """
         try:
             # 获取文章作者
             post = await db.query.get_post_by_id(post_id)
@@ -231,14 +177,9 @@ class ScoreService(ServiceBase):
         except Exception as e:
             logger.error(f"奖励文章被评论积分失败: {e}")
             return False
+    # 更新用户在Redis有序集合中的排名
     @staticmethod
     async def update_user_ranking(user_id: int, score: int) -> bool:
-        """
-        更新用户在Redis有序集合中的排名
-        :param user_id: 用户ID
-        :param score: 用户积分
-        :return: 是否更新成功
-        """
         try:
             # 获取Redis连接
             await cache_manager.init_pool()
@@ -247,17 +188,14 @@ class ScoreService(ServiceBase):
             if not cache_manager._enabled or not cache_manager._redis:
                 logger.warning("⚠️ Redis未启用，无法更新用户排名")
                 return False
-            
             # 使用Redis有序集合存储用户排名
             # key: user_rankings, member: user_id, score: 积分值
             await cache_manager.zadd("user_rankings", score, str(user_id))
-            
             logger.info(f"✅ 用户{user_id}的排名已更新到Redis，积分为{score}")
             return True
         except Exception as e:
             logger.error(f"❌ 更新用户排名到Redis失败: {e}")
             return False
-    
     # 获取用户积分排行榜
     @staticmethod
     async def get_user_rankings(limit: int = 100, search_username: str = None) -> List[Dict]:

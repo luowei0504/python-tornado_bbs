@@ -625,13 +625,12 @@ class UserService(ServiceBase):
             if row_count > 0:
                 # 清除用户ID缓存
                 await cache_manager.delete(f"user:{user_id}")
-                # 如果更新了用户名，清除新旧用户名缓存
-                if 'username' in updated_data:
-                    # 清除新用户名缓存（如果存在）
-                    await cache_manager.delete(f"user:username:{updated_data['username']}")
-                    # 清除旧用户名缓存
-                    if old_user and old_user['username'] != updated_data.get('username'):
-                        await cache_manager.delete(f"user:username:{old_user['username']}")
+                # 清除用户名缓存（无论是否更新用户名）
+                if old_user:
+                    await cache_manager.delete(f"user:username:{old_user['username']}")
+                    # 如果更新了用户名，还需要清除新用户名的缓存
+                    if 'username' in updated_data and updated_data['username'] != old_user['username']:
+                        await cache_manager.delete(f"user:username:{updated_data['username']}")
             
             return row_count > 0
         

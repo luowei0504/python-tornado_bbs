@@ -34,7 +34,7 @@ class UserQuery:
             
         sql = """
         SELECT u.id, u.username, u.email, u.avatar, u.score, u.status,
-               u.last_login_time, u.created_at,
+               u.last_login_time, u.created_at, u.bio,
                (SELECT COUNT(*) FROM posts p WHERE p.user_id = u.id AND p.status = 0 AND p.deleted_at IS NULL) as post_count,
                (SELECT COUNT(*) FROM comments c WHERE c.user_id = u.id AND c.status = 0 AND c.deleted_at IS NULL) as comment_count,
                (SELECT COUNT(*) FROM follows f WHERE f.followed_user_id = u.id) as follower_count,
@@ -60,7 +60,7 @@ class UserQuery:
             return cached_user
             
         sql = """
-        SELECT u.id, u.username, u.password_hash, u.email, u.avatar, u.score, u.status,
+        SELECT u.id, u.username, u.password_hash, u.email, u.avatar, u.score, u.status, u.bio,
                (SELECT COUNT(*) FROM posts p WHERE p.user_id = u.id AND p.status = 0 AND p.deleted_at IS NULL) as post_count,
                (SELECT COUNT(*) FROM comments c WHERE c.user_id = u.id AND c.status = 0 AND c.deleted_at IS NULL) as comment_count,
                (SELECT COUNT(*) FROM follows f WHERE f.followed_user_id = u.id) as follower_count,

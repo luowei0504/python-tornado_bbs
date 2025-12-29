@@ -33,7 +33,6 @@ class RankHandler(BaseHandler):
             search_keyword=search_keyword
         )
 
-
 # 积分规则
 class ScoreRulesHandler(BaseHandler):
     async def get(self):
