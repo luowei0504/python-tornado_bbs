@@ -165,10 +165,16 @@ class Database:
                         await cursor.execute(sql, args or ())
                         result = await cursor.fetchone()
             execution_time = time.time() - start_time
+            # 过滤短轮询相关的数据库查询日志
+            if "FROM notifications n" in sql and "WHERE n.user_id = %s AND n.created_at > %s" in sql:
+                return result
             logger.info(f"数据库查询 (单条): {sql[:100]}..., 参数: {args}, 耗时: {execution_time:.3f}秒, 结果: {'找到' if result else '未找到'}")
             return result
         except Exception as e:
             execution_time = time.time() - start_time
+            # 过滤短轮询相关的数据库查询日志
+            if "FROM notifications n" in sql and "WHERE n.user_id = %s AND n.created_at > %s" in sql:
+                raise
             logger.error(f"数据库查询 (单条) 失败: {sql[:100]}..., 参数: {args}, 耗时: {execution_time:.3f}秒, 错误: {e}")
             raise
     
@@ -187,10 +193,16 @@ class Database:
                         await cursor.execute(sql, args or ())
                         result = await cursor.fetchall()
             execution_time = time.time() - start_time
+            # 过滤短轮询相关的数据库查询日志
+            if "FROM notifications n" in sql and "WHERE n.user_id = %s AND n.created_at > %s" in sql:
+                return result
             logger.info(f"数据库查询 (多条): {sql[:100]}..., 参数: {args}, 耗时: {execution_time:.3f}秒, 结果数: {len(result)}")
             return result
         except Exception as e:
             execution_time = time.time() - start_time
+            # 过滤短轮询相关的数据库查询日志
+            if "FROM notifications n" in sql and "WHERE n.user_id = %s AND n.created_at > %s" in sql:
+                raise
             logger.error(f"数据库查询 (多条) 失败: {sql[:100]}..., 参数: {args}, 耗时: {execution_time:.3f}秒, 错误: {e}")
             raise
     

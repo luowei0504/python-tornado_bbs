@@ -192,7 +192,7 @@ function isUserLoggedIn() {
     return document.querySelector('a[href="/user"]') !== null;
 }
 
-// 启动通知长轮询
+// 启动通知长轮询-客户端轮询服务器，服务器返回新通知
 function startNotificationPolling() {
     if (!notificationContainer) return;
     
@@ -206,7 +206,7 @@ function startNotificationPolling() {
     pollNotifications();
 }
 
-// 轮询获取通知
+// 短轮询获取通知-客户端轮询服务器，服务器返回新通知
 async function pollNotifications() {
     try {
         // 构建请求URL，包含last_check_time参数
@@ -243,7 +243,7 @@ async function pollNotifications() {
             }
         }
     } catch (error) {
-        console.error('获取通知失败:', error);
+        // 移除短轮询日志输出
     } finally {
         // 使用setTimeout添加延迟，避免连续请求
         setTimeout(pollNotifications, 5000); // 5秒后再次轮询
@@ -259,7 +259,7 @@ function loadDisplayedNotificationsFromStorage() {
             ids.forEach(id => displayedNotifications.add(id));
         }
     } catch (error) {
-        console.error('从SessionStorage加载已显示通知失败:', error);
+        // 移除短轮询相关日志输出
     }
 }
 
@@ -268,7 +268,7 @@ function saveDisplayedNotificationsToStorage() {
     try {
         sessionStorage.setItem('displayedNotifications', JSON.stringify([...displayedNotifications]));
     } catch (error) {
-        console.error('保存已显示通知到SessionStorage失败:', error);
+        // 移除短轮询相关日志输出
     }
 }
 

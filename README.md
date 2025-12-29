@@ -1,4 +1,4 @@
-﻿# Tornado BBS
+# Tornado BBS
 
 ## 项目简介
 Tornado BBS 是一个基于 Tornado Web 框架开发的现代化论坛系统，采用异步编程模型，致力于提供高性能、高可扩展性的社区交流平台。系统以用户体验为中心，提供全面的社区功能，包括用户管理、内容发布、社交互动和信息共享等核心功能。
@@ -75,6 +75,7 @@ Tornado BBS 是一个基于 Tornado Web 框架开发的现代化论坛系统，�
 - ✅ **评论系统**：支持多级评论和回复功能
 - ✅ **评论编辑与删除**：用户可管理自己发布的评论
 - ✅ **通知系统**：实时通知用户的互动信息（点赞、评论、关注等）
+- ✅ **实时通信**：采用长轮询和短轮询混合模式实现实时通知推送
 
 ### 社区功能模块
 - ✅ **排行榜**：基于积分、活跃度等的用户排行榜
@@ -89,6 +90,31 @@ Tornado BBS 是一个基于 Tornado Web 框架开发的现代化论坛系统，�
 - ✅ **错误处理**：统一的错误处理机制和友好的错误页面
 - ✅ **性能监控**：系统性能指标的监控和分析
 - ✅ **安全防护**：CSRF 防护、XSS 防护、SQL 注入防护
+
+## 实时通信技术实现
+
+### 长轮询（Long Polling）实现
+**文件位置**：`handlers/notificationr.py`
+
+服务器端长轮询实现，当客户端发起请求后，服务器会保持连接一段时间（超时时间30秒），如果有新通知则立即响应，否则在超时后返回空结果。
+
+### 短轮询（Short Polling）实现
+**文件位置**：`static/js/base.js`
+
+客户端短轮询实现，通过固定时间间隔（5秒）周期性发起HTTP请求获取最新通知数据，配合服务器端的长轮询机制实现实时通信效果。
+
+### WebSocket 实现状态
+项目中**未使用**WebSocket技术实现实时通信。主要考虑到：
+- 长轮询和短轮询基于HTTP协议，兼容性更好，无需特殊服务器配置
+- 对于通知系统这类低频率更新的场景，长轮询+短轮询的混合模式已经足够满足需求
+- 实现复杂度更低，维护成本更小
+
+### 混合模式架构
+项目采用了**长轮询（服务器端）+ 短轮询（客户端）**的混合模式：
+- 服务器端使用长轮询保持连接，有新数据时立即推送
+- 客户端在收到响应后通过短轮询机制立即发起新请求
+
+这种模式在实现复杂度和实时性之间取得了较好的平衡，适合项目的实际需求。
 
 ## 开发环境搭建
 
@@ -166,7 +192,11 @@ class Redis_Config:
 #### 6. 运行数据库初始化
 
 ```bash
+# 运行数据库初始化和生成默认数据
 python app.py
+
+# 或者使用专门的数据库重置脚本（会删除现有数据）
+python reset_database.py
 ```
 
 系统将自动初始化数据库结构和默认数据。
@@ -186,7 +216,7 @@ python app.py --apply-migration
 
 #### 8. 访问系统
 
-打开浏览器，访问：`http://localhost:8889`
+打开浏览器，访问：`http://localhost:8888`
 
 ## 项目结构详解
 
@@ -223,8 +253,8 @@ python app.py --apply-migration
 │   ├── notificationr.py    # 通知系统处理器
 │   ├── post.py             # 帖子相关处理器
 │   ├── ranking.py          # 排行榜处理器
-│   ├── score_rules.py      # 积分规则处理器
 │   ├── tag.py              # 标签系统处理器
+│   ├── upload.py           # 上传功能处理器
 │   └── user.py             # 用户相关处理器
 ├── logs/                   # 日志文件
 │   ├── database.log        # 数据库操作日志
@@ -263,9 +293,11 @@ python app.py --apply-migration
 │   ├── captcha.py          # 验证码生成工具
 │   ├── logging.py          # 日志配置工具
 │   ├── password.py         # 密码加密工具
-│   └── validation.py       # 数据验证工具
+│   └── time.py             # 时间处理工具
 ├── app.py                  # 应用入口文件
 ├── config.py               # 配置文件
+├── reset_database.py       # 数据库重置脚本
+├── tree.py                 # 项目结构生成脚本
 ├── urls.py                 # 路由配置文件
 └── requirements.txt        # 项目依赖列表
 ```
@@ -274,10 +306,15 @@ python app.py --apply-migration
 
 #### 1. 数据库模块 (database/)
 - **models.py**: 定义数据库表结构，使用原生 SQL 生成表创建语句
-- **core.py**: 实现异步数据库连接池管理
-- **queries.py**: 封装常用数据库查询操作
-- **migration.py**: 实现数据库版本控制和迁移功能
 - **cache.py**: 封装 Redis 缓存操作
+- **create.py**: 数据创建操作封装
+- **delete.py**: 数据删除操作封装
+- **deletion.py**: 数据软删除实现
+- **maintenance.py**: 数据库维护功能
+- **migration.py**: 实现数据库版本控制和迁移功能
+- **queries.py**: 封装常用数据库查询操作
+- **schedule.py**: 定时任务管理
+- **update.py**: 数据更新操作封装
 
 #### 2. 控制器模块 (handlers/)
 - **base.py**: 所有处理器的基类，提供通用功能
@@ -583,13 +620,13 @@ python app.py --apply-migration
 ### 用户注册与登录
 
 1. **注册新用户**
-   - 访问注册页面：`http://localhost:8889/register`
+   - 访问注册页面：`http://localhost:8888/register`
    - 填写用户名、邮箱、密码等信息
    - 输入验证码
    - 点击"注册"按钮
 
 2. **用户登录**
-   - 访问登录页面：`http://localhost:8889/login`
+   - 访问登录页面：`http://localhost:8888/login`
    - 输入用户名和密码
    - 点击"登录"按钮
 
