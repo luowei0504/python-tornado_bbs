@@ -1,8 +1,9 @@
 from enum import Enum
 import logging
+from utils.logging import get_database_logger
 
 # 创建日志记录器
-logger = logging.getLogger(__name__)
+logger = get_database_logger()
 
 # 枚举定义
 class UserStatus(int, Enum):

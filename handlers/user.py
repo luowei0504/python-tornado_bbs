@@ -26,6 +26,11 @@ class UserHandler(BaseHandler):
         # 调用服务层获取用户资料数据
         from services.user_service import UserService
         profile_data = await UserService.get_user_profile_data(username, page=page)
+        
+        if profile_data is None:
+            self.set_status(404)
+            self.render("404.html")
+            return
 
         self.render("user/user.html",
                     user=profile_data['user'],
@@ -57,6 +62,11 @@ class UserCommentsHandler(BaseHandler):
         # 调用服务层获取用户资料数据
         from services.user_service import UserService
         profile_data = await UserService.get_user_profile_data(username, page=page)
+        
+        if profile_data is None:
+            self.set_status(404)
+            self.render("404.html")
+            return
 
         self.render("user/user_comments.html",
                     user=profile_data['user'],
@@ -89,6 +99,11 @@ class UserFavoritesHandler(BaseHandler):
         # 调用服务层获取用户资料数据
         from services.user_service import UserService
         profile_data = await UserService.get_user_profile_data(username, page=page)
+        
+        if profile_data is None:
+            self.set_status(404)
+            self.render("404.html")
+            return
 
         self.render("user/user_favorites.html",
                     user=profile_data['user'],
@@ -121,6 +136,11 @@ class UserFollowingHandler(BaseHandler):
         # 调用服务层获取用户资料数据
         from services.user_service import UserService
         profile_data = await UserService.get_user_profile_data(username, page=page)
+        
+        if profile_data is None:
+            self.set_status(404)
+            self.render("404.html")
+            return
 
         self.render("user/user_following.html",
                     user=profile_data['user'],
@@ -161,6 +181,11 @@ class UserFollowersHandler(BaseHandler):
         # 调用服务层获取用户资料数据
         profile_data = await UserService.get_user_profile_data(username, page=page)
         
+        if profile_data is None:
+            self.set_status(404)
+            self.render("404.html")
+            return
+            
         # 获取粉丝列表（带分页）
         from database import db
         followers_result = await db.query.get_user_followers(current_user_id, page=page, page_size=page_size)
@@ -231,6 +256,11 @@ class UserProfileHandler(BaseHandler):
         username = user_info['username']
         profile_data = await UserService.get_user_profile_data(username)
         
+        if profile_data is None:
+            self.set_status(404)
+            self.render("404.html")
+            return
+            
         self.render("user/user_profile.html",
                     user=user_info,
                     activities=profile_data['activities'],  # 传递完整的分页字典

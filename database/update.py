@@ -2,8 +2,9 @@ import logging
 from typing import Dict, List, Optional, Any, Tuple
 from .models import UserStatus, PostStatus, CommentStatus
 from .cache import cache_manager
+from utils.logging import get_database_logger
 
-logger = logging.getLogger(__name__)
+logger = get_database_logger()
 
 class DatabaseUpdate:
     def __init__(self, db):
@@ -15,7 +16,21 @@ class DatabaseUpdate:
         await DatabaseDelete(self.db).drop_all_tables()
         from .create import DatabaseCreate
         await DatabaseCreate(self.db).create_all_tables()
-        logger.info("🔄 数据库表已重置")
+        
+        # 清除迁移记录，以便重新应用所有迁移
+        import os
+        from .migration import SimpleMigrationManager
+        migration_manager = SimpleMigrationManager(self.db)
+        if os.path.exists(migration_manager.applied_migrations_file):
+            os.remove(migration_manager.applied_migrations_file)
+            logger.info("📋 迁移记录已清除")
+        
+        # 重新应用所有迁移
+        from .migration import migrate_database
+        await migrate_database(self.db)
+        logger.info("✅ 所有迁移已重新应用")
+        
+        logger.info("🔄 数据库表已重置并应用最新迁移")
         return True
 
 

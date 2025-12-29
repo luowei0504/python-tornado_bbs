@@ -7,3 +7,36 @@
 2025-12-28 20:56:56 - user - INFO - [auth_service:38] - 用户登录成功：用户名 test1，用户ID 2
 2025-12-28 23:56:36 - user - INFO - [auth:170] - 用户注销：用户名 admin，用户ID 1
 2025-12-28 23:56:44 - user - INFO - [auth_service:38] - 用户登录成功：用户名 admin，用户ID 1
+2025-12-29 08:23:03 - user - INFO - [auth:170] - 用户注销：用户名 user_01912，用户ID 1
+2025-12-29 08:23:05 - user - INFO - [auth:170] - 用户注销：用户名 user_020，用户ID 2
+2025-12-29 08:26:48 - user - WARNING - [auth_service:22] - 用户登录失败：用户名 luowei 不存在
+2025-12-29 08:28:30 - user - INFO - [auth_service:143] - 用户注册成功：用户名 luowei，邮箱 279016@qq.com，用户ID 183
+2025-12-29 08:28:31 - user - WARNING - [auth_service:129] - 用户注册失败：用户名 luowei，错误信息：用户名已存在
+2025-12-29 08:28:41 - user - INFO - [auth_service:38] - 用户登录成功：用户名 luowei，用户ID 183
+2025-12-29 08:29:04 - user - WARNING - [auth_service:129] - 用户注册失败：用户名 luowei1，错误信息：邮箱已被注册
+2025-12-29 08:29:18 - user - INFO - [auth_service:143] - 用户注册成功：用户名 luowei1，邮箱 2790160@qq.com，用户ID 184
+2025-12-29 08:29:26 - user - INFO - [auth_service:38] - 用户登录成功：用户名 luowei1，用户ID 184
+2025-12-29 08:50:34 - user - INFO - [auth_service:143] - 用户注册成功：用户名 luowei11，邮箱 27901601@qq.com，用户ID 185
+2025-12-29 08:50:49 - user - INFO - [auth_service:38] - 用户登录成功：用户名 luowei11，用户ID 185
+2025-12-29 09:34:27 - user - INFO - [auth:170] - 用户注销：用户名 未知用户，用户ID 185
+2025-12-29 09:34:42 - user - INFO - [auth_service:38] - 用户登录成功：用户名 admin，用户ID 1
+2025-12-29 10:05:59 - user - INFO - [auth:170] - 用户注销：用户名 user01，用户ID 1
+2025-12-29 10:06:06 - user - WARNING - [auth_service:22] - 用户登录失败：用户名 admin 不存在
+2025-12-29 10:06:33 - user - INFO - [auth_service:38] - 用户登录成功：用户名 user01，用户ID 1
+2025-12-29 10:06:58 - user - INFO - [auth:170] - 用户注销：用户名 user01，用户ID 1
+2025-12-29 10:07:13 - user - WARNING - [auth_service:22] - 用户登录失败：用户名 admin 不存在
+2025-12-29 10:07:22 - user - INFO - [auth_service:38] - 用户登录成功：用户名 user01，用户ID 1
+2025-12-29 10:07:47 - user - INFO - [auth:170] - 用户注销：用户名 user01，用户ID 1
+2025-12-29 10:07:53 - user - INFO - [auth_service:38] - 用户登录成功：用户名 user100，用户ID 100
+2025-12-29 10:17:31 - user - INFO - [auth:170] - 用户注销：用户名 user01，用户ID 1
+2025-12-29 10:17:40 - user - INFO - [auth_service:38] - 用户登录成功：用户名 user100，用户ID 100
+2025-12-29 10:17:55 - user - INFO - [auth:170] - 用户注销：用户名 user100，用户ID 100
+2025-12-29 10:18:11 - user - INFO - [auth_service:38] - 用户登录成功：用户名 user01，用户ID 1
+2025-12-29 10:18:19 - user - INFO - [auth:170] - 用户注销：用户名 admin1，用户ID 1
+2025-12-29 10:18:24 - user - WARNING - [auth_service:22] - 用户登录失败：用户名 user01 不存在
+2025-12-29 10:18:31 - user - INFO - [auth_service:38] - 用户登录成功：用户名 admin1，用户ID 1
+2025-12-29 10:18:50 - user - INFO - [auth:170] - 用户注销：用户名 user01，用户ID 1
+2025-12-29 10:18:56 - user - INFO - [auth_service:38] - 用户登录成功：用户名 user02，用户ID 2
+2025-12-29 10:19:03 - user - INFO - [auth:170] - 用户注销：用户名 user02，用户ID 2
+2025-12-29 10:19:09 - user - INFO - [auth_service:38] - 用户登录成功：用户名 user01，用户ID 1
+2025-12-29 10:21:25 - user - INFO - [auth:170] - 用户注销：用户名 user100，用户ID 100

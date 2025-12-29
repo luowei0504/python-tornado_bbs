@@ -494,7 +494,11 @@ class UserService(ServiceBase):
     # 获取用户收藏的帖子、关注的用户、发布的帖子、用户的评论
     @staticmethod
     async def get_user_profile_data(username: str, page: int = 1, page_size: int = 3) -> Dict[str, Any]:
-        user = await UserService.get_user_profile(username)
+        try:
+            user = await UserService.get_user_profile(username)
+        except ValueError:
+            # 用户不存在时返回友好的错误信息
+            return None
         # 收藏的帖子
         favorites = await UserService.get_user_favorites(username)
         # 关注的用户
@@ -578,7 +582,8 @@ class UserService(ServiceBase):
     async def update_user_profile(user_id: int, updated_data: Dict[str, Any]) -> bool:
         # 确保数据库查询服务已初始化
         await UserService._ensure_db_connected()
-        
+
+        # 定义更新函数
         async def update_profile():
             # 在更新数据库之前获取旧的用户信息
             from database.cache import cache_manager

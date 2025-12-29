@@ -5,13 +5,15 @@ import logging
 # 创建日志记录器
 logger = logging.getLogger(__name__)
 
+# 基础服务类
 class ServiceBase:
+    # 确保数据库连接已建立
     @staticmethod
     async def _ensure_db_connected() -> None:
-
         if db.query is None:
             await db.connect()
-    
+
+    # 格式化日期时间字段为字符串
     @staticmethod
     def _format_datetime_fields(data: Dict[str, Any], datetime_fields: List[str] = None, format: str = '%Y-%m-%d %H:%M:%S') -> Dict[str, Any]:
         if datetime_fields is None:
@@ -23,7 +25,8 @@ class ServiceBase:
                 result[field] = result[field].strftime(format)
         
         return result
-    
+
+    # 生成分页信息
     @staticmethod
     def _generate_pagination(page: int, total_pages: int, total_items: int) -> Dict[str, Any]:
         has_prev = page > 1
@@ -59,13 +62,15 @@ class ServiceBase:
             "iter_pages": iter_pages,
             "total": total_items
         }
-    
+
+    # 计算用户等级
     @staticmethod
     def _calculate_level(score: int, base: int = 100, min_level: int = 1) -> int:
 
         level = score // base
         return max(level, min_level)
-    
+
+    # 执行数据库操作并记录日志
     @staticmethod
     async def _execute_with_logging(func, operation_name=None, *args, **kwargs):
 

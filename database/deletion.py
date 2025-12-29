@@ -1,9 +1,10 @@
 import logging
 from typing import Dict, List, Optional, Any, Tuple, Union
 from .models import UserStatus, PostStatus, CommentStatus
+from utils.logging import get_database_logger
 
 # 创建日志记录器
-logger = logging.getLogger(__name__)
+logger = get_database_logger()
 
 #软删除
 class DatabaseSoftDelete:

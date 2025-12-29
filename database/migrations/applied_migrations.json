@@ -2,16 +2,16 @@
   {
     "version": "001_initial",
     "name": "创建初始表结构",
-    "applied_at": 1766315218
+    "applied_at": 1766973562
   },
   {
     "version": "002_add_comment_unique_constraint",
     "name": "为评论表添加用户帖子唯一约束",
-    "applied_at": 1766329534
+    "applied_at": 1766973562
   },
   {
     "version": "003_add_user_bio_column",
     "name": "为用户表添加个人简介字段",
-    "applied_at": 1766419403
+    "applied_at": 1766973562
   }
 ]

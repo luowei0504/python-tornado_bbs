@@ -29,7 +29,7 @@ def configure_logging():
 
     # 2. 数据库日志器
     db_logger = logging.getLogger('database')
-    db_logger.setLevel(logging.WARNING)
+    db_logger.setLevel(logging.INFO)
     db_logger.propagate = False
 
     # 3. 用户操作日志器

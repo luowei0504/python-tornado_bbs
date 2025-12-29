@@ -1,6 +1,7 @@
 import logging
+from utils.logging import get_database_logger
 from .models import DatabaseSchemaGenerator
-logger = logging.getLogger(__name__)
+logger = get_database_logger()
 
 class DatabaseDelete:
     def __init__(self, db):

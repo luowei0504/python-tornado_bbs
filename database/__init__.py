@@ -126,6 +126,19 @@ class Database:
         async with self.transaction() as conn:
             async with conn.cursor() as cursor:
                 await cursor.execute(sql, args or ())
+                # 处理ON DUPLICATE KEY UPDATE的情况
+                if cursor.lastrowid == 0 and 'ON DUPLICATE KEY UPDATE' in sql:
+                    # 如果是更新操作，查询实际的记录ID
+                    # 假设更新的表有主键id，且args中包含唯一键字段
+                    # 这里使用简化的方法，直接查询最近匹配的记录
+                    # 更健壮的实现应该根据具体表结构调整
+                    if 'users' in sql and 'username' in sql:
+                        # 对于用户表，通过用户名查询ID
+                        select_sql = "SELECT id FROM users WHERE username = %s"
+                        async with conn.cursor(aiomysql.DictCursor) as dict_cursor:
+                            await dict_cursor.execute(select_sql, (args[0],))
+                            result = await dict_cursor.fetchone()
+                            return result['id'] if result else 0
                 return cursor.lastrowid
 
     # 上下文管理器获取连接
@@ -218,10 +231,10 @@ async def init_database():
     logger.info("✅ 缓存管理器初始化成功")
     # 创建表（如果不存在）
     await db.create.create_all_tables()
-    #重置表（内容）
-    await DatabaseUpdate(db).reset_all_tables()
-    # 初始化默认数据+测试用户
-    await DatabaseCreate(db).init_default_data()
+    # 重置表
+    #await db.create.reset_all_tables()
+    # 初始化默认数据（不生成测试用户）
+    await DatabaseCreate(db).init_default_data(generate_test_data=False)
 
 
 

@@ -3,9 +3,10 @@ from typing import Dict, List, Optional, Any, Tuple, Union
 from datetime import datetime
 from .models import UserStatus, PostStatus, CommentStatus
 from .cache import cache_manager
+from utils.logging import get_database_logger
 
 # 创建日志记录器
-logger = logging.getLogger(__name__)
+logger = get_database_logger()
 
 # 用户相关查询类
 class UserQuery:

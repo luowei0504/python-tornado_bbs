@@ -1,12 +1,13 @@
-import logging
+
 import random
 import aiomysql
-from typing import Dict, List, Optional
+from typing import Dict, List
 
 from utils.password import hash_password
+from utils.logging import get_database_logger
 from database.models import UserStatus
 
-logger = logging.getLogger(__name__)
+logger = get_database_logger()
 
 class TestDataGenerator:
     def __init__(self, db):
@@ -14,7 +15,7 @@ class TestDataGenerator:
     
     # 生成随机用户名
     def _generate_username(self, index: int) -> str:
-        return f"user_{index:03d}"
+        return f"user{index:02d}"
     
     # 生成随机邮箱
     def _generate_email(self, username: str) -> str:
@@ -28,7 +29,7 @@ class TestDataGenerator:
     
     # 生成随机密码哈希
     def _generate_password_hash(self) -> str:
-        return hash_password("password123")  # 统一密码方便测试
+        return hash_password("123456")  # 统一密码方便测试
     
     # 生成随机帖子标题
     def _generate_post_title(self, user_id: int, post_index: int) -> str:
@@ -62,7 +63,6 @@ class TestDataGenerator:
     
     # 创建测试用户
     async def create_test_users(self, count: int = 100) -> List[int]:
-        """创建指定数量的测试用户"""
         user_ids = []
         
         for i in range(1, count + 1):
@@ -178,7 +178,6 @@ class TestDataGenerator:
     
     # 生成完整的测试数据
     async def generate_test_data(self, user_count: int = 100) -> Dict:
-        """生成完整的测试数据，包括用户和帖子"""
         logger.info(f"📦 开始生成测试数据，计划创建 {user_count} 个用户...")
         
         # 创建测试用户

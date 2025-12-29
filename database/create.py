@@ -2,9 +2,10 @@ import logging
 from typing import Dict, List, Optional, Any, Tuple
 
 from utils.password import hash_password
+from utils.logging import get_database_logger
 from .models import DatabaseSchemaGenerator, UserStatus
 
-logger = logging.getLogger(__name__)
+logger = get_database_logger()
 
 class DatabaseCreate:
     def __init__(self, db):
@@ -39,7 +40,7 @@ class DatabaseCreate:
     async def create_table(self, table_name: str) -> bool:
         from .models import TableManager
         table_classes = TableManager.get_all_table_classes()
-        
+
         for table_class in table_classes:
             if table_class.get_table_name() == table_name:
                 try:
@@ -50,7 +51,7 @@ class DatabaseCreate:
                 except Exception as e:
                     logger.error(f"❌ 表创建失败: {e}")
                     return False
-        
+
         logger.error(f"❌ 未找到表: {table_name}")
         return False
 
@@ -152,7 +153,7 @@ class DatabaseCreate:
             return False
 
     # 数据初始化
-    async def init_default_data(self) -> bool:
+    async def init_default_data(self, generate_test_data: bool = False) -> bool:
         logger.info("开始初始化默认数据...")
 
         try:
@@ -169,7 +170,7 @@ class DatabaseCreate:
                 VALUES (%s, %s, %s, %s, %s, %s)
                 ON DUPLICATE KEY UPDATE updated_at = CURRENT_TIMESTAMP
                 """
-                await self.db.execute(admin_sql, ("admin", password_hash, "2790160255n@qq.com",
+                await self.db.execute(admin_sql, ("admin", password_hash, "2790160255@qq.com",
                                                   UserStatus.NORMAL.value, "/static/avatars/admin.png", 0))
 
                 # 创建测试用户
@@ -264,10 +265,11 @@ class DatabaseCreate:
 
                     logger.info("✅ 示例帖子初始化完成")
 
-            # 生成测试数据（100个用户及帖子）- 无论是否已有用户数据都执行
-            from database.test.data_generator import TestDataGenerator
-            test_data_generator = TestDataGenerator(self.db)
-            await test_data_generator.generate_test_data(100)
+            # 生成测试数据（100个用户及帖子）- 仅在需要时执行
+            if generate_test_data:
+                from database.test.data_generator import TestDataGenerator
+                test_data_generator = TestDataGenerator(self.db)
+                await test_data_generator.generate_test_data(100)
 
             return True
 
