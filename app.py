@@ -45,7 +45,6 @@ async def initialize_app(no_init_db: bool = False, apply_migration: bool = False
         if apply_migration:
             from database import database_migrate
             from database.migration import DatabaseMigration
-            
             # 不指定目标版本，自动应用所有可用的迁移
             app_logger.info("正在应用数据库迁移...")
             success = await database_migrate()
@@ -82,7 +81,7 @@ async def initialize_app(no_init_db: bool = False, apply_migration: bool = False
         print(f"服务器运行在: http://localhost:8888")
         app_logger.info(f"服务器运行在: http://localhost:8888")
 
-        # 创建一个永远不会完成的future，让asyncio.run()保持事件循环运行
+        # asyncio.run()保持事件循环运行,替换：tornado.ioloop.IOLoop.current().start()
         app_logger.info("服务器已启动，等待请求...")
         await asyncio.Future()
         

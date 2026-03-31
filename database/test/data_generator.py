@@ -15,7 +15,7 @@ class TestDataGenerator:
     
     # 生成随机用户名
     def _generate_username(self, index: int) -> str:
-        return f"user{index:02d}"
+        return f"user{index:04d}"
     
     # 生成随机邮箱
     def _generate_email(self, username: str) -> str:
@@ -177,7 +177,7 @@ class TestDataGenerator:
         return total_posts
     
     # 生成完整的测试数据
-    async def generate_test_data(self, user_count: int = 100) -> Dict:
+    async def generate_test_data(self, user_count: int = 1000) -> Dict:
         logger.info(f"📦 开始生成测试数据，计划创建 {user_count} 个用户...")
         
         # 创建测试用户

@@ -40,7 +40,6 @@ class NotificationHandler(BaseHandler):
             for i in range(0, timeout, poll_interval):
                 # 获取最新通知
                 notifications = await NotificationService.get_latest_notifications(user_id, last_check_time)
-                
                 if notifications:
                     # 有新通知，立即返回
                     self.write(json.dumps({"notifications": notifications, "last_check_time": datetime.now().strftime("%Y-%m-%d %H:%M:%S")}))

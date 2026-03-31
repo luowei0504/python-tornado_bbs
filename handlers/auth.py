@@ -123,7 +123,7 @@ class RegisterHandler(BaseHandler):
         self.clear_cookie("captcha_text")
         # 注册成功后重定向到登录页，并传递成功信息
         self.redirect(self.reverse_url('login') + f'?success=1&success_username={result["user"]["username"]}')
-    async def _render_register_with_errors(self, form_data, error_messages):
+    async def _render_register_lwith_errors(self, form_data, error_messages):
         # 生成新验证码并渲染带有错误信息的注册页面
         captcha_text = captcha_service.generate_captcha_text()
         image_bytes, _ = captcha_service.generate_captcha_image(captcha_text)

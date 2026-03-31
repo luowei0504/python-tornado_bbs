@@ -39,7 +39,6 @@ class Database:
             # 获取数据库配置
             temp_config = MYSQL_Config.config.copy()
             db_name = temp_config['db']
-
             # 先尝试直接连接到指定数据库
             try:
                 self.pool = await aiomysql.create_pool(**temp_config)
@@ -49,19 +48,15 @@ class Database:
                 # 如果数据库不存在，创建数据库
                 if "Unknown database" in str(e):
                     logger.info(f"数据库 {db_name} 不存在，开始创建...")
-
                     # 移除数据库名，创建临时连接池
                     temp_config_no_db = temp_config.copy()
                     temp_config_no_db.pop('db')
-
                     temp_pool = await aiomysql.create_pool(**temp_config_no_db)
-
                     # 创建数据库
                     async with temp_pool.acquire() as conn:
                         async with conn.cursor() as cursor:
                             await cursor.execute(f"CREATE DATABASE `{db_name}` DEFAULT CHARSET utf8mb4 COLLATE utf8mb4_unicode_ci;")
                             logger.info(f"✅ 数据库 {db_name} 创建成功")
-
                     # 关闭临时连接池
                     temp_pool.close()
                     await temp_pool.wait_closed()
@@ -72,7 +67,6 @@ class Database:
                 else:
                     # 其他连接错误，直接抛出
                     raise e
-
             # 初始化工具类
             from .queries import DatabaseQuery
             from .deletion import DatabaseSoftDelete
@@ -95,7 +89,6 @@ class Database:
             self.migration = DatabaseMigration(self)
             # 维护服务类
             self.maintenance = DatabaseMaintenance(self)
-
             return True
         except Exception as e:
             logger.error(f"FAIL: 数据库连接失败: {e}")

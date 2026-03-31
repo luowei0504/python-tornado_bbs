@@ -269,7 +269,7 @@ class DatabaseCreate:
             if generate_test_data:
                 from database.test.data_generator import TestDataGenerator
                 test_data_generator = TestDataGenerator(self.db)
-                await test_data_generator.generate_test_data(100)
+                await test_data_generator.generate_test_data(1000)
 
             return True
 
