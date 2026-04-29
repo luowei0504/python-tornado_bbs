@@ -28645,3 +28645,495 @@
                 SELECT 
                     ROUND(SUM(DATA_LENGTH + INDEX_LENGTH) / 1024 / 1024, 2)..., 参数: None, 耗时: 0.001秒, 结果: 找到
 2025-12-29 15:22:27 - database - INFO - [__init__:282] - 数据库测试完成,版本: 8.1.0
+2026-04-29 14:30:55 - database - INFO - [__init__:45] - ✅ 数据库已存在，成功连接到: localhost:3306/tornado_bbs
+2026-04-29 14:30:55 - database - INFO - [__init__:164] - 数据库查询 (单条): SELECT 1 as status..., 参数: None, 耗时: 0.001秒, 结果: 找到
+2026-04-29 14:30:55 - database - INFO - [__init__:164] - 数据库查询 (单条): 
+            SELECT COUNT(*) as count 
+            FROM information_schema.tables 
+            WHERE..., 参数: ('users',), 耗时: 0.003秒, 结果: 找到
+2026-04-29 14:30:55 - database - INFO - [__init__:164] - 数据库查询 (单条): SELECT COUNT(*) as count FROM `users`..., 参数: None, 耗时: 0.029秒, 结果: 找到
+2026-04-29 14:30:55 - database - INFO - [__init__:164] - 数据库查询 (单条): 
+            SELECT COUNT(*) as count 
+            FROM information_schema.tables 
+            WHERE..., 参数: ('posts',), 耗时: 0.003秒, 结果: 找到
+2026-04-29 14:30:55 - database - INFO - [__init__:164] - 数据库查询 (单条): SELECT COUNT(*) as count FROM `posts`..., 参数: None, 耗时: 0.015秒, 结果: 找到
+2026-04-29 14:30:55 - database - INFO - [__init__:164] - 数据库查询 (单条): 
+            SELECT COUNT(*) as count 
+            FROM information_schema.tables 
+            WHERE..., 参数: ('tags',), 耗时: 0.002秒, 结果: 找到
+2026-04-29 14:30:55 - database - INFO - [__init__:164] - 数据库查询 (单条): SELECT COUNT(*) as count FROM `tags`..., 参数: None, 耗时: 0.010秒, 结果: 找到
+2026-04-29 14:30:55 - database - INFO - [__init__:164] - 数据库查询 (单条): 
+            SELECT COUNT(*) as count 
+            FROM information_schema.tables 
+            WHERE..., 参数: ('post_tags',), 耗时: 0.001秒, 结果: 找到
+2026-04-29 14:30:55 - database - INFO - [__init__:164] - 数据库查询 (单条): SELECT COUNT(*) as count FROM `post_tags`..., 参数: None, 耗时: 0.009秒, 结果: 找到
+2026-04-29 14:30:55 - database - INFO - [__init__:164] - 数据库查询 (单条): 
+            SELECT COUNT(*) as count 
+            FROM information_schema.tables 
+            WHERE..., 参数: ('comments',), 耗时: 0.002秒, 结果: 找到
+2026-04-29 14:30:55 - database - INFO - [__init__:164] - 数据库查询 (单条): SELECT COUNT(*) as count FROM `comments`..., 参数: None, 耗时: 0.009秒, 结果: 找到
+2026-04-29 14:30:55 - database - INFO - [__init__:164] - 数据库查询 (单条): 
+            SELECT COUNT(*) as count 
+            FROM information_schema.tables 
+            WHERE..., 参数: ('scores',), 耗时: 0.001秒, 结果: 找到
+2026-04-29 14:30:55 - database - INFO - [__init__:164] - 数据库查询 (单条): SELECT COUNT(*) as count FROM `scores`..., 参数: None, 耗时: 0.008秒, 结果: 找到
+2026-04-29 14:30:55 - database - INFO - [__init__:164] - 数据库查询 (单条): 
+            SELECT COUNT(*) as count 
+            FROM information_schema.tables 
+            WHERE..., 参数: ('favorites',), 耗时: 0.001秒, 结果: 找到
+2026-04-29 14:30:55 - database - INFO - [__init__:164] - 数据库查询 (单条): SELECT COUNT(*) as count FROM `favorites`..., 参数: None, 耗时: 0.009秒, 结果: 找到
+2026-04-29 14:30:55 - database - INFO - [__init__:164] - 数据库查询 (单条): SELECT VERSION() as version..., 参数: None, 耗时: 0.000秒, 结果: 找到
+2026-04-29 14:30:55 - database - INFO - [__init__:192] - 数据库查询 (多条): 
+                SELECT TABLE_NAME, TABLE_ROWS, CREATE_TIME, UPDATE_TIME
+                FROM inform..., 参数: None, 耗时: 0.008秒, 结果数: 10
+2026-04-29 14:30:55 - database - INFO - [__init__:164] - 数据库查询 (单条): 
+                SELECT 
+                    ROUND(SUM(DATA_LENGTH + INDEX_LENGTH) / 1024 / 1024, 2)..., 参数: None, 耗时: 0.002秒, 结果: 找到
+2026-04-29 14:30:55 - database - INFO - [__init__:282] - 数据库测试完成,版本: 8.1.0
+2026-04-29 14:30:57 - database - INFO - [__init__:192] - 数据库查询 (多条): 
+        SELECT p.*, u.username, u.avatar,
+               GROUP_CONCAT(t.name) as tag_names
+        ..., 参数: (0, True, 10, 0), 耗时: 0.010秒, 结果数: 10
+2026-04-29 14:30:57 - database - INFO - [__init__:164] - 数据库查询 (单条): 
+        SELECT COUNT(*) as total
+        FROM posts p
+        JOIN users u ON p.user_id = u.id
+    ..., 参数: (0, True), 耗时: 0.001秒, 结果: 找到
+2026-04-29 14:30:57 - database - INFO - [__init__:192] - 数据库查询 (多条):  
+        SELECT p.*, u.username, u.avatar,
+               (p.comment_count * 3 + p.like_count * 2 +..., 参数: (7, 5), 耗时: 0.002秒, 结果数: 0
+2026-04-29 14:30:57 - database - INFO - [__init__:164] - 数据库查询 (单条):  
+                SELECT 
+                    COUNT(*) as total_users,
+                    SUM(CASE ..., 参数: None, 耗时: 0.001秒, 结果: 找到
+2026-04-29 14:30:57 - database - INFO - [__init__:164] - 数据库查询 (单条):  
+                SELECT 
+                    COUNT(*) as total_posts,
+                    SUM(CASE ..., 参数: None, 耗时: 0.001秒, 结果: 找到
+2026-04-29 14:30:57 - database - INFO - [__init__:164] - 数据库查询 (单条):  
+                SELECT COUNT(*) as total_comments
+                FROM comments
+                WH..., 参数: None, 耗时: 0.001秒, 结果: 找到
+2026-04-29 14:30:57 - database - INFO - [__init__:164] - 数据库查询 (单条):  
+                SELECT COUNT(*) as total_tags
+                FROM tags
+            ..., 参数: None, 耗时: 0.001秒, 结果: 找到
+2026-04-29 14:30:57 - database - INFO - [__init__:192] - 数据库查询 (多条): 
+        SELECT t.*, COUNT(pt.post_id) as post_count
+        FROM tags t
+        LEFT JOIN post_tags..., 参数: None, 耗时: 0.002秒, 结果数: 10
+2026-04-29 14:31:06 - database - INFO - [__init__:192] - 数据库查询 (多条): 
+        SELECT p.*, u.username, u.avatar,
+               GROUP_CONCAT(t.name) as tag_names
+        ..., 参数: (0, True, 10, 0), 耗时: 0.012秒, 结果数: 10
+2026-04-29 14:31:06 - database - INFO - [__init__:164] - 数据库查询 (单条): 
+        SELECT COUNT(*) as total
+        FROM posts p
+        JOIN users u ON p.user_id = u.id
+    ..., 参数: (0, True), 耗时: 0.002秒, 结果: 找到
+2026-04-29 14:31:06 - database - INFO - [__init__:192] - 数据库查询 (多条):  
+        SELECT p.*, u.username, u.avatar,
+               (p.comment_count * 3 + p.like_count * 2 +..., 参数: (7, 5), 耗时: 0.001秒, 结果数: 0
+2026-04-29 14:31:06 - database - INFO - [__init__:164] - 数据库查询 (单条):  
+                SELECT 
+                    COUNT(*) as total_users,
+                    SUM(CASE ..., 参数: None, 耗时: 0.000秒, 结果: 找到
+2026-04-29 14:31:06 - database - INFO - [__init__:164] - 数据库查询 (单条):  
+                SELECT 
+                    COUNT(*) as total_posts,
+                    SUM(CASE ..., 参数: None, 耗时: 0.001秒, 结果: 找到
+2026-04-29 14:31:06 - database - INFO - [__init__:164] - 数据库查询 (单条):  
+                SELECT COUNT(*) as total_comments
+                FROM comments
+                WH..., 参数: None, 耗时: 0.000秒, 结果: 找到
+2026-04-29 14:31:06 - database - INFO - [__init__:164] - 数据库查询 (单条):  
+                SELECT COUNT(*) as total_tags
+                FROM tags
+            ..., 参数: None, 耗时: 0.001秒, 结果: 找到
+2026-04-29 14:31:06 - database - INFO - [__init__:192] - 数据库查询 (多条): 
+        SELECT t.*, COUNT(pt.post_id) as post_count
+        FROM tags t
+        LEFT JOIN post_tags..., 参数: None, 耗时: 0.002秒, 结果数: 10
+2026-04-29 14:31:07 - database.cache - INFO - [cache:47] - ✅ Redis缓存客户端初始化成功
+2026-04-29 14:31:11 - database - INFO - [__init__:192] - 数据库查询 (多条): 
+        SELECT p.*, u.username, u.avatar,
+               GROUP_CONCAT(t.name) as tag_names
+        ..., 参数: (0, True, 10, 0), 耗时: 0.011秒, 结果数: 10
+2026-04-29 14:31:11 - database - INFO - [__init__:164] - 数据库查询 (单条): 
+        SELECT COUNT(*) as total
+        FROM posts p
+        JOIN users u ON p.user_id = u.id
+    ..., 参数: (0, True), 耗时: 0.002秒, 结果: 找到
+2026-04-29 14:31:11 - database - INFO - [__init__:192] - 数据库查询 (多条):  
+        SELECT p.*, u.username, u.avatar,
+               (p.comment_count * 3 + p.like_count * 2 +..., 参数: (7, 5), 耗时: 0.001秒, 结果数: 0
+2026-04-29 14:31:11 - database - INFO - [__init__:164] - 数据库查询 (单条):  
+                SELECT 
+                    COUNT(*) as total_users,
+                    SUM(CASE ..., 参数: None, 耗时: 0.001秒, 结果: 找到
+2026-04-29 14:31:11 - database - INFO - [__init__:164] - 数据库查询 (单条):  
+                SELECT 
+                    COUNT(*) as total_posts,
+                    SUM(CASE ..., 参数: None, 耗时: 0.001秒, 结果: 找到
+2026-04-29 14:31:11 - database - INFO - [__init__:164] - 数据库查询 (单条):  
+                SELECT COUNT(*) as total_comments
+                FROM comments
+                WH..., 参数: None, 耗时: 0.000秒, 结果: 找到
+2026-04-29 14:31:11 - database - INFO - [__init__:164] - 数据库查询 (单条):  
+                SELECT COUNT(*) as total_tags
+                FROM tags
+            ..., 参数: None, 耗时: 0.001秒, 结果: 找到
+2026-04-29 14:31:11 - database - INFO - [__init__:192] - 数据库查询 (多条): 
+        SELECT t.*, COUNT(pt.post_id) as post_count
+        FROM tags t
+        LEFT JOIN post_tags..., 参数: None, 耗时: 0.001秒, 结果数: 10
+2026-04-29 14:31:11 - database.cache - WARNING - [cache:125] - ⚠️ Redis zrevrange操作失败: Error 22 connecting to localhost:6379. 远程计算机拒绝网络连接。.
+2026-04-29 14:31:11 - database - INFO - [__init__:192] - 数据库查询 (多条):  
+        SELECT u.id, u.username, u.avatar, u.score, u.status as user_status,
+               u.last..., 参数: (100,), 耗时: 0.018秒, 结果数: 100
+2026-04-29 14:31:15 - database.cache - WARNING - [cache:125] - ⚠️ Redis zrevrange操作失败: Error 22 connecting to localhost:6379. 远程计算机拒绝网络连接。.
+2026-04-29 14:31:15 - database - INFO - [__init__:192] - 数据库查询 (多条):  
+        SELECT u.id, u.username, u.avatar, u.score, u.status as user_status,
+               u.last..., 参数: (100,), 耗时: 0.008秒, 结果数: 100
+2026-04-29 14:31:20 - database.cache - WARNING - [cache:89] - ⚠️ Redis delete操作失败: Error 22 connecting to localhost:6379. 远程计算机拒绝网络连接。.
+2026-04-29 14:31:23 - database - INFO - [__init__:192] - 数据库查询 (多条):  
+        SELECT u.id, u.username, u.avatar, u.score, u.status as user_status,
+               u.last..., 参数: (20,), 耗时: 0.011秒, 结果数: 20
+2026-04-29 14:31:23 - database - INFO - [__init__:192] - 数据库查询 (多条):  
+        SELECT u.id, u.username, u.avatar, u.score, u.status as user_status,
+               u.last..., 参数: (20,), 耗时: 0.054秒, 结果数: 20
+2026-04-29 14:31:26 - database - INFO - [__init__:164] - 数据库查询 (单条): 
+        SELECT u.id, u.username, u.email, u.avatar, u.score, u.status,
+               u.last_login_..., 参数: (95,), 耗时: 0.010秒, 结果: 找到
+2026-04-29 14:31:26 - database - INFO - [__init__:164] - 数据库查询 (单条): 
+        SELECT u.id, u.username, u.email, u.avatar, u.score, u.status,
+               u.last_login_..., 参数: (5,), 耗时: 0.001秒, 结果: 找到
+2026-04-29 14:31:26 - database - INFO - [__init__:164] - 数据库查询 (单条): 
+        SELECT u.id, u.username, u.email, u.avatar, u.score, u.status,
+               u.last_login_..., 参数: (97,), 耗时: 0.001秒, 结果: 找到
+2026-04-29 14:31:26 - database - INFO - [__init__:164] - 数据库查询 (单条): 
+        SELECT u.id, u.username, u.email, u.avatar, u.score, u.status,
+               u.last_login_..., 参数: (2,), 耗时: 0.001秒, 结果: 找到
+2026-04-29 14:31:26 - database - INFO - [__init__:164] - 数据库查询 (单条): 
+        SELECT u.id, u.username, u.email, u.avatar, u.score, u.status,
+               u.last_login_..., 参数: (50,), 耗时: 0.001秒, 结果: 找到
+2026-04-29 14:31:26 - database - INFO - [__init__:164] - 数据库查询 (单条): 
+        SELECT u.id, u.username, u.email, u.avatar, u.score, u.status,
+               u.last_login_..., 参数: (4,), 耗时: 0.001秒, 结果: 找到
+2026-04-29 14:31:26 - database - INFO - [__init__:164] - 数据库查询 (单条): 
+        SELECT u.id, u.username, u.email, u.avatar, u.score, u.status,
+               u.last_login_..., 参数: (22,), 耗时: 0.001秒, 结果: 找到
+2026-04-29 14:31:26 - database - INFO - [__init__:164] - 数据库查询 (单条): 
+        SELECT u.id, u.username, u.email, u.avatar, u.score, u.status,
+               u.last_login_..., 参数: (39,), 耗时: 0.001秒, 结果: 找到
+2026-04-29 14:31:26 - database - INFO - [__init__:164] - 数据库查询 (单条): 
+        SELECT u.id, u.username, u.email, u.avatar, u.score, u.status,
+               u.last_login_..., 参数: (75,), 耗时: 0.000秒, 结果: 找到
+2026-04-29 14:31:26 - database - INFO - [__init__:164] - 数据库查询 (单条): 
+        SELECT u.id, u.username, u.email, u.avatar, u.score, u.status,
+               u.last_login_..., 参数: (83,), 耗时: 0.000秒, 结果: 找到
+2026-04-29 14:31:26 - database - INFO - [__init__:164] - 数据库查询 (单条): 
+        SELECT u.id, u.username, u.email, u.avatar, u.score, u.status,
+               u.last_login_..., 参数: (46,), 耗时: 0.000秒, 结果: 找到
+2026-04-29 14:31:26 - database - INFO - [__init__:164] - 数据库查询 (单条): 
+        SELECT u.id, u.username, u.email, u.avatar, u.score, u.status,
+               u.last_login_..., 参数: (74,), 耗时: 0.000秒, 结果: 找到
+2026-04-29 14:31:26 - database - INFO - [__init__:164] - 数据库查询 (单条): 
+        SELECT u.id, u.username, u.email, u.avatar, u.score, u.status,
+               u.last_login_..., 参数: (91,), 耗时: 0.000秒, 结果: 找到
+2026-04-29 14:31:26 - database - INFO - [__init__:164] - 数据库查询 (单条): 
+        SELECT u.id, u.username, u.email, u.avatar, u.score, u.status,
+               u.last_login_..., 参数: (64,), 耗时: 0.001秒, 结果: 找到
+2026-04-29 14:31:26 - database - INFO - [__init__:164] - 数据库查询 (单条): 
+        SELECT u.id, u.username, u.email, u.avatar, u.score, u.status,
+               u.last_login_..., 参数: (31,), 耗时: 0.001秒, 结果: 找到
+2026-04-29 14:31:26 - database - INFO - [__init__:164] - 数据库查询 (单条): 
+        SELECT u.id, u.username, u.email, u.avatar, u.score, u.status,
+               u.last_login_..., 参数: (36,), 耗时: 0.000秒, 结果: 找到
+2026-04-29 14:31:26 - database - INFO - [__init__:164] - 数据库查询 (单条): 
+        SELECT u.id, u.username, u.email, u.avatar, u.score, u.status,
+               u.last_login_..., 参数: (33,), 耗时: 0.000秒, 结果: 找到
+2026-04-29 14:31:26 - database - INFO - [__init__:164] - 数据库查询 (单条): 
+        SELECT u.id, u.username, u.email, u.avatar, u.score, u.status,
+               u.last_login_..., 参数: (27,), 耗时: 0.000秒, 结果: 找到
+2026-04-29 14:31:26 - database - INFO - [__init__:164] - 数据库查询 (单条): 
+        SELECT u.id, u.username, u.email, u.avatar, u.score, u.status,
+               u.last_login_..., 参数: (20,), 耗时: 0.000秒, 结果: 找到
+2026-04-29 14:31:26 - database - INFO - [__init__:164] - 数据库查询 (单条): 
+        SELECT u.id, u.username, u.email, u.avatar, u.score, u.status,
+               u.last_login_..., 参数: (42,), 耗时: 0.000秒, 结果: 找到
+2026-04-29 14:31:26 - database - INFO - [__init__:164] - 数据库查询 (单条): 
+        SELECT u.id, u.username, u.email, u.avatar, u.score, u.status,
+               u.last_login_..., 参数: (85,), 耗时: 0.001秒, 结果: 找到
+2026-04-29 14:31:26 - database - INFO - [__init__:164] - 数据库查询 (单条): 
+        SELECT u.id, u.username, u.email, u.avatar, u.score, u.status,
+               u.last_login_..., 参数: (23,), 耗时: 0.001秒, 结果: 找到
+2026-04-29 14:31:26 - database - INFO - [__init__:164] - 数据库查询 (单条): 
+        SELECT u.id, u.username, u.email, u.avatar, u.score, u.status,
+               u.last_login_..., 参数: (49,), 耗时: 0.001秒, 结果: 找到
+2026-04-29 14:31:26 - database - INFO - [__init__:164] - 数据库查询 (单条): 
+        SELECT u.id, u.username, u.email, u.avatar, u.score, u.status,
+               u.last_login_..., 参数: (48,), 耗时: 0.001秒, 结果: 找到
+2026-04-29 14:31:26 - database - INFO - [__init__:164] - 数据库查询 (单条): 
+        SELECT u.id, u.username, u.email, u.avatar, u.score, u.status,
+               u.last_login_..., 参数: (30,), 耗时: 0.000秒, 结果: 找到
+2026-04-29 14:31:26 - database - INFO - [__init__:164] - 数据库查询 (单条): 
+        SELECT u.id, u.username, u.email, u.avatar, u.score, u.status,
+               u.last_login_..., 参数: (93,), 耗时: 0.001秒, 结果: 找到
+2026-04-29 14:31:26 - database - INFO - [__init__:164] - 数据库查询 (单条): 
+        SELECT u.id, u.username, u.email, u.avatar, u.score, u.status,
+               u.last_login_..., 参数: (73,), 耗时: 0.001秒, 结果: 找到
+2026-04-29 14:31:26 - database - INFO - [__init__:164] - 数据库查询 (单条): 
+        SELECT u.id, u.username, u.email, u.avatar, u.score, u.status,
+               u.last_login_..., 参数: (21,), 耗时: 0.001秒, 结果: 找到
+2026-04-29 14:31:26 - database - INFO - [__init__:164] - 数据库查询 (单条): 
+        SELECT u.id, u.username, u.email, u.avatar, u.score, u.status,
+               u.last_login_..., 参数: (13,), 耗时: 0.001秒, 结果: 找到
+2026-04-29 14:31:26 - database - INFO - [__init__:164] - 数据库查询 (单条): 
+        SELECT u.id, u.username, u.email, u.avatar, u.score, u.status,
+               u.last_login_..., 参数: (35,), 耗时: 0.000秒, 结果: 找到
+2026-04-29 14:31:26 - database - INFO - [__init__:164] - 数据库查询 (单条): 
+        SELECT u.id, u.username, u.email, u.avatar, u.score, u.status,
+               u.last_login_..., 参数: (86,), 耗时: 0.000秒, 结果: 找到
+2026-04-29 14:31:26 - database - INFO - [__init__:164] - 数据库查询 (单条): 
+        SELECT u.id, u.username, u.email, u.avatar, u.score, u.status,
+               u.last_login_..., 参数: (62,), 耗时: 0.000秒, 结果: 找到
+2026-04-29 14:31:26 - database - INFO - [__init__:164] - 数据库查询 (单条): 
+        SELECT u.id, u.username, u.email, u.avatar, u.score, u.status,
+               u.last_login_..., 参数: (26,), 耗时: 0.000秒, 结果: 找到
+2026-04-29 14:31:26 - database - INFO - [__init__:164] - 数据库查询 (单条): 
+        SELECT u.id, u.username, u.email, u.avatar, u.score, u.status,
+               u.last_login_..., 参数: (54,), 耗时: 0.001秒, 结果: 找到
+2026-04-29 14:31:26 - database - INFO - [__init__:164] - 数据库查询 (单条): 
+        SELECT u.id, u.username, u.email, u.avatar, u.score, u.status,
+               u.last_login_..., 参数: (65,), 耗时: 0.001秒, 结果: 找到
+2026-04-29 14:31:26 - database - INFO - [__init__:164] - 数据库查询 (单条): 
+        SELECT u.id, u.username, u.email, u.avatar, u.score, u.status,
+               u.last_login_..., 参数: (76,), 耗时: 0.001秒, 结果: 找到
+2026-04-29 14:31:26 - database - INFO - [__init__:164] - 数据库查询 (单条): 
+        SELECT u.id, u.username, u.email, u.avatar, u.score, u.status,
+               u.last_login_..., 参数: (72,), 耗时: 0.000秒, 结果: 找到
+2026-04-29 14:31:26 - database - INFO - [__init__:164] - 数据库查询 (单条): 
+        SELECT u.id, u.username, u.email, u.avatar, u.score, u.status,
+               u.last_login_..., 参数: (89,), 耗时: 0.000秒, 结果: 找到
+2026-04-29 14:31:26 - database - INFO - [__init__:164] - 数据库查询 (单条): 
+        SELECT u.id, u.username, u.email, u.avatar, u.score, u.status,
+               u.last_login_..., 参数: (79,), 耗时: 0.000秒, 结果: 找到
+2026-04-29 14:31:26 - database - INFO - [__init__:164] - 数据库查询 (单条): 
+        SELECT u.id, u.username, u.email, u.avatar, u.score, u.status,
+               u.last_login_..., 参数: (11,), 耗时: 0.000秒, 结果: 找到
+2026-04-29 14:31:26 - database - INFO - [__init__:164] - 数据库查询 (单条): 
+        SELECT u.id, u.username, u.email, u.avatar, u.score, u.status,
+               u.last_login_..., 参数: (92,), 耗时: 0.000秒, 结果: 找到
+2026-04-29 14:31:26 - database - INFO - [__init__:164] - 数据库查询 (单条): 
+        SELECT u.id, u.username, u.email, u.avatar, u.score, u.status,
+               u.last_login_..., 参数: (99,), 耗时: 0.001秒, 结果: 找到
+2026-04-29 14:31:26 - database - INFO - [__init__:164] - 数据库查询 (单条): 
+        SELECT u.id, u.username, u.email, u.avatar, u.score, u.status,
+               u.last_login_..., 参数: (87,), 耗时: 0.001秒, 结果: 找到
+2026-04-29 14:31:26 - database - INFO - [__init__:164] - 数据库查询 (单条): 
+        SELECT u.id, u.username, u.email, u.avatar, u.score, u.status,
+               u.last_login_..., 参数: (12,), 耗时: 0.000秒, 结果: 找到
+2026-04-29 14:31:26 - database - INFO - [__init__:164] - 数据库查询 (单条): 
+        SELECT u.id, u.username, u.email, u.avatar, u.score, u.status,
+               u.last_login_..., 参数: (45,), 耗时: 0.000秒, 结果: 找到
+2026-04-29 14:31:26 - database - INFO - [__init__:164] - 数据库查询 (单条): 
+        SELECT u.id, u.username, u.email, u.avatar, u.score, u.status,
+               u.last_login_..., 参数: (66,), 耗时: 0.000秒, 结果: 找到
+2026-04-29 14:31:26 - database - INFO - [__init__:164] - 数据库查询 (单条): 
+        SELECT u.id, u.username, u.email, u.avatar, u.score, u.status,
+               u.last_login_..., 参数: (8,), 耗时: 0.000秒, 结果: 找到
+2026-04-29 14:31:26 - database - INFO - [__init__:164] - 数据库查询 (单条): 
+        SELECT u.id, u.username, u.email, u.avatar, u.score, u.status,
+               u.last_login_..., 参数: (16,), 耗时: 0.000秒, 结果: 找到
+2026-04-29 14:31:26 - database - INFO - [__init__:164] - 数据库查询 (单条): 
+        SELECT u.id, u.username, u.email, u.avatar, u.score, u.status,
+               u.last_login_..., 参数: (162,), 耗时: 0.000秒, 结果: 找到
+2026-04-29 14:31:26 - database - INFO - [__init__:164] - 数据库查询 (单条): 
+        SELECT u.id, u.username, u.email, u.avatar, u.score, u.status,
+               u.last_login_..., 参数: (41,), 耗时: 0.000秒, 结果: 找到
+2026-04-29 14:31:26 - database - INFO - [__init__:164] - 数据库查询 (单条): 
+        SELECT u.id, u.username, u.email, u.avatar, u.score, u.status,
+               u.last_login_..., 参数: (24,), 耗时: 0.001秒, 结果: 找到
+2026-04-29 14:31:26 - database - INFO - [__init__:164] - 数据库查询 (单条): 
+        SELECT u.id, u.username, u.email, u.avatar, u.score, u.status,
+               u.last_login_..., 参数: (37,), 耗时: 0.000秒, 结果: 找到
+2026-04-29 14:31:26 - database - INFO - [__init__:164] - 数据库查询 (单条): 
+        SELECT u.id, u.username, u.email, u.avatar, u.score, u.status,
+               u.last_login_..., 参数: (70,), 耗时: 0.000秒, 结果: 找到
+2026-04-29 14:31:26 - database - INFO - [__init__:164] - 数据库查询 (单条): 
+        SELECT u.id, u.username, u.email, u.avatar, u.score, u.status,
+               u.last_login_..., 参数: (28,), 耗时: 0.000秒, 结果: 找到
+2026-04-29 14:31:26 - database - INFO - [__init__:164] - 数据库查询 (单条): 
+        SELECT u.id, u.username, u.email, u.avatar, u.score, u.status,
+               u.last_login_..., 参数: (17,), 耗时: 0.000秒, 结果: 找到
+2026-04-29 14:31:26 - database - INFO - [__init__:164] - 数据库查询 (单条): 
+        SELECT u.id, u.username, u.email, u.avatar, u.score, u.status,
+               u.last_login_..., 参数: (98,), 耗时: 0.001秒, 结果: 找到
+2026-04-29 14:31:26 - database - INFO - [__init__:164] - 数据库查询 (单条): 
+        SELECT u.id, u.username, u.email, u.avatar, u.score, u.status,
+               u.last_login_..., 参数: (7,), 耗时: 0.001秒, 结果: 找到
+2026-04-29 14:31:26 - database - INFO - [__init__:164] - 数据库查询 (单条): 
+        SELECT u.id, u.username, u.email, u.avatar, u.score, u.status,
+               u.last_login_..., 参数: (69,), 耗时: 0.000秒, 结果: 找到
+2026-04-29 14:31:26 - database - INFO - [__init__:164] - 数据库查询 (单条): 
+        SELECT u.id, u.username, u.email, u.avatar, u.score, u.status,
+               u.last_login_..., 参数: (82,), 耗时: 0.000秒, 结果: 找到
+2026-04-29 14:31:26 - database - INFO - [__init__:164] - 数据库查询 (单条): 
+        SELECT u.id, u.username, u.email, u.avatar, u.score, u.status,
+               u.last_login_..., 参数: (40,), 耗时: 0.001秒, 结果: 找到
+2026-04-29 14:31:26 - database - INFO - [__init__:164] - 数据库查询 (单条): 
+        SELECT u.id, u.username, u.email, u.avatar, u.score, u.status,
+               u.last_login_..., 参数: (81,), 耗时: 0.000秒, 结果: 找到
+2026-04-29 14:31:26 - database - INFO - [__init__:164] - 数据库查询 (单条): 
+        SELECT u.id, u.username, u.email, u.avatar, u.score, u.status,
+               u.last_login_..., 参数: (96,), 耗时: 0.000秒, 结果: 找到
+2026-04-29 14:31:26 - database - INFO - [__init__:164] - 数据库查询 (单条): 
+        SELECT u.id, u.username, u.email, u.avatar, u.score, u.status,
+               u.last_login_..., 参数: (51,), 耗时: 0.000秒, 结果: 找到
+2026-04-29 14:31:26 - database - INFO - [__init__:164] - 数据库查询 (单条): 
+        SELECT u.id, u.username, u.email, u.avatar, u.score, u.status,
+               u.last_login_..., 参数: (1,), 耗时: 0.000秒, 结果: 找到
+2026-04-29 14:31:26 - database - INFO - [__init__:164] - 数据库查询 (单条): 
+        SELECT u.id, u.username, u.email, u.avatar, u.score, u.status,
+               u.last_login_..., 参数: (88,), 耗时: 0.000秒, 结果: 找到
+2026-04-29 14:31:26 - database - INFO - [__init__:164] - 数据库查询 (单条): 
+        SELECT u.id, u.username, u.email, u.avatar, u.score, u.status,
+               u.last_login_..., 参数: (71,), 耗时: 0.000秒, 结果: 找到
+2026-04-29 14:31:26 - database - INFO - [__init__:164] - 数据库查询 (单条): 
+        SELECT u.id, u.username, u.email, u.avatar, u.score, u.status,
+               u.last_login_..., 参数: (38,), 耗时: 0.000秒, 结果: 找到
+2026-04-29 14:31:26 - database - INFO - [__init__:164] - 数据库查询 (单条): 
+        SELECT u.id, u.username, u.email, u.avatar, u.score, u.status,
+               u.last_login_..., 参数: (6,), 耗时: 0.000秒, 结果: 找到
+2026-04-29 14:31:26 - database - INFO - [__init__:164] - 数据库查询 (单条): 
+        SELECT u.id, u.username, u.email, u.avatar, u.score, u.status,
+               u.last_login_..., 参数: (43,), 耗时: 0.001秒, 结果: 找到
+2026-04-29 14:31:26 - database - INFO - [__init__:164] - 数据库查询 (单条): 
+        SELECT u.id, u.username, u.email, u.avatar, u.score, u.status,
+               u.last_login_..., 参数: (34,), 耗时: 0.000秒, 结果: 找到
+2026-04-29 14:31:26 - database - INFO - [__init__:164] - 数据库查询 (单条): 
+        SELECT u.id, u.username, u.email, u.avatar, u.score, u.status,
+               u.last_login_..., 参数: (52,), 耗时: 0.000秒, 结果: 找到
+2026-04-29 14:31:26 - database - INFO - [__init__:164] - 数据库查询 (单条): 
+        SELECT u.id, u.username, u.email, u.avatar, u.score, u.status,
+               u.last_login_..., 参数: (55,), 耗时: 0.000秒, 结果: 找到
+2026-04-29 14:31:26 - database - INFO - [__init__:164] - 数据库查询 (单条): 
+        SELECT u.id, u.username, u.email, u.avatar, u.score, u.status,
+               u.last_login_..., 参数: (100,), 耗时: 0.000秒, 结果: 找到
+2026-04-29 14:31:26 - database - INFO - [__init__:164] - 数据库查询 (单条): 
+        SELECT u.id, u.username, u.email, u.avatar, u.score, u.status,
+               u.last_login_..., 参数: (60,), 耗时: 0.000秒, 结果: 找到
+2026-04-29 14:31:26 - database - INFO - [__init__:164] - 数据库查询 (单条): 
+        SELECT u.id, u.username, u.email, u.avatar, u.score, u.status,
+               u.last_login_..., 参数: (44,), 耗时: 0.001秒, 结果: 找到
+2026-04-29 14:31:26 - database - INFO - [__init__:164] - 数据库查询 (单条): 
+        SELECT u.id, u.username, u.email, u.avatar, u.score, u.status,
+               u.last_login_..., 参数: (61,), 耗时: 0.000秒, 结果: 找到
+2026-04-29 14:31:26 - database - INFO - [__init__:164] - 数据库查询 (单条): 
+        SELECT u.id, u.username, u.email, u.avatar, u.score, u.status,
+               u.last_login_..., 参数: (47,), 耗时: 0.000秒, 结果: 找到
+2026-04-29 14:31:26 - database - INFO - [__init__:164] - 数据库查询 (单条): 
+        SELECT u.id, u.username, u.email, u.avatar, u.score, u.status,
+               u.last_login_..., 参数: (9,), 耗时: 0.001秒, 结果: 找到
+2026-04-29 14:31:26 - database - INFO - [__init__:164] - 数据库查询 (单条): 
+        SELECT u.id, u.username, u.email, u.avatar, u.score, u.status,
+               u.last_login_..., 参数: (84,), 耗时: 0.001秒, 结果: 找到
+2026-04-29 14:31:26 - database - INFO - [__init__:164] - 数据库查询 (单条): 
+        SELECT u.id, u.username, u.email, u.avatar, u.score, u.status,
+               u.last_login_..., 参数: (78,), 耗时: 0.000秒, 结果: 找到
+2026-04-29 14:31:26 - database - INFO - [__init__:164] - 数据库查询 (单条): 
+        SELECT u.id, u.username, u.email, u.avatar, u.score, u.status,
+               u.last_login_..., 参数: (14,), 耗时: 0.000秒, 结果: 找到
+2026-04-29 14:31:26 - database - INFO - [__init__:164] - 数据库查询 (单条): 
+        SELECT u.id, u.username, u.email, u.avatar, u.score, u.status,
+               u.last_login_..., 参数: (90,), 耗时: 0.001秒, 结果: 找到
+2026-04-29 14:31:26 - database - INFO - [__init__:164] - 数据库查询 (单条): 
+        SELECT u.id, u.username, u.email, u.avatar, u.score, u.status,
+               u.last_login_..., 参数: (68,), 耗时: 0.000秒, 结果: 找到
+2026-04-29 14:31:26 - database - INFO - [__init__:164] - 数据库查询 (单条): 
+        SELECT u.id, u.username, u.email, u.avatar, u.score, u.status,
+               u.last_login_..., 参数: (67,), 耗时: 0.000秒, 结果: 找到
+2026-04-29 14:31:26 - database - INFO - [__init__:164] - 数据库查询 (单条): 
+        SELECT u.id, u.username, u.email, u.avatar, u.score, u.status,
+               u.last_login_..., 参数: (63,), 耗时: 0.000秒, 结果: 找到
+2026-04-29 14:31:26 - database - INFO - [__init__:164] - 数据库查询 (单条): 
+        SELECT u.id, u.username, u.email, u.avatar, u.score, u.status,
+               u.last_login_..., 参数: (59,), 耗时: 0.000秒, 结果: 找到
+2026-04-29 14:31:26 - database - INFO - [__init__:164] - 数据库查询 (单条): 
+        SELECT u.id, u.username, u.email, u.avatar, u.score, u.status,
+               u.last_login_..., 参数: (25,), 耗时: 0.000秒, 结果: 找到
+2026-04-29 14:31:26 - database - INFO - [__init__:164] - 数据库查询 (单条): 
+        SELECT u.id, u.username, u.email, u.avatar, u.score, u.status,
+               u.last_login_..., 参数: (29,), 耗时: 0.000秒, 结果: 找到
+2026-04-29 14:31:26 - database - INFO - [__init__:164] - 数据库查询 (单条): 
+        SELECT u.id, u.username, u.email, u.avatar, u.score, u.status,
+               u.last_login_..., 参数: (58,), 耗时: 0.000秒, 结果: 找到
+2026-04-29 14:31:26 - database - INFO - [__init__:164] - 数据库查询 (单条): 
+        SELECT u.id, u.username, u.email, u.avatar, u.score, u.status,
+               u.last_login_..., 参数: (56,), 耗时: 0.000秒, 结果: 找到
+2026-04-29 14:31:26 - database - INFO - [__init__:164] - 数据库查询 (单条): 
+        SELECT u.id, u.username, u.email, u.avatar, u.score, u.status,
+               u.last_login_..., 参数: (57,), 耗时: 0.000秒, 结果: 找到
+2026-04-29 14:31:26 - database - INFO - [__init__:164] - 数据库查询 (单条): 
+        SELECT u.id, u.username, u.email, u.avatar, u.score, u.status,
+               u.last_login_..., 参数: (32,), 耗时: 0.001秒, 结果: 找到
+2026-04-29 14:31:26 - database - INFO - [__init__:164] - 数据库查询 (单条): 
+        SELECT u.id, u.username, u.email, u.avatar, u.score, u.status,
+               u.last_login_..., 参数: (94,), 耗时: 0.001秒, 结果: 找到
+2026-04-29 14:31:26 - database - INFO - [__init__:164] - 数据库查询 (单条): 
+        SELECT u.id, u.username, u.email, u.avatar, u.score, u.status,
+               u.last_login_..., 参数: (10,), 耗时: 0.001秒, 结果: 找到
+2026-04-29 14:31:26 - database - INFO - [__init__:164] - 数据库查询 (单条): 
+        SELECT u.id, u.username, u.email, u.avatar, u.score, u.status,
+               u.last_login_..., 参数: (80,), 耗时: 0.001秒, 结果: 找到
+2026-04-29 14:31:26 - database - INFO - [__init__:164] - 数据库查询 (单条): 
+        SELECT u.id, u.username, u.email, u.avatar, u.score, u.status,
+               u.last_login_..., 参数: (77,), 耗时: 0.001秒, 结果: 找到
+2026-04-29 14:31:26 - database - INFO - [__init__:164] - 数据库查询 (单条): 
+        SELECT u.id, u.username, u.email, u.avatar, u.score, u.status,
+               u.last_login_..., 参数: (3,), 耗时: 0.001秒, 结果: 找到
+2026-04-29 14:31:26 - database - INFO - [__init__:164] - 数据库查询 (单条): 
+        SELECT u.id, u.username, u.email, u.avatar, u.score, u.status,
+               u.last_login_..., 参数: (19,), 耗时: 0.001秒, 结果: 找到
+2026-04-29 14:31:26 - database - INFO - [__init__:164] - 数据库查询 (单条): 
+        SELECT u.id, u.username, u.email, u.avatar, u.score, u.status,
+               u.last_login_..., 参数: (53,), 耗时: 0.000秒, 结果: 找到
+2026-04-29 14:31:26 - database - INFO - [__init__:164] - 数据库查询 (单条): 
+        SELECT u.id, u.username, u.email, u.avatar, u.score, u.status,
+               u.last_login_..., 参数: (263,), 耗时: 0.000秒, 结果: 找到
+2026-04-29 14:31:26 - database - INFO - [__init__:192] - 数据库查询 (多条):  
+        SELECT u.id, u.username, u.avatar, u.score, u.status as user_status,
+               u.last..., 参数: (20,), 耗时: 0.003秒, 结果数: 20
+2026-04-29 14:31:27 - database - INFO - [__init__:192] - 数据库查询 (多条): 
+        SELECT p.*, u.username, u.avatar,
+               GROUP_CONCAT(t.name) as tag_names
+        ..., 参数: (0, True, 10, 0), 耗时: 0.013秒, 结果数: 10
+2026-04-29 14:31:27 - database - INFO - [__init__:164] - 数据库查询 (单条): 
+        SELECT COUNT(*) as total
+        FROM posts p
+        JOIN users u ON p.user_id = u.id
+    ..., 参数: (0, True), 耗时: 0.001秒, 结果: 找到
+2026-04-29 14:31:27 - database - INFO - [__init__:192] - 数据库查询 (多条):  
+        SELECT p.*, u.username, u.avatar,
+               (p.comment_count * 3 + p.like_count * 2 +..., 参数: (7, 5), 耗时: 0.001秒, 结果数: 0
+2026-04-29 14:31:27 - database - INFO - [__init__:164] - 数据库查询 (单条):  
+                SELECT 
+                    COUNT(*) as total_users,
+                    SUM(CASE ..., 参数: None, 耗时: 0.000秒, 结果: 找到
+2026-04-29 14:31:27 - database - INFO - [__init__:164] - 数据库查询 (单条):  
+                SELECT 
+                    COUNT(*) as total_posts,
+                    SUM(CASE ..., 参数: None, 耗时: 0.001秒, 结果: 找到
+2026-04-29 14:31:27 - database - INFO - [__init__:164] - 数据库查询 (单条):  
+                SELECT COUNT(*) as total_comments
+                FROM comments
+                WH..., 参数: None, 耗时: 0.000秒, 结果: 找到
+2026-04-29 14:31:27 - database - INFO - [__init__:164] - 数据库查询 (单条):  
+                SELECT COUNT(*) as total_tags
+                FROM tags
+            ..., 参数: None, 耗时: 0.002秒, 结果: 找到
+2026-04-29 14:31:27 - database - INFO - [__init__:192] - 数据库查询 (多条): 
+        SELECT t.*, COUNT(pt.post_id) as post_count
+        FROM tags t
+        LEFT JOIN post_tags..., 参数: None, 耗时: 0.001秒, 结果数: 10

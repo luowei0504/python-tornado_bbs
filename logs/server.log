@@ -4579,3 +4579,35 @@
 2025-12-29 15:46:26 - server - INFO - [base:15] - 请求开始：GET /api/notifications?last_check_time=2025-12-29%2015%3A46%3A20, 客户端IP ::1
 2025-12-29 15:46:26 - server - INFO - [base:10] - 新连接：客户端IP ::1, 用户代理 Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36 Edg/143.0.0.0
 2025-12-29 15:46:26 - server - INFO - [base:15] - 请求开始：GET /api/notifications?last_check_time=2025-12-29%2015%3A46%3A20, 客户端IP ::1
+2026-04-29 14:30:55 - server - INFO - [app:33] - 跳过数据库初始化，直接连接...
+2026-04-29 14:30:55 - server - INFO - [app:63] - 正在测试数据库...
+2026-04-29 14:30:55 - server - INFO - [app:82] - 服务器运行在: http://localhost:8888
+2026-04-29 14:30:55 - server - INFO - [app:85] - 服务器已启动，等待请求...
+2026-04-29 14:30:57 - server - INFO - [base:10] - 新连接：客户端IP ::1, 用户代理 Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36 Edg/147.0.0.0
+2026-04-29 14:30:57 - server - INFO - [base:15] - 请求开始：GET /, 客户端IP ::1
+2026-04-29 14:30:57 - server - INFO - [base:20] - 请求结束：GET /, 状态码 200, 处理时间 0.078秒
+2026-04-29 14:31:06 - server - INFO - [base:10] - 新连接：客户端IP ::1, 用户代理 Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36 Edg/147.0.0.0
+2026-04-29 14:31:06 - server - INFO - [base:15] - 请求开始：GET /, 客户端IP ::1
+2026-04-29 14:31:06 - server - INFO - [base:20] - 请求结束：GET /, 状态码 304, 处理时间 0.027秒
+2026-04-29 14:31:07 - server - INFO - [base:10] - 新连接：客户端IP ::1, 用户代理 Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36 Edg/147.0.0.0
+2026-04-29 14:31:07 - server - INFO - [base:15] - 请求开始：GET /ranking, 客户端IP ::1
+2026-04-29 14:31:08 - server - INFO - [base:24] - 连接断开：客户端IP ::1
+2026-04-29 14:31:08 - server - INFO - [base:10] - 新连接：客户端IP ::1, 用户代理 Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36 Edg/147.0.0.0
+2026-04-29 14:31:08 - server - INFO - [base:15] - 请求开始：GET /about, 客户端IP ::1
+2026-04-29 14:31:08 - server - INFO - [base:20] - 请求结束：GET /about, 状态码 200, 处理时间 0.015秒
+2026-04-29 14:31:10 - server - INFO - [base:10] - 新连接：客户端IP ::1, 用户代理 Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36 Edg/147.0.0.0
+2026-04-29 14:31:10 - server - INFO - [base:15] - 请求开始：GET /login, 客户端IP ::1
+2026-04-29 14:31:10 - server - INFO - [base:20] - 请求结束：GET /login, 状态码 200, 处理时间 0.049秒
+2026-04-29 14:31:11 - server - INFO - [base:10] - 新连接：客户端IP ::1, 用户代理 Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36 Edg/147.0.0.0
+2026-04-29 14:31:11 - server - INFO - [base:15] - 请求开始：GET /, 客户端IP ::1
+2026-04-29 14:31:11 - server - INFO - [base:20] - 请求结束：GET /, 状态码 304, 处理时间 0.028秒
+2026-04-29 14:31:11 - server - INFO - [base:10] - 新连接：客户端IP ::1, 用户代理 Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36 Edg/147.0.0.0
+2026-04-29 14:31:11 - server - INFO - [base:15] - 请求开始：GET /ranking, 客户端IP ::1
+2026-04-29 14:31:23 - server - INFO - [base:20] - 请求结束：GET /ranking, 状态码 200, 处理时间 15.997秒
+2026-04-29 14:31:23 - server - INFO - [base:20] - 请求结束：GET /ranking, 状态码 200, 处理时间 12.286秒
+2026-04-29 14:31:25 - server - INFO - [base:10] - 新连接：客户端IP ::1, 用户代理 Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36 Edg/147.0.0.0
+2026-04-29 14:31:25 - server - INFO - [base:15] - 请求开始：GET /ranking, 客户端IP ::1
+2026-04-29 14:31:26 - server - INFO - [base:20] - 请求结束：GET /ranking, 状态码 200, 处理时间 0.108秒
+2026-04-29 14:31:27 - server - INFO - [base:10] - 新连接：客户端IP ::1, 用户代理 Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36 Edg/147.0.0.0
+2026-04-29 14:31:27 - server - INFO - [base:15] - 请求开始：GET /, 客户端IP ::1
+2026-04-29 14:31:27 - server - INFO - [base:20] - 请求结束：GET /, 状态码 304, 处理时间 0.028秒
